@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faire un don – Lions Clubs Zone 353</title>
+<meta name="description" content="Soutenez les œuvres des Lions Clubs de la Zone 353 par Wave, Orange Money ou MTN MoMo.">
+<meta name="theme-color" content="#00338D">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/lions.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#00338D;--bleu2:#0A44A8;--or:#EBB700;--or-clair:#FFF6D6;--fond:#F5F7FC;--texte:#0E1B3D;--gris:#4A5878;--bord:#CBD5EA;--bord2:#DCE3F2;--rouge:#B3261E;--clair:#D6E0F5;--vert:#1E7B34}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+.tete{background:var(--bleu);color:#fff;padding:22px 22px 26px;position:relative;overflow:hidden}
+.rond{position:absolute;border-radius:50%;border:30px solid var(--bleu2);pointer-events:none}
+.tete-l{display:flex;align-items:center;gap:12px;position:relative}
+.tete-l img{width:52px;height:auto}
+.tete-l small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.tete-l b{display:block;font-size:15px;line-height:1.25}
+.tete h1{margin:18px 0 6px;font-size:30px;font-weight:800;line-height:1.1;position:relative}
+.tete p{margin:0;font-size:14px;line-height:1.55;color:var(--clair);position:relative}
+.tete p strong{color:var(--or)}
+main{padding:20px 20px 0;display:flex;flex-direction:column;gap:22px;flex:1}
+h2{margin:0 0 10px;font-size:18px;color:var(--bleu);display:flex;align-items:center;gap:10px}
+h2 .num{width:28px;height:28px;border-radius:50%;background:var(--or);color:var(--bleu);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.grille{display:grid;gap:10px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choix{min-height:52px;border-radius:14px;border:2px solid var(--bord);background:#fff;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px 8px;text-align:center;line-height:1.2}
+.choix[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.txt{height:52px;border:2px solid var(--bord);border-radius:14px;padding:0 16px;font-size:16px;background:#fff;width:100%;outline:none}
+.txt:focus,textarea:focus{border-color:var(--bleu)}
+textarea{min-height:90px;border:2px solid var(--bord);border-radius:14px;padding:12px 16px;font-size:15px;background:#fff;width:100%;outline:none;resize:vertical}
+.moyen{min-height:70px;border-radius:16px;border:2px solid var(--bord);background:#fff;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 14px;font-size:15px;font-weight:700;text-align:left}
+.moyen .pastille{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}
+.moyen[aria-pressed="true"]{border-color:var(--bleu);box-shadow:0 0 0 3px #C5D3F0;background:#F2F6FE}
+.instr{background:#fff;border:1px solid var(--bord2);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.instr .gros{font-size:15px;line-height:1.55}
+.instr .gros b{color:var(--bleu)}
+.numero{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--fond);border:2px dashed var(--bord);border-radius:14px;padding:10px 12px 10px 16px}
+.numero strong{font-size:22px;font-weight:800;letter-spacing:.06em}
+.mini{height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--bleu);color:#fff;font-weight:700;font-size:14px;cursor:pointer;flex-shrink:0}
+.benef{font-size:13px;color:var(--gris);line-height:1.45}
+.benef b{color:var(--texte)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border:0;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--or);color:var(--bleu)}
+.btn.bleu{background:var(--bleu);color:#fff}
+.btn.blanc{background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55}
+.qr-img{align-self:center;width:min(240px,70vw);height:auto;border-radius:12px;border:1px solid var(--bord2)}
+.alerte{background:var(--or-clair);border:1px solid var(--or);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+.causes{display:flex;flex-direction:column;gap:8px}
+.cause{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid var(--bord);background:#fff;cursor:pointer;text-align:left}
+.cause .ic{font-size:22px;width:30px;text-align:center;flex-shrink:0}
+.cause b{display:block;font-size:14.5px;line-height:1.25}
+.cause small{display:block;font-size:12px;color:var(--gris);line-height:1.3}
+.cause[aria-pressed="true"]{border-color:var(--bleu);background:#F2F6FE;box-shadow:0 0 0 3px #C5D3F0}
+.champ{display:flex;flex-direction:column;gap:6px}
+.lbl{font-size:14px;font-weight:600}
+.opt{font-weight:400;color:var(--gris)}
+.erreur{font-size:13px;color:var(--rouge);font-weight:500;margin:0}
+.indice{font-size:12px;color:var(--gris);margin:0;line-height:1.4}
+.bas{padding:18px 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.signature{margin:4px 0 0;text-align:center;font-size:12.5px;font-style:italic;color:var(--gris)}
+#merci{flex:1;background:var(--bleu);color:#fff;padding:40px 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;position:relative;overflow:hidden}
+#merci .ok{width:64px;height:64px;border-radius:50%;background:var(--or);display:flex;align-items:center;justify-content:center}
+#merci h1{margin:0;font-size:30px}
+#merci p{margin:0;line-height:1.55;color:var(--clair)}
+#merci strong{color:var(--or)}
+#merci > *:not(.rond){position:relative}
+body:has(#merci:not([hidden])){background:var(--bleu)}
+
+/* Signature GNIMIAA */
+.gnimiaa{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 12px 4px;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);text-align:center;position:relative}
+.gnimiaa .g-real{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#B9C8EA}
+.gnimiaa img{width:150px;height:auto;display:block}
+.gnimiaa .g-sig{font-size:12.5px;font-style:italic;color:#fff;line-height:1.4}
+.gnimiaa .g-wa{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#25D366;color:#fff;font-size:14px;font-weight:700;text-decoration:none;margin-top:4px}
+.gnimiaa .g-wa:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div id="page">
+  <header class="tete">
+    <div class="rond" style="right:-80px;top:-80px;width:220px;height:220px" aria-hidden="true"></div>
+    <div class="tete-l">
+      <img src="img/lions.webp" alt="Lions International" width="52" height="40">
+      <div><small>Lions Clubs · Zone 353</small><b>Grand Dîner Gala Prestige de bienfaisance</b></div>
+    </div>
+    <h1>Faire un don</h1>
+    <p>Votre don finance des <strong>actions concrètes</strong> : salles de classe, matériel pédiatrique pour les hôpitaux, dépistages, lunettes, repas et moustiquaires pour les familles vulnérables.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2><span class="num">1</span>Je soutiens…</h2>
+      <div class="causes" id="causes"></div>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span>Votre don</h2>
+      <div class="grille g3" id="montants"></div>
+      <input class="txt" id="montant" type="text" inputmode="numeric" maxlength="15" placeholder="Autre montant (FCFA)" aria-label="Autre montant en FCFA" style="margin-top:10px">
+    </section>
+
+    <section>
+      <h2><span class="num">3</span>Moyen de paiement</h2>
+      <div class="grille" id="moyens"></div>
+    </section>
+
+    <section id="bloc-instr" hidden>
+      <h2><span class="num">4</span>Envoyez votre don</h2>
+      <div class="instr" id="instr"></div>
+    </section>
+
+    <section id="bloc-declarer" hidden>
+      <h2><span class="num">5</span>Confirmez votre don</h2>
+      <p class="indice" style="font-size:13.5px;margin-bottom:12px">Pour que la trésorerie vous remercie et vous délivre un reçu.</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="champ" id="c-nom">
+          <label class="lbl" for="nom">Nom et prénom</label>
+          <input class="txt" id="nom" type="text" autocomplete="name" maxlength="80" placeholder="Ex. Kouassi Aya">
+          <p class="erreur" hidden>Indiquez votre nom.</p>
+        </div>
+        <div class="champ" id="c-tel">
+          <label class="lbl" for="tel">Numéro qui a envoyé le don</label>
+          <input class="txt" id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="07 00 00 00 00">
+          <p class="erreur" hidden>Indiquez le numéro utilisé.</p>
+        </div>
+        <div class="champ">
+          <label class="lbl" for="ref">Référence de la transaction <span class="opt">(facultatif)</span></label>
+          <input class="txt" id="ref" type="text" maxlength="40" placeholder="Dans le SMS de confirmation">
+        </div>
+        <div class="champ">
+          <label class="lbl" for="message">Un message <span class="opt">(facultatif)</span></label>
+          <textarea id="message" maxlength="500" placeholder="Ex. Pour la lutte contre le cancer infantile"></textarea>
+        </div>
+        <p class="erreur" id="e-montant" hidden>Choisissez d'abord un montant (étape 2).</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="bas">
+    <button class="btn bleu" type="button" id="confirmer" hidden>J'ai envoyé mon don</button>
+    <p class="signature">« L'Amitié, la vraie au cœur du service Lions »</p>
+  </div>
+</div>
+
+<section id="merci" hidden>
+  <div class="rond" style="left:-90px;top:140px;width:200px;height:200px" aria-hidden="true"></div>
+  <div class="ok"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00338D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+  <h1 id="merci-titre">Merci&nbsp;!</h1>
+  <p id="merci-txt">Votre don a bien été signalé à la trésorerie.</p>
+  <p>Grâce à vous, des <strong>écoliers</strong>, des <strong>enfants hospitalisés</strong> et des <strong>familles vulnérables</strong> à Agboville, Assinie, Daloa, Gagnoa et Port-Bouët bénéficieront d'actions concrètes.</p>
+  <p style="font-size:12.5px" id="merci-etat"></p>
+  <button class="btn" type="button" id="autre-don" style="margin-top:auto">Faire un autre don</button>
+  <div class="gnimiaa">
+    <span class="g-real">Solution digitale réalisée par</span>
+    <img src="img/gnimiaa-blanc.svg" alt="GNIMIAA" width="150" height="47">
+    <span class="g-sig">Automatisez le reste. Concentrez-vous sur l'essentiel.</span>
+    <a class="g-wa" href="https://wa.me/2250778409839?text=Bonjour%20GNIMIAA%2C%20j%27ai%20d%C3%A9couvert%20votre%20solution%20au%20Gala%20Prestige%20des%20Lions%20Clubs%20%28Zone%20353%29.%20J%27aimerais%20en%20savoir%20plus." target="_blank" rel="noopener">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>
+      Discuter sur WhatsApp
+    </a>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* =====================================================================
+   RÉGLAGES — à modifier ici uniquement
+   ===================================================================== */
+var CONFIG = {
+  // Adresse de l'application Web Google Apps Script (la même que l'enquête). Vide = mode test.
+  scriptUrl: "",
+  // Nom que le donateur doit voir s'afficher dans son application avant de valider.
+  beneficiaire: "Marie-Estelle KOUAKOU – Trésorière Zone 353",
+  montants: [5000, 10000, 25000, 50000, 100000, 250000],
+  // Ce que finance le don (plaquette du gala). Le choix est enregistré dans l'onglet Dons.
+  causes: [
+    { ic: "🤝", nom: "Là où c'est le plus utile", detail: "La Zone 353 affecte votre don selon les besoins" },
+    { ic: "🏫", nom: "Jeunesse et éducation", detail: "Salles de classe, salles multimédias, cantine · Gagnoa, Daloa" },
+    { ic: "👶", nom: "Cancer infantile", detail: "Couveuses, matelas pédiatriques · hôpitaux de Gagnoa, Assinie, Agboville" },
+    { ic: "👓", nom: "Préservation de la vue", detail: "500 consultations, 300 paires de lunettes · Yopohué" },
+    { ic: "🩺", nom: "Diabète et hypertension", detail: "2 000 dépistages, glucomètres, tensiomètres" },
+    { ic: "🍲", nom: "Lutte contre la faim", detail: "1 000 repas · Yopohué, Gonzagueville" },
+    { ic: "🦟", nom: "Lutte contre le paludisme", detail: "Moustiquaires imprégnées · 5 localités" },
+    { ic: "🌿", nom: "Environnement", detail: "Salubrité, recyclage du plastique, plages · Assinie, Yopohué" },
+    { ic: "🛡️", nom: "Lutte contre la toxicomanie", detail: "Sensibilisation des jeunes · Yopohué" }
+  ],
+  // Un moyen sans numéro (numero: "") n'est pas affiché.
+  //  - beneficiaire : nom qui s'affiche dans l'appli du donateur pour CE numéro (sinon, celui du haut).
+  //  - lien : lien de paiement (ex. Wave Business). S'il existe, un bouton « Payer » est affiché.
+  //  - qr   : image d'un QR de paiement à mettre dans img/ (ex. "img/qr-wave.png").
+  //  - ussd : code à composer pour ouvrir le menu de l'opérateur. À VÉRIFIER avant le gala.
+  moyens: [
+    { id: "wave", nom: "Wave",         court: "W",  couleur: "#1DC8FF", numero: "07 48 03 71 74", beneficiaire: "", lien: "", qr: "", ussd: "" },
+    { id: "om",   nom: "Orange Money", court: "OM", couleur: "#FF7900", numero: "07 48 03 71 74", beneficiaire: "", lien: "", qr: "", ussd: "#144#" },
+    { id: "mtn",  nom: "MTN MoMo",     court: "MTN",couleur: "#FFCB05", numero: "05 05 30 67 71", beneficiaire: "", lien: "", qr: "", ussd: "*133#" },
+    { id: "moov", nom: "Moov Money",   court: "M",  couleur: "#0058A8", numero: "",               beneficiaire: "", lien: "", qr: "", ussd: "" }
+  ]
+};
+
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var FILE = "gala353_dons";
+  var etat = { montant: 0, moyen: null, cause: CONFIG.causes[0].nom };
+
+  /* ---- Causes ---- */
+  CONFIG.causes.forEach(function (c, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "cause";
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    var ic = document.createElement("span"); ic.className = "ic"; ic.textContent = c.ic;
+    var t = document.createElement("span"); var n = document.createElement("b"); n.textContent = c.nom;
+    var d = document.createElement("small"); d.textContent = c.detail; t.appendChild(n); t.appendChild(d);
+    b.appendChild(ic); b.appendChild(t);
+    b.addEventListener("click", function () {
+      etat.cause = c.nom;
+      Array.prototype.forEach.call(document.querySelectorAll(".cause"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    });
+    $("causes").appendChild(b);
+  });
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function fcfa(n) { return Number(n).toLocaleString("fr-FR").replace(/\s/g, " ") + " FCFA"; }
+
+  /* ---- Montants ---- */
+  CONFIG.montants.forEach(function (m) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "choix"; b.dataset.m = m;
+    b.setAttribute("aria-pressed", "false"); b.textContent = Number(m).toLocaleString("fr-FR");
+    b.addEventListener("click", function () { $("montant").value = ""; choisirMontant(m); });
+    $("montants").appendChild(b);
+  });
+  $("montant").addEventListener("input", function () {
+    var ch = this.value.replace(/\D/g, "").slice(0, 12);
+    this.value = ch ? Number(ch).toLocaleString("fr-FR").replace(/\s/g, " ") : "";
+    choisirMontant(ch ? +ch : 0, true);
+  });
+  function choisirMontant(m, saisi) {
+    etat.montant = m;
+    Array.prototype.forEach.call(document.querySelectorAll("#montants .choix"), function (b) {
+      b.setAttribute("aria-pressed", !saisi && +b.dataset.m === m ? "true" : "false");
+    });
+    $("e-montant").hidden = true;
+    if (etat.moyen) instructions();
+  }
+
+  /* ---- Moyens ---- */
+  var moyens = CONFIG.moyens.filter(function (m) { return m.numero || m.lien || m.qr; });
+  moyens.forEach(function (m) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "moyen"; b.setAttribute("aria-pressed", "false");
+    var p = document.createElement("span"); p.className = "pastille"; p.style.background = m.couleur; p.textContent = m.court;
+    if (m.id === "mtn") p.style.color = "#0E1B3D";
+    b.appendChild(p); b.appendChild(document.createTextNode(m.nom));
+    b.addEventListener("click", function () {
+      etat.moyen = m;
+      Array.prototype.forEach.call(document.querySelectorAll(".moyen"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      instructions();
+      $("bloc-instr").hidden = false; $("bloc-declarer").hidden = false; $("confirmer").hidden = false;
+      setTimeout(function () { $("bloc-instr").scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    });
+    $("moyens").appendChild(b);
+  });
+  $("moyens").className = "grille " + (moyens.length > 1 ? "g2" : "");
+
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  function instructions() {
+    var m = etat.moyen, box = $("instr"); box.innerHTML = "";
+    var montant = etat.montant ? "<b>" + fcfa(etat.montant) + "</b>" : "le montant de votre choix";
+    if (m.lien) {
+      box.appendChild(el("p", "gros", "Touchez le bouton ci-dessous pour payer " + montant + " avec <b>" + m.nom + "</b>."));
+      var a = el("a", "btn"); a.href = m.lien; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Payer avec " + m.nom;
+      box.appendChild(a);
+    }
+    if (m.qr) {
+      box.appendChild(el("p", "gros", "Ou scannez ce QR code avec l'application <b>" + m.nom + "</b> :"));
+      var im = new Image(); im.src = m.qr; im.alt = "QR de paiement " + m.nom; im.className = "qr-img"; box.appendChild(im);
+    }
+    if (m.numero) {
+      box.appendChild(el("p", "gros", (m.lien || m.qr ? "Ou envoyez " : "Envoyez ") + montant + " par <b>" + m.nom + "</b> au numéro :"));
+      var n = el("div", "numero"); var s = el("strong"); s.textContent = m.numero; n.appendChild(s);
+      var c = el("button", "mini"); c.type = "button"; c.textContent = "Copier";
+      c.addEventListener("click", function () {
+        var brut = m.numero.replace(/\s/g, "");
+        (navigator.clipboard ? navigator.clipboard.writeText(brut) : Promise.reject()).then(function () { c.textContent = "Copié ✓"; })
+          .catch(function () { c.textContent = brut; });
+        setTimeout(function () { c.textContent = "Copier"; }, 2500);
+      });
+      n.appendChild(c); box.appendChild(n);
+      if (m.ussd) {
+        var u = el("a", "btn blanc"); u.href = "tel:" + encodeURIComponent(m.ussd);
+        u.textContent = "Ouvrir le menu " + m.ussd; box.appendChild(u);
+      } else if (m.id === "wave") {
+        box.appendChild(el("p", "indice", "Ouvrez l'application Wave, touchez « Envoyer », puis saisissez le numéro."));
+      }
+    }
+    var b = el("p", "benef"); b.innerHTML = "Avant de valider, vérifiez que le nom affiché est bien&nbsp;: <b></b>";
+    b.querySelector("b").textContent = m.beneficiaire || CONFIG.beneficiaire; box.appendChild(b);
+    box.appendChild(el("div", "alerte", "Ne communiquez jamais votre code secret. Les Lions ne vous le demanderont jamais."));
+  }
+
+  /* ---- Pré-remplissage depuis l'enquête (don.html#n=…&m=…&t=…) ---- */
+  var h = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+  if (h.get("n")) $("nom").value = h.get("n");
+  if (h.get("t")) $("tel").value = h.get("t");
+  if (h.get("m") && /^\d+$/.test(h.get("m"))) {
+    var mm = +h.get("m");
+    if (CONFIG.montants.indexOf(mm) >= 0) choisirMontant(mm);
+    else { $("montant").value = mm.toLocaleString("fr-FR").replace(/\s/g, " "); choisirMontant(mm, true); }
+  }
+
+  /* ---- Déclaration du don ---- */
+  function ko(id, oui) { var c = $(id); c.querySelector(".erreur").hidden = !oui; c.querySelector(".txt").style.borderColor = oui ? "var(--rouge)" : ""; }
+  $("nom").addEventListener("input", function () { ko("c-nom", false); });
+  $("tel").addEventListener("input", function () { ko("c-tel", false); });
+  $("confirmer").addEventListener("click", function () {
+    var ok = true;
+    if (!etat.montant) { $("e-montant").hidden = false; ok = false; }
+    if ($("nom").value.trim().length < 2) { ko("c-nom", true); ok = false; }
+    if ($("tel").value.replace(/\D/g, "").length < 8) { ko("c-tel", true); ok = false; }
+    if (!ok) return;
+    var d = {
+      type: "don", id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10),
+      nom: $("nom").value.trim(), telephone: $("tel").value.trim(), montant: etat.montant,
+      moyen: etat.moyen.nom, cause: etat.cause, reference: $("ref").value.trim(), message: $("message").value.trim()
+    };
+    var f = store(FILE) || []; f.push(d); store(FILE, f);
+    $("page").hidden = true; $("merci").hidden = false; window.scrollTo(0, 0);
+    $("merci-titre").textContent = "Merci, " + d.nom.split(" ")[0] + " !";
+    $("merci-txt").textContent = "Votre don de " + fcfa(d.montant) + " (" + d.cause + ") a bien été signalé à la trésorerie.";
+    vider();
+  });
+  $("autre-don").addEventListener("click", function () { location.hash = ""; location.reload(); });
+
+  /* ---- Envoi + file d'attente hors ligne ---- */
+  var enCours = false;
+  function vider() {
+    var etatEl = $("merci-etat");
+    if (!CONFIG.scriptUrl) { etatEl.textContent = "Mode test : rien n'a été envoyé."; return; }
+    var f = store(FILE) || []; if (!f.length || enCours) { if (!f.length) etatEl.textContent = ""; return; }
+    enCours = true; etatEl.textContent = "Envoi en cours…";
+    var item = f[0];
+    fetch(CONFIG.scriptUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(item), keepalive: true })
+      .then(function () { store(FILE, (store(FILE) || []).filter(function (x) { return x.id !== item.id; })); enCours = false; vider(); })
+      .catch(function () { enCours = false; etatEl.textContent = "Connexion faible : l'information sera envoyée dès le retour du réseau."; setTimeout(vider, 8000); });
+  }
+  window.addEventListener("online", vider);
+  vider();
+})();
+</script>
+</body>
+</html>

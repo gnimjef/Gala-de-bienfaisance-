@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accueil – Scan des billets – Gala 2026</title>
+<meta name="theme-color" content="#00338D">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="img/lions.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{--bleu:#00338D;--bleu2:#0A44A8;--or:#EBB700;--fond:#F5F7FC;--texte:#0E1B3D;--gris:#4A5878;--bord:#CBD5EA;
+  --vert:#1E7B34;--vert-f:#E3F4E6;--rouge:#B3261E;--rouge-f:#FCE8E6;--orange:#9A5B00;--orange-f:#FFF1D6}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte)}
+button,input{font:inherit;color:inherit}
+.app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+.entete{background:var(--bleu);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.entete img{width:40px;height:auto}
+.entete .t{flex:1;min-width:0}
+.entete b{display:block;font-size:16px;line-height:1.2}
+.entete small{color:#D6E0F5;font-size:12px}
+.compteur{background:var(--or);color:var(--bleu);border-radius:12px;padding:6px 10px;text-align:center;line-height:1.1;min-width:76px}
+.compteur strong{display:block;font-size:20px;font-weight:800}
+.compteur span{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+main{flex:1;padding:16px;display:flex;flex-direction:column;gap:14px}
+.carte{background:#fff;border:1px solid #DCE3F2;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:22px;color:var(--bleu)}
+p{margin:0;line-height:1.5}
+.lbl{font-size:14px;font-weight:600}
+.txt{height:54px;border:2px solid var(--bord);border-radius:14px;padding:0 16px;font-size:18px;background:#fff;width:100%;outline:none}
+.txt:focus{border-color:var(--bleu)}
+.pin{letter-spacing:.5em;text-align:center;font-size:26px;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border:0;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;background:var(--or);color:var(--bleu)}
+.btn.bleu{background:var(--bleu);color:#fff}
+.btn.blanc{background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55}
+.rangee{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{font-size:14px;color:var(--rouge);font-weight:600}
+#lecteur{width:100%;border-radius:18px;overflow:hidden;background:#000;min-height:260px}
+#lecteur video{border-radius:18px}
+.resultat{border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center;border:2px solid transparent;min-height:110px}
+.resultat .ico{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:30px;font-weight:800}
+.resultat .etat{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.resultat .qui{font-size:22px;font-weight:800;line-height:1.2;word-break:break-word}
+.resultat .det{font-size:13.5px;color:var(--gris)}
+.r-attente{background:#fff;border-color:#DCE3F2}
+.r-attente .ico{background:#9AA8C7}
+.r-ok{background:var(--vert-f);border-color:var(--vert)} .r-ok .ico{background:var(--vert)} .r-ok .etat{color:var(--vert)}
+.r-deja{background:var(--rouge-f);border-color:var(--rouge)} .r-deja .ico{background:var(--rouge)} .r-deja .etat{color:var(--rouge)}
+.r-inconnu{background:var(--orange-f);border-color:var(--orange)} .r-inconnu .ico{background:var(--orange)} .r-inconnu .etat{color:var(--orange)}
+.r-reseau{background:#EEF1F7;border-color:var(--gris)} .r-reseau .ico{background:var(--gris)} .r-reseau .etat{color:var(--gris)}
+.liste{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:10px;border:1px solid #DCE3F2;border-radius:14px;padding:10px 12px;background:#fff}
+.item div{flex:1;min-width:0}
+.item b{display:block;font-size:15px;line-height:1.3}
+.item small{color:var(--gris);font-size:12.5px}
+.item button{height:42px;padding:0 14px;border-radius:12px;border:0;background:var(--bleu);color:#fff;font-weight:700;cursor:pointer;flex-shrink:0}
+.item .deja{color:var(--rouge);font-weight:700;font-size:13px;flex-shrink:0}
+.pied{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--gris);padding:0 4px 18px}
+.lien{background:none;border:0;color:var(--bleu);font-weight:600;text-decoration:underline;cursor:pointer;padding:6px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="entete">
+    <img src="img/lions.webp" alt="" width="40" height="31">
+    <div class="t"><b>Accueil · Gala 2026</b><small id="poste-aff">Scan des billets</small></div>
+    <div class="compteur" id="compteur" hidden><strong id="c-pres">0</strong><span id="c-tot">/ 0 présents</span></div>
+  </header>
+
+  <!-- ===== Connexion ===== -->
+  <main id="ecran-connexion">
+    <div class="carte">
+      <h1>Connexion de l'équipe d'accueil</h1>
+      <p>Réservé aux membres chargés de l'accueil. Le code PIN vous est donné par l'organisation.</p>
+      <label class="lbl" for="poste">Nom du poste</label>
+      <input class="txt" id="poste" type="text" maxlength="30" placeholder="Ex. Accueil 1 – Annick">
+      <label class="lbl" for="pin">Code PIN</label>
+      <input class="txt pin" id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••">
+      <p class="msg" id="msg-connexion" hidden></p>
+      <button class="btn bleu" type="button" id="connexion">Commencer le scan</button>
+    </div>
+  </main>
+
+  <!-- ===== Scan ===== -->
+  <main id="ecran-scan" hidden>
+    <div id="lecteur"></div>
+    <div class="resultat r-attente" id="resultat" aria-live="assertive">
+      <div class="ico" id="r-ico">…</div>
+      <div>
+        <div class="etat" id="r-etat">Prêt</div>
+        <div class="qui" id="r-qui">Présentez un billet</div>
+        <div class="det" id="r-det">Placez le QR code dans le cadre.</div>
+      </div>
+    </div>
+    <div class="rangee">
+      <button class="btn blanc" type="button" id="btn-chercher">🔎 Chercher un nom</button>
+      <button class="btn blanc" type="button" id="btn-camera">📷 Changer de caméra</button>
+    </div>
+    <div class="carte" id="bloc-chercher" hidden>
+      <label class="lbl" for="q">Nom, téléphone ou code du billet</label>
+      <input class="txt" id="q" type="search" placeholder="Ex. Kouassi" autocomplete="off">
+      <div class="liste" id="liste"></div>
+      <p class="det" style="font-size:12.5px;color:var(--gris)">À utiliser si le participant n'a pas son QR code (téléphone déchargé…). Vérifiez son identité.</p>
+    </div>
+  </main>
+
+  <div class="pied" id="pied" hidden>
+    <span id="etat-reseau">● En ligne</span>
+    <button class="lien" type="button" id="deconnexion">Se déconnecter</button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   RÉGLAGE — coller ici l'adresse de l'application Web Google Apps Script
+   ===================================================================== */
+var CONFIG = {
+  scriptUrl: "" // ex. "https://script.google.com/macros/s/XXXXXXXX/exec"
+};
+
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var CLE = "gala353_accueil";
+  var session = lire() || {};
+  var scanner = null, cameras = [], camIdx = 0;
+  var dernier = { code: "", t: 0 }, occupe = false;
+
+  function lire() { try { return JSON.parse(localStorage.getItem(CLE) || "null"); } catch (e) { return null; } }
+  function ecrire(v) { try { v ? localStorage.setItem(CLE, JSON.stringify(v)) : localStorage.removeItem(CLE); } catch (e) {} }
+
+  function api(params) {
+    if (!CONFIG.scriptUrl) return Promise.reject(new Error("config"));
+    params.pin = session.pin; params.poste = session.poste || ""; params.t = Date.now();
+    var qs = Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var minuterie = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    return fetch(CONFIG.scriptUrl + "?" + qs, ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { return r.json(); })
+      .finally(function () { clearTimeout(minuterie); });
+  }
+
+  /* ---------- Connexion ---------- */
+  $("poste").value = session.poste || "";
+  $("connexion").addEventListener("click", connecter);
+  $("pin").addEventListener("keydown", function (e) { if (e.key === "Enter") connecter(); });
+  function connecter() {
+    var pin = $("pin").value.trim(), poste = $("poste").value.trim();
+    var m = $("msg-connexion");
+    if (!CONFIG.scriptUrl) { m.textContent = "Page non configurée : l'adresse du script Google manque (voir le guide)."; m.hidden = false; return; }
+    if (!pin) { m.textContent = "Entrez le code PIN."; m.hidden = false; return; }
+    $("connexion").disabled = true; m.hidden = true;
+    session = { pin: pin, poste: poste || "Accueil" };
+    api({ action: "verifier" }).then(function (r) {
+      $("connexion").disabled = false;
+      if (r.etat === "pin") { m.textContent = "Code PIN incorrect."; m.hidden = false; return; }
+      ecrire(session); demarrer(r.stats);
+    }).catch(function () {
+      $("connexion").disabled = false;
+      m.textContent = "Pas de connexion internet. Vérifiez le réseau puis réessayez."; m.hidden = false;
+    });
+  }
+
+  $("deconnexion").addEventListener("click", function () {
+    if (!confirm("Se déconnecter de ce téléphone ?")) return;
+    ecrire(null); location.reload();
+  });
+
+  /* ---------- Scan ---------- */
+  function demarrer(stats) {
+    $("ecran-connexion").hidden = true;
+    $("ecran-scan").hidden = false; $("pied").hidden = false; $("compteur").hidden = false;
+    $("poste-aff").textContent = session.poste;
+    majStats(stats);
+    if (!window.Html5Qrcode) { afficher("reseau", "!", "Caméra indisponible", "Le lecteur n'a pas pu se charger (réseau). Utilisez « Chercher un nom ».", ""); return; }
+    scanner = new Html5Qrcode("lecteur", { verbose: false });
+    Html5Qrcode.getCameras().then(function (liste) {
+      cameras = liste || [];
+      var arriere = cameras.findIndex(function (c) { return /back|arri|rear|environment/i.test(c.label); });
+      camIdx = arriere >= 0 ? arriere : Math.max(cameras.length - 1, 0);
+      lancerCamera();
+    }).catch(function () {
+      afficher("reseau", "!", "Caméra refusée", "Autorisez l'accès à la caméra dans le navigateur, puis rechargez la page.", "");
+    });
+  }
+
+  function lancerCamera() {
+    var cible = cameras.length ? cameras[camIdx].id : { facingMode: "environment" };
+    scanner.start(cible, { fps: 10, qrbox: function (w, h) { var s = Math.floor(Math.min(w, h) * 0.7); return { width: s, height: s }; } },
+      surLecture, function () {}).catch(function () {
+      afficher("reseau", "!", "Caméra indisponible", "Impossible de démarrer la caméra. Essayez « Changer de caméra ».", "");
+    });
+  }
+
+  $("btn-camera").addEventListener("click", function () {
+    if (!scanner || cameras.length < 2) return;
+    camIdx = (camIdx + 1) % cameras.length;
+    scanner.stop().then(lancerCamera).catch(lancerCamera);
+  });
+
+  function surLecture(texte) {
+    var now = Date.now();
+    if (occupe) return;
+    if (texte === dernier.code && now - dernier.t < 5000) return; // même billet encore devant la caméra
+    dernier = { code: texte, t: now };
+    pointer(texte);
+  }
+
+  function pointer(code) {
+    occupe = true;
+    afficher("attente", "…", "Vérification", code, "");
+    api({ action: "pointer", code: code }).then(function (r) {
+      occupe = false;
+      if (r.etat === "pin") { ecrire(null); alert("Le code PIN a changé. Reconnectez-vous."); location.reload(); return; }
+      majStats(r.stats);
+      if (r.etat === "ok") {
+        afficher("ok", "✓", "Bienvenue", r.nom, (r.club ? r.club + " · " : "") + "Entrée validée à " + r.heure);
+        signal(true);
+      } else if (r.etat === "deja") {
+        afficher("deja", "✕", "Billet déjà utilisé", r.nom, "Entré(e) à " + r.heure + (r.par ? " (" + r.par + ")" : "") + ". Ne pas laisser entrer : prévenir un responsable.");
+        signal(false);
+      } else if (r.etat === "inconnu") {
+        afficher("inconnu", "?", "Billet inconnu", r.code || "Code illisible", "Ce code n'est pas dans la liste. Cherchez le nom ou prévenez un responsable.");
+        signal(false);
+      } else {
+        afficher("reseau", "!", "Erreur", "Réessayez", r.message || "");
+      }
+    }).catch(function () {
+      occupe = false; dernier = { code: "", t: 0 };
+      afficher("reseau", "!", "Pas de réseau", "Billet NON vérifié", "Rapprochez-vous du Wi-Fi ou attendez le réseau, puis scannez à nouveau.");
+      signal(false);
+    });
+  }
+
+  function afficher(type, ico, etat, qui, det) {
+    $("resultat").className = "resultat r-" + type;
+    $("r-ico").textContent = ico; $("r-etat").textContent = etat;
+    $("r-qui").textContent = qui || ""; $("r-det").textContent = det || "";
+  }
+
+  function majStats(s) {
+    if (!s) return;
+    $("c-pres").textContent = s.presents;
+    $("c-tot").textContent = "/ " + s.total + " présents";
+  }
+
+  var audio = null;
+  function signal(bon) {
+    try { navigator.vibrate && navigator.vibrate(bon ? 120 : [200, 100, 200]); } catch (e) {}
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = bon ? 880 : 220; o.type = bon ? "sine" : "square";
+      g.gain.value = 0.08; o.connect(g); g.connect(audio.destination);
+      o.start(); o.stop(audio.currentTime + (bon ? 0.15 : 0.45));
+    } catch (e) {}
+  }
+
+  /* ---------- Recherche manuelle ---------- */
+  $("btn-chercher").addEventListener("click", function () {
+    var b = $("bloc-chercher"); b.hidden = !b.hidden;
+    if (!b.hidden) { $("q").focus(); b.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  var tq;
+  $("q").addEventListener("input", function () {
+    clearTimeout(tq);
+    var q = this.value.trim();
+    if (q.length < 2) { $("liste").innerHTML = ""; return; }
+    tq = setTimeout(function () {
+      $("liste").innerHTML = '<small style="color:#4A5878">Recherche…</small>';
+      api({ action: "chercher", q: q }).then(function (r) {
+        var L = $("liste"); L.innerHTML = "";
+        if (!r.resultats || !r.resultats.length) { L.innerHTML = '<small style="color:#4A5878">Aucun résultat.</small>'; return; }
+        r.resultats.forEach(function (p) {
+          var d = document.createElement("div"); d.className = "item";
+          var t = document.createElement("div");
+          var b = document.createElement("b"); b.textContent = p.nom;
+          var s = document.createElement("small"); s.textContent = p.code + (p.club ? " · " + p.club : "");
+          t.appendChild(b); t.appendChild(s); d.appendChild(t);
+          if (p.present) { var x = document.createElement("span"); x.className = "deja"; x.textContent = "Déjà entré(e)"; d.appendChild(x); }
+          else {
+            var btn = document.createElement("button"); btn.type = "button"; btn.textContent = "Pointer";
+            btn.addEventListener("click", function () {
+              if (!confirm("Pointer " + p.nom + " comme présent(e) ?")) return;
+              pointer(p.code); $("q").value = ""; L.innerHTML = ""; $("bloc-chercher").hidden = true;
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+            d.appendChild(btn);
+          }
+          L.appendChild(d);
+        });
+      }).catch(function () { $("liste").innerHTML = '<small style="color:#B3261E">Pas de réseau.</small>'; });
+    }, 350);
+  });
+
+  /* ---------- Réseau ---------- */
+  function majReseau() {
+    var e = $("etat-reseau");
+    e.textContent = navigator.onLine ? "● En ligne" : "● Hors ligne";
+    e.style.color = navigator.onLine ? "#1E7B34" : "#B3261E";
+  }
+  window.addEventListener("online", majReseau); window.addEventListener("offline", majReseau); majReseau();
+
+  // Rafraîchit le compteur toutes les 30 s (plusieurs postes d'accueil)
+  setInterval(function () {
+    if (!$("ecran-scan").hidden && !occupe && navigator.onLine) api({ action: "stats" }).then(function (r) { majStats(r.stats); }).catch(function () {});
+  }, 30000);
+
+  /* ---------- Démarrage ---------- */
+  if (session.pin && CONFIG.scriptUrl) {
+    api({ action: "verifier" }).then(function (r) {
+      if (r.etat === "pin") { ecrire(null); return; }
+      demarrer(r.stats);
+    }).catch(function () { demarrer(null); });
+  }
+})();
+</script>
+</body>
+</html>
