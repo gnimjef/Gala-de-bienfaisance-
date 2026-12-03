@@ -21,6 +21,7 @@
 html,body{margin:0;height:100%}
 body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit;color:inherit}
+@media (min-width:520px){body{background:radial-gradient(120% 90% at 50% 0%,#0A44A8 0%,#00338D 45%,#071A4A 100%) fixed}}
 .app{max-width:480px;margin:0 auto;min-height:100%;min-height:100dvh;display:flex;flex-direction:column;background:var(--fond);position:relative}
 [hidden]{display:none!important}
 
@@ -49,6 +50,11 @@ h1{margin:0;font-weight:800}
 .signature em{font-style:italic;font-weight:700;color:var(--or)}
 .edition{margin:0;font-size:30px;font-weight:800;line-height:1.1;color:var(--or)}
 
+/* Fanions sur l'accueil */
+.fanions-accueil{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:18px}
+.fanions-accueil img{height:44px;width:auto;max-width:13%;object-fit:contain;border-radius:4px;background:#fff;padding:2px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.fanions-accueil img.gouv{height:58px;max-width:15%}
+.logo.gouv{width:84px}.logo.gouv img{height:82px}
 /* Boutons */
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border:0;border-radius:16px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none}
 .btn-or{background:var(--or);color:var(--bleu)}
@@ -116,6 +122,7 @@ h1{margin:0;font-weight:800}
 .impact{background:var(--or-clair);border:1px solid var(--or);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
 .impact p{margin:0;font-size:13px;line-height:1.5}
 .impact strong{color:var(--bleu)}
+.actions-dons{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.4}
 .coeur{flex-shrink:0;width:46px;height:46px;margin:-8px -6px -8px -8px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .coeur svg{fill:none;stroke:#00338D;transition:fill .2s,stroke .2s}
 .coeur[aria-pressed="true"] svg{fill:#E0245E;stroke:#E0245E;animation:bat .45s ease}
@@ -159,11 +166,11 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
 .attente{font-size:12px;color:var(--or);text-align:center;margin:0}
 
 /* Signature GNIMIAA */
-.gnimiaa{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 12px 4px;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);text-align:center;position:relative}
-.gnimiaa .g-real{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#B9C8EA}
-.gnimiaa img{width:150px;height:auto;display:block}
-.gnimiaa .g-sig{font-size:12.5px;font-style:italic;color:#fff;line-height:1.4}
-.gnimiaa .g-wa{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#25D366;color:#fff;font-size:14px;font-weight:700;text-decoration:none;margin-top:4px}
+.gnimiaa{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 12px 2px;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);text-align:center;position:relative}
+.gnimiaa .g-real{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#B9C8EA}
+.gnimiaa img{width:110px;height:auto;display:block}
+.gnimiaa .g-sig{font-size:11px;font-style:italic;color:#fff;line-height:1.4}
+.gnimiaa .g-wa{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:#25D366;color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;margin-top:4px}
 .gnimiaa .g-wa:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -179,12 +186,13 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     <span class="date">Samedi 12 déc. 2026 · Pullman Hôtel, Plateau</span>
   </div>
   <div class="accueil-centre">
-    <img src="img/lions.webp" alt="Lions International" width="150" height="116" style="width:130px">
+    <img src="img/lions.webp" alt="Lions International" width="110" height="110" style="width:110px">
     <div>
       <p class="edition">Grand Dîner Gala Prestige</p>
       <p class="theme-sous">de bienfaisance · au service des plus vulnérables</p>
       <h1>Votre avis compte&nbsp;!</h1>
       <p class="intro">Merci d'être avec nous ce soir. En 2 minutes, aidez-nous à faire encore mieux la prochaine fois… et découvrez comment soutenir nos œuvres.</p>
+      <div class="fanions-accueil" id="fanions-accueil" aria-label="Le Gouverneur et les clubs de la Zone 353"></div>
     </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:14px;position:relative">
@@ -206,7 +214,7 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
     </button>
     <div class="marque">
-      <div class="marque-ligne"><img src="img/lions.webp" alt="Lions International" width="44" height="34" style="width:44px"><b>Gala 2026</b></div>
+      <div class="marque-ligne"><img src="img/lions.webp" alt="Lions International" width="40" height="40" style="width:40px"><b>Gala 2026</b></div>
       <small>Zone 353 · Dîner de bienfaisance</small>
     </div>
   </div>
@@ -301,15 +309,24 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     </div>
   </div>
   <div class="champ">
-    <span class="lbl" id="l-fonds">Savez-vous quelles causes soutiennent les fonds récoltés ce soir&nbsp;?</span>
+    <span class="lbl" id="l-fonds">Savez-vous à quoi servent vos dons ce soir&nbsp;?</span>
     <div class="grille g2" role="group" aria-labelledby="l-fonds" data-unique="connaitCauses">
       <button type="button" class="choix" data-v="Oui" aria-pressed="false">Oui</button>
       <button type="button" class="choix" data-v="Pas vraiment" aria-pressed="false">Pas vraiment</button>
     </div>
   </div>
-  <div class="impact" id="impact" hidden>
+  <div class="impact" id="impact">
     <button type="button" class="coeur" id="coeur" aria-label="J'aime cette action" aria-pressed="false"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></button>
-    <p><strong>Ce soir, vous soutenez des actions concrètes :</strong> réhabilitation de salles de classe et cantine scolaire (Gagnoa, Daloa), couveuses et matériel pédiatrique (hôpitaux de Gagnoa, Assinie, Agboville), 1&nbsp;000 dépistages du diabète et de l'hypertension, 300 paires de lunettes, 1&nbsp;000 repas et des moustiquaires pour les familles vulnérables.</p>
+    <div>
+      <p><strong>À quoi servent vos dons&nbsp;?</strong></p>
+      <ul class="actions-dons">
+        <li>🏫 Salles de classe et cantine scolaire · Gagnoa, Daloa</li>
+        <li>👶 Couveuses et matériel pédiatrique · hôpitaux de Gagnoa, Assinie, Agboville</li>
+        <li>🩺 2&nbsp;000 dépistages du diabète et de l'hypertension</li>
+        <li>👓 500 consultations et 300 paires de lunettes</li>
+        <li>🍲 1&nbsp;000 repas et des moustiquaires pour les familles vulnérables</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -384,7 +401,7 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
 <section id="merci" class="bleu" data-ecran="6" hidden>
   <div class="rond" style="left:-90px;top:120px;width:200px;height:200px;border-width:30px" aria-hidden="true"></div>
   <div class="marque">
-    <div class="marque-ligne"><img src="img/lions.webp" alt="Lions International" width="44" height="34" style="width:44px"><b>Gala 2026</b></div>
+    <div class="marque-ligne"><img src="img/lions.webp" alt="Lions International" width="40" height="40" style="width:40px"><b>Gala 2026</b></div>
     <small>Zone 353 · Dîner de bienfaisance</small>
   </div>
   <div class="merci-tete">
@@ -429,7 +446,7 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
    ===================================================================== */
 var CONFIG = {
   // Adresse de l'application Web Google Apps Script (voir GUIDE.md). Laisser vide = mode test.
-  scriptUrl: "",
+  scriptUrl: "https://script.google.com/macros/s/AKfycbxBWX1na-UYBt_kZzjRygiYzc635V2t6Ys0R9v-ctKSBE5ui6ObTQNFeg6hhsW8Xc0ItQ/exec",
   // Fanion du Gouverneur du District 403 A2.
   gouverneurLogo: "img/gouverneur.webp",
   // Clubs de la Zone 353, dans l'ordre d'affichage (après le Gouverneur).
@@ -442,7 +459,11 @@ var CONFIG = {
     { nom: "Pyramide",      logo: "img/pyramide.webp" }
   ],
   // Partenaires : { nom: "…", logo: "img/partenaires/xxx.webp" }. Vide = bloc masqué.
-  sponsors: [],
+  sponsors: [
+    { nom: "NCI – Nouvelle Chaîne Ivoirienne", logo: "img/partenaires/nci.webp" },
+    { nom: "Nostalgie", logo: "img/partenaires/nostalgie.webp" },
+    { nom: "Label Ave Optic", logo: "img/partenaires/labelave.webp" }
+  ],
   // Tant qu'il n'y a pas de logo : true = emplacements réservés visibles, false = bloc masqué.
   reserverSponsors: false
 };
@@ -523,8 +544,7 @@ var CONFIG = {
       $$(".choix", g).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       if (cle === "statut") majStatut();
       if (cle === "connaitCauses") {
-        $("#impact").hidden = etat.connaitCauses !== "Pas vraiment";
-        if (!$("#impact").hidden && e.isTrusted) setTimeout(function () { $("#impact").scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+        if (etat.connaitCauses === "Pas vraiment" && e.isTrusted) setTimeout(function () { $("#impact").scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
       }
       effacerErreur(g.closest(".champ"));
       sauver();
@@ -769,7 +789,7 @@ var CONFIG = {
     $$(".choix").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
     CRITERES.forEach(function (c) { peindreEtoiles(c[0]); });
     ["lion-autre", "invite-autre"].forEach(function (id) { $("#" + id).hidden = true; });
-    $("#impact").hidden = true; $("#coeur").setAttribute("aria-pressed", "false");
+    $("#coeur").setAttribute("aria-pressed", "false");
     $("#lien-don").href = "don.html"; $("#lien-don-txt").textContent = "Faire un don maintenant";
     $$(".ko").forEach(effacerErreur); majStatut(); majContact();
     aller(0);
@@ -783,7 +803,13 @@ var CONFIG = {
     return d;
   }
   var lc = $("#logos-clubs");
-  lc.appendChild(logo("Gouverneur", CONFIG.gouverneurLogo, "Logo du Gouverneur"));
+  var lg = logo("Gouverneur", CONFIG.gouverneurLogo, "Fanion du Gouverneur"); lg.classList.add("gouv"); lc.appendChild(lg);
+  var fa = $("#fanions-accueil");
+  [{ nom: "Gouverneur", logo: CONFIG.gouverneurLogo, gouv: true }].concat(CONFIG.clubs).forEach(function (c) {
+    if (!c.logo) return;
+    var im = new Image(); im.src = c.logo; im.alt = c.gouv ? "Fanion du Gouverneur" : "Fanion " + c.nom; im.decoding = "async";
+    if (c.gouv) im.className = "gouv"; fa.appendChild(im);
+  });
   CONFIG.clubs.forEach(function (c) { lc.appendChild(logo(c.nom, c.logo, "Fanion " + c.nom)); });
   if (!CONFIG.sponsors.length && CONFIG.reserverSponsors) {
     $("#bloc-sponsors").hidden = false;

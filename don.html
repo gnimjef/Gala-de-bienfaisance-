@@ -17,7 +17,8 @@
 html,body{margin:0;min-height:100%}
 body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit;color:inherit}
-.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+@media (min-width:520px){body{background:radial-gradient(120% 90% at 50% 0%,#0A44A8 0%,#00338D 45%,#071A4A 100%) fixed}}
+.app{background:var(--fond);max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 .tete{background:var(--bleu);color:#fff;padding:22px 22px 26px;position:relative;overflow:hidden}
 .rond{position:absolute;border-radius:50%;border:30px solid var(--bleu2);pointer-events:none}
@@ -79,11 +80,11 @@ textarea{min-height:90px;border:2px solid var(--bord);border-radius:14px;padding
 body:has(#merci:not([hidden])){background:var(--bleu)}
 
 /* Signature GNIMIAA */
-.gnimiaa{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 12px 4px;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);text-align:center;position:relative}
-.gnimiaa .g-real{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#B9C8EA}
-.gnimiaa img{width:150px;height:auto;display:block}
-.gnimiaa .g-sig{font-size:12.5px;font-style:italic;color:#fff;line-height:1.4}
-.gnimiaa .g-wa{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#25D366;color:#fff;font-size:14px;font-weight:700;text-decoration:none;margin-top:4px}
+.gnimiaa{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 12px 2px;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);text-align:center;position:relative}
+.gnimiaa .g-real{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#B9C8EA}
+.gnimiaa img{width:110px;height:auto;display:block}
+.gnimiaa .g-sig{font-size:11px;font-style:italic;color:#fff;line-height:1.4}
+.gnimiaa .g-wa{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:#25D366;color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;margin-top:4px}
 .gnimiaa .g-wa:active{transform:scale(.97)}
 </style>
 </head>
@@ -94,7 +95,7 @@ body:has(#merci:not([hidden])){background:var(--bleu)}
   <header class="tete">
     <div class="rond" style="right:-80px;top:-80px;width:220px;height:220px" aria-hidden="true"></div>
     <div class="tete-l">
-      <img src="img/lions.webp" alt="Lions International" width="52" height="40">
+      <img src="img/lions.webp" alt="Lions International" width="48" height="48" style="width:48px">
       <div><small>Lions Clubs · Zone 353</small><b>Grand Dîner Gala Prestige de bienfaisance</b></div>
     </div>
     <h1>Faire un don</h1>
@@ -183,7 +184,7 @@ body:has(#merci:not([hidden])){background:var(--bleu)}
    ===================================================================== */
 var CONFIG = {
   // Adresse de l'application Web Google Apps Script (la même que l'enquête). Vide = mode test.
-  scriptUrl: "",
+  scriptUrl: "https://script.google.com/macros/s/AKfycbxBWX1na-UYBt_kZzjRygiYzc635V2t6Ys0R9v-ctKSBE5ui6ObTQNFeg6hhsW8Xc0ItQ/exec",
   // Nom que le donateur doit voir s'afficher dans son application avant de valider.
   beneficiaire: "Marie-Estelle KOUAKOU – Trésorière Zone 353",
   montants: [5000, 10000, 25000, 50000, 100000, 250000],

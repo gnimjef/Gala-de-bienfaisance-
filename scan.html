@@ -21,7 +21,7 @@ button,input{font:inherit;color:inherit}
 .app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 .entete{background:var(--bleu);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
-.entete img{width:40px;height:auto}
+.entete img{width:38px;height:38px}
 .entete .t{flex:1;min-width:0}
 .entete b{display:block;font-size:16px;line-height:1.2}
 .entete small{color:#D6E0F5;font-size:12px}
@@ -70,7 +70,7 @@ p{margin:0;line-height:1.5}
 <body>
 <div class="app">
   <header class="entete">
-    <img src="img/lions.webp" alt="" width="40" height="31">
+    <img src="img/lions.webp" alt="" width="38" height="38">
     <div class="t"><b>Accueil · Gala 2026</b><small id="poste-aff">Scan des billets</small></div>
     <div class="compteur" id="compteur" hidden><strong id="c-pres">0</strong><span id="c-tot">/ 0 présents</span></div>
   </header>
@@ -123,7 +123,7 @@ p{margin:0;line-height:1.5}
    RÉGLAGE — coller ici l'adresse de l'application Web Google Apps Script
    ===================================================================== */
 var CONFIG = {
-  scriptUrl: "" // ex. "https://script.google.com/macros/s/XXXXXXXX/exec"
+  scriptUrl: "https://script.google.com/macros/s/AKfycbxBWX1na-UYBt_kZzjRygiYzc635V2t6Ys0R9v-ctKSBE5ui6ObTQNFeg6hhsW8Xc0ItQ/exec" // ex. "https://script.google.com/macros/s/XXXXXXXX/exec"
 };
 
 (function () {
