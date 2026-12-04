@@ -129,6 +129,17 @@ h1{margin:0;font-weight:800}
 .case{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--bord);background:#fff;font-size:15px;font-weight:600;cursor:pointer}
 .case input{width:20px;height:20px;accent-color:var(--bleu);margin:0;flex-shrink:0}
 .case:has(input:checked){border-color:var(--bleu);background:#E8EEFB}
+.don-causes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.don-cause{min-height:38px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--bord);background:#fff;font-size:13px;font-weight:600;color:var(--texte);cursor:pointer;text-align:left;line-height:1.25}
+.don-cause[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.don-canal{background:var(--fond);border:2px dashed var(--bord);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.don-canal p{margin:0;font-size:14px;line-height:1.5}
+.don-num{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.don-num strong{font-size:21px;font-weight:800;letter-spacing:.05em;color:var(--bleu)}
+.don-num button{height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--bleu);color:#fff;font-weight:700;font-size:14px;cursor:pointer;flex-shrink:0}
+.don-ussd{display:flex;align-items:center;justify-content:center;height:46px;border-radius:12px;border:2px solid var(--bleu);color:var(--bleu);font-weight:700;font-size:15px;text-decoration:none;background:#fff}
+.don-merci{display:flex;flex-direction:column;gap:4px;background:#E3F4E6;border:1.5px solid #1E7B34;border-radius:14px;padding:14px;color:#1E7B34;font-size:14px;line-height:1.45}
+.don-merci b{font-size:16px}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--gris);cursor:pointer}
 .consent input{width:20px;height:20px;accent-color:var(--bleu);margin:0;flex-shrink:0}
 
@@ -337,17 +348,43 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
   </div>
   <div style="display:flex;flex-direction:column;gap:8px" id="interets">
     <label class="case"><input type="checkbox" value="Rejoindre le Lions Club">Rejoindre le Lions Club</label>
-    <label class="case"><input type="checkbox" value="Faire un don">Faire un don (Wave, Orange, MTN)</label>
+    <label class="case"><input type="checkbox" value="Faire un don">Faire un don</label>
     <label class="case"><input type="checkbox" value="Devenir partenaire / sponsor">Devenir partenaire / sponsor</label>
     <label class="case"><input type="checkbox" value="Être bénévole">Être bénévole sur nos actions</label>
   </div>
+  <div class="bloc" id="b-don" hidden>
+    <div id="don-form" style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <span class="lbl" style="font-size:13px;color:var(--bleu)">Quelles causes voulez-vous soutenir&nbsp;? <span class="opt">(plusieurs choix possibles)</span></span>
+        <div class="don-causes" id="don-causes"></div>
+      </div>
+      <div class="champ" id="c-don-montant" style="gap:6px">
+        <span class="lbl" style="font-size:13px">Montant de votre don (FCFA) <span class="req">*</span></span>
+        <div class="grille g3" id="don-montants"></div>
+        <input class="txt petit" id="don-montant" type="text" inputmode="numeric" maxlength="15" placeholder="Autre montant" aria-label="Autre montant en FCFA">
+        <p class="erreur" hidden>Choisissez ou saisissez un montant.</p>
+      </div>
+      <div class="champ" id="c-don-moyen" style="gap:6px">
+        <span class="lbl" style="font-size:13px">Moyen de paiement <span class="req">*</span></span>
+        <div class="grille g3" id="don-moyens"></div>
+        <p class="erreur" hidden>Choisissez un moyen de paiement.</p>
+        <div class="don-canal" id="don-canal" hidden></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="don-anonyme">Je préfère rester anonyme</label>
+      <div class="champ" id="c-don-tel" style="gap:4px">
+        <label class="lbl" for="don-tel" style="font-size:13px">Numéro utilisé pour payer <span class="req" id="don-tel-req">*</span><span class="opt" id="don-tel-opt" hidden>(facultatif)</span></label>
+        <input class="txt petit" id="don-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="07 00 00 00 00">
+        <p class="erreur" hidden>Ce numéro nous permet de retrouver votre paiement et de vous remercier. Il ne sera ni affiché ni utilisé à d'autres fins.</p>
+      </div>
+      <button class="btn btn-bleu" type="button" id="don-envoye" style="height:50px;font-size:16px">J'ai envoyé mon don</button>
+    </div>
+    <div class="don-merci" id="don-merci" hidden>
+      <b>Merci pour votre don&nbsp;!</b>
+      <span id="don-merci-txt"></span>
+    </div>
+  </div>
   <div class="bloc" id="b-contact" hidden>
     <span class="lbl" style="font-size:13px;color:var(--bleu)">Pour qu'un membre vous recontacte</span>
-    <div class="champ" id="c-montant" style="gap:4px" hidden>
-      <label class="lbl" for="montant" style="font-size:13px">Montant du don envisagé (FCFA) <span class="req">*</span></label>
-      <input class="txt petit" id="montant" type="text" inputmode="numeric" maxlength="15" placeholder="Ex. 50 000">
-      <p class="erreur" hidden>Indiquez le montant que vous souhaitez donner.</p>
-    </div>
     <div class="champ" id="c-societe" style="gap:4px" hidden>
       <label class="lbl" for="societe" style="font-size:13px">Nom de la société <span class="req">*</span></label>
       <input class="txt petit" id="societe" type="text" autocomplete="organization" maxlength="100" placeholder="Nom de votre entreprise">
@@ -418,11 +455,6 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     <div class="logos-grille" id="logos-sponsors"></div>
   </div>
   <div class="merci-bas">
-    <a class="btn btn-or" id="lien-don" href="don.html" style="height:56px;font-size:16px">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>
-      <span id="lien-don-txt">Faire un don maintenant</span>
-    </a>
-    <p class="pied" style="margin-top:-2px">Wave · Orange Money · MTN MoMo</p>
     <button class="lien-autre" type="button" id="nouvelle">Faire répondre une autre personne</button>
     <p class="signature"><b>Lions Club International</b><span>« <em>L'amitié, la vraie</em> au cœur du service Lions »</span></p>
     <div class="gnimiaa">
@@ -444,6 +476,17 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
    RÉGLAGES — à modifier ici uniquement
    ===================================================================== */
 var CONFIG = {
+  // Don à l'étape 4
+  don: {
+    montants: [5000, 10000, 25000, 50000, 100000, 250000],
+    causes: ["Là où c'est le plus utile", "Jeunesse et éducation", "Cancer infantile", "Préservation de la vue",
+      "Diabète et hypertension", "Lutte contre la faim", "Lutte contre le paludisme", "Environnement", "Lutte contre la toxicomanie"],
+    moyens: [
+      { nom: "Wave", numero: "07 48 03 71 74", ussd: "", aide: "Ouvrez l'application Wave, touchez « Envoyer » et saisissez ce numéro." },
+      { nom: "Orange Money", numero: "07 48 03 71 74", ussd: "#144#", aide: "" },
+      { nom: "MTN", numero: "05 05 30 67 71", ussd: "*133#", aide: "" }
+    ]
+  },
   // Adresse de l'application Web Google Apps Script (voir GUIDE.md). Laisser vide = mode test.
   scriptUrl: "https://script.google.com/macros/s/AKfycbxBWX1na-UYBt_kZzjRygiYzc635V2t6Ys0R9v-ctKSBE5ui6ObTQNFeg6hhsW8Xc0ItQ/exec",
   // Fanion du Gouverneur du District 403 A2.
@@ -584,11 +627,11 @@ var CONFIG = {
     });
   });
   function interets() { return cases.filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); }
-  function aSuivre() { return interets().filter(function (v) { return v !== NON; }); }
+  function aSuivre() { return interets().filter(function (v) { return v !== NON && v !== "Faire un don"; }); }
   function veut(v) { return interets().indexOf(v) >= 0; }
   function majContact() {
     $("#b-contact").hidden = aSuivre().length === 0;
-    $("#c-montant").hidden = !veut("Faire un don");
+    $("#b-don").hidden = !veut("Faire un don");
     $("#c-societe").hidden = !veut("Devenir partenaire / sponsor");
     if (!$("#c-societe").hidden && !$("#societe").value && $("#entreprise").value) $("#societe").value = $("#entreprise").value.trim();
     majBouton();
@@ -598,6 +641,92 @@ var CONFIG = {
     var passer = interets().length === 0;
     $("#suivant").className = "btn " + (passer ? "btn-passer" : "btn-or");
     $("#suivant").firstChild.nodeValue = passer ? "Passer cette étape " : "Suivant ";
+  }
+
+  /* ---- Don à l'étape 4 ---- */
+  var don = { causes: [], montant: 0, moyen: null, envoye: false };
+  function fcfa(n) { return Number(n).toLocaleString("fr-FR").replace(/\s/g, "\u00a0") + "\u00a0FCFA"; }
+  CONFIG.don.causes.forEach(function (c) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "don-cause"; b.textContent = c; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on ? "true" : "false");
+      don.causes = $$(".don-cause").filter(function (x) { return x.getAttribute("aria-pressed") === "true"; }).map(function (x) { return x.textContent; });
+    });
+    $("#don-causes").appendChild(b);
+  });
+  CONFIG.don.montants.forEach(function (m) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "choix"; b.dataset.m = m; b.setAttribute("aria-pressed", "false");
+    b.textContent = Number(m).toLocaleString("fr-FR");
+    b.addEventListener("click", function () { $("#don-montant").value = ""; choisirMontant(m, false); });
+    $("#don-montants").appendChild(b);
+  });
+  function choisirMontant(m, saisi) {
+    don.montant = m;
+    $$("#don-montants .choix").forEach(function (b) { b.setAttribute("aria-pressed", !saisi && +b.dataset.m === m ? "true" : "false"); });
+    effacerErreur($("#c-don-montant"));
+  }
+  $("#don-montant").addEventListener("input", function () {
+    var ch = this.value.replace(/\D/g, "").slice(0, 12);
+    this.value = ch ? Number(ch).toLocaleString("fr-FR").replace(/\s/g, "\u00a0") : "";
+    choisirMontant(ch ? +ch : 0, true);
+  });
+  CONFIG.don.moyens.forEach(function (m) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "choix"; b.textContent = m.nom; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      don.moyen = m;
+      $$("#don-moyens .choix").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      effacerErreur($("#c-don-moyen")); afficherCanal(m);
+    });
+    $("#don-moyens").appendChild(b);
+  });
+  function afficherCanal(m) {
+    var c = $("#don-canal"); c.innerHTML = ""; c.hidden = false;
+    var p = document.createElement("p"); p.textContent = "Envoyez votre don par " + m.nom + " au numéro :"; c.appendChild(p);
+    var n = document.createElement("div"); n.className = "don-num";
+    var st = document.createElement("strong"); st.textContent = m.numero; n.appendChild(st);
+    var cp = document.createElement("button"); cp.type = "button"; cp.textContent = "Copier";
+    cp.addEventListener("click", function () {
+      var brut = m.numero.replace(/\s/g, "");
+      (navigator.clipboard ? navigator.clipboard.writeText(brut) : Promise.reject()).then(function () { cp.textContent = "Copié ✓"; }).catch(function () { cp.textContent = brut; });
+      setTimeout(function () { cp.textContent = "Copier"; }, 2500);
+    });
+    n.appendChild(cp); c.appendChild(n);
+    if (m.ussd) { var a = document.createElement("a"); a.className = "don-ussd"; a.href = "tel:" + encodeURIComponent(m.ussd); a.textContent = "Ouvrir le menu " + m.ussd; c.appendChild(a); }
+    if (m.aide) { var h = document.createElement("p"); h.textContent = m.aide; h.style.fontSize = "13px"; h.style.color = "var(--gris)"; c.appendChild(h); }
+  }
+  function donTelValide() { return $("#don-anonyme").checked || $("#don-tel").value.replace(/\D/g, "").length >= 8; }
+  $("#don-anonyme").addEventListener("change", function () {
+    var a = this.checked; $("#don-tel-req").hidden = a; $("#don-tel-opt").hidden = !a;
+    if (a) effacerErreur($("#c-don-tel"));
+  });
+  $("#don-tel").addEventListener("input", function () { effacerErreur($("#c-don-tel")); });
+  $("#don-envoye").addEventListener("click", function () {
+    var ok = true, premier = null;
+    if (!don.montant) { erreur($("#c-don-montant")); ok = false; premier = premier || $("#c-don-montant"); }
+    if (!don.moyen) { erreur($("#c-don-moyen")); ok = false; premier = premier || $("#c-don-moyen"); }
+    if (!donTelValide()) { erreur($("#c-don-tel")); ok = false; premier = premier || $("#c-don-tel"); }
+    if (!ok) { premier.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    var anonyme = $("#don-anonyme").checked;
+    var d = {
+      type: "don", id: uid(),
+      nom: anonyme ? "Anonyme" : $("#nom").value.trim(),
+      telephone: $("#don-tel").value.trim(), montant: don.montant, moyen: don.moyen.nom,
+      cause: (don.causes.length ? don.causes : ["Là où c'est le plus utile"]).join(", "),
+      reference: "", message: ""
+    };
+    var f = file(); f.push(d); store(FILE, f); vider();
+    don.envoye = true;
+    $("#don-form").hidden = true; $("#don-merci").hidden = false;
+    $("#don-merci-txt").textContent = "Votre don de " + fcfa(don.montant) + " par " + don.moyen.nom + " a bien été signalé à la trésorerie.";
+    sauver();
+  });
+  function donReset() {
+    don = { causes: [], montant: 0, moyen: null, envoye: false };
+    $$(".don-cause, #don-montants .choix, #don-moyens .choix").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    $("#don-montant").value = ""; $("#don-tel").value = ""; $("#don-anonyme").checked = false;
+    $("#don-tel-req").hidden = false; $("#don-tel-opt").hidden = true;
+    $("#don-canal").hidden = true; $("#don-canal").innerHTML = "";
+    $("#don-form").hidden = false; $("#don-merci").hidden = true;
   }
 
   /* ---- Puces message ---- */
@@ -641,11 +770,6 @@ var CONFIG = {
   $("#nom").addEventListener("input", function () { effacerErreur($("#c-nom")); sauver(); });
   ["invite-par", "invite-autre", "lion-autre", "leo-autre", "entreprise"].forEach(function (id) { $("#" + id).addEventListener("input", function () { effacerErreur(this.closest(".bloc")); sauver(); }); });
   $("#tel").addEventListener("input", function () { effacerErreur($("#c-tel")); sauver(); });
-  $("#montant").addEventListener("input", function () {
-    var ch = this.value.replace(/\D/g, "").slice(0, 12);
-    this.value = ch ? Number(ch).toLocaleString("fr-FR").replace(/\s/g, "\u00a0") : "";
-    effacerErreur($("#c-montant")); sauver();
-  });
   $("#societe").addEventListener("input", function () { effacerErreur($("#c-societe")); sauver(); });
   $("#email").addEventListener("input", sauver);
   $("#message").addEventListener("input", sauver);
@@ -690,9 +814,11 @@ var CONFIG = {
     return "";
   }
   function valider4() {
+    if (veut("Faire un don") && !don.envoye && !donTelValide()) {
+      erreur($("#c-don-tel")); $("#c-don-tel").scrollIntoView({ behavior: "smooth", block: "center" }); return false;
+    }
     if (!aSuivre().length) return true;
     var ok = true;
-    if (veut("Faire un don") && !$("#montant").value.replace(/\D/g, "")) { erreur($("#c-montant")); ok = false; }
     if (veut("Devenir partenaire / sponsor") && !$("#societe").value.trim()) { erreur($("#c-societe")); ok = false; }
     var mt = msgTel($("#tel").value);
     if (mt) { erreur($("#c-tel"), mt); ok = false; }
@@ -717,7 +843,7 @@ var CONFIG = {
       notes: etat.notes,
       type: "enquete", recommandation: etat.recommandation, reviendra: etat.reviendra, connaitCauses: etat.connaitCauses,
       interets: it,
-      montantDon: suivi && veut("Faire un don") ? $("#montant").value.replace(/\D/g, "") : "",
+      montantDon: veut("Faire un don") && don.envoye ? String(don.montant) : "",
       societePartenaire: suivi && veut("Devenir partenaire / sponsor") ? $("#societe").value.trim() : "",
       telephone: suivi ? $("#tel").value.trim() : "",
       email: suivi ? $("#email").value.trim() : "",
@@ -742,7 +868,7 @@ var CONFIG = {
     cases.forEach(function (c) { c.checked = (d.interets || []).indexOf(c.value) >= 0; });
     majContact();
     $("#tel").value = d.telephone || ""; $("#email").value = d.email || "";
-    $("#montant").value = d.montantDon ? Number(d.montantDon).toLocaleString("fr-FR").replace(/\s/g, "\u00a0") : ""; $("#societe").value = d.societePartenaire || ""; $("#consent").checked = !!d.consentement;
+    $("#societe").value = d.societePartenaire || ""; $("#consent").checked = !!d.consentement;
     $("#message").value = d.message || "";
     aller(Math.min(Math.max(b.e || 1, 1), 5));
   }
@@ -776,9 +902,6 @@ var CONFIG = {
     var f = file(); f.push(d); store(FILE, f);
     store(BROUILLON, null);
     $("#merci-titre").textContent = d.nom ? "Merci, " + d.nom + "\u00a0!" : "Merci\u00a0!";
-    var q = new URLSearchParams(); if (d.nom) q.set("n", d.nom); if (d.montantDon) q.set("m", d.montantDon); if (d.telephone) q.set("t", d.telephone);
-    $("#lien-don").href = "don.html#" + q.toString();
-    $("#lien-don-txt").textContent = d.montantDon ? "Finaliser mon don de " + Number(d.montantDon).toLocaleString("fr-FR") + " FCFA" : "Faire un don maintenant";
     majAttente(); aller(6); vider().then(majAttente);
   }
   window.addEventListener("online", vider);
@@ -790,7 +913,7 @@ var CONFIG = {
     CRITERES.forEach(function (c) { peindreEtoiles(c[0]); });
     ["lion-autre", "invite-autre"].forEach(function (id) { $("#" + id).hidden = true; });
     $("#impact").hidden = true; $("#coeur").setAttribute("aria-pressed", "false");
-    $("#lien-don").href = "don.html"; $("#lien-don-txt").textContent = "Faire un don maintenant";
+    donReset();
     $$(".ko").forEach(effacerErreur); majStatut(); majContact();
     aller(0);
   });
