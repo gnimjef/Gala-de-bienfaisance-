@@ -51,10 +51,8 @@ h1{margin:0;font-weight:800}
 .edition{margin:0;font-size:30px;font-weight:800;line-height:1.1;color:var(--or)}
 
 /* Fanions sur l'accueil */
-.fanions-accueil{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:18px}
-.fanions-accueil img{height:44px;width:auto;max-width:13%;object-fit:contain;border-radius:4px;background:#fff;padding:2px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.fanions-accueil img.gouv{height:58px;max-width:15%}
-.logo.gouv{width:84px}.logo.gouv img{height:82px}
+.fanions-accueil{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:18px}
+.fanions-accueil img{height:52px;width:auto;max-width:14%;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 /* Boutons */
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border:0;border-radius:16px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none}
 .btn-or{background:var(--or);color:var(--bleu)}
@@ -154,7 +152,7 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
 .logos-titre{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bleu);text-align:center}
 .logos-grille{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px}
 .logo{width:72px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.logo img{height:66px;width:100%;object-fit:contain}
+.logo img{height:70px;width:auto;max-width:100%;object-fit:contain}
 .logo span{font-size:11px;font-weight:600;color:var(--texte);text-align:center;line-height:1.2}
 .logo-vide{height:66px;width:100%;border:1.5px dashed var(--bleu);border-radius:12px;background:#E8EEFB;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;font-weight:600;line-height:1.3;color:var(--bleu);padding:4px}
 .sponsor-vide{width:64px;height:48px}
@@ -186,7 +184,7 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     <span class="date">Samedi 12 déc. 2026 · Pullman Hôtel, Plateau</span>
   </div>
   <div class="accueil-centre">
-    <img src="img/lions.webp" alt="Lions International" width="110" height="110" style="width:110px">
+    <img src="img/lions.webp" alt="Lions International" width="130" height="124" style="width:130px;height:auto">
     <div>
       <p class="edition">Grand Dîner Gala Prestige</p>
       <p class="theme-sous">de bienfaisance · au service des plus vulnérables</p>
@@ -214,7 +212,7 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
     </button>
     <div class="marque">
-      <div class="marque-ligne"><img src="img/lions.webp" alt="Lions International" width="40" height="40" style="width:40px"><b>Gala 2026</b></div>
+      <div class="marque-ligne"><img src="img/lions.webp" alt="Lions International" width="42" height="40" style="width:42px;height:auto"><b>Gala 2026</b></div>
       <small>Zone 353 · Dîner de bienfaisance</small>
     </div>
   </div>
@@ -309,22 +307,23 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     </div>
   </div>
   <div class="champ">
-    <span class="lbl" id="l-fonds">Savez-vous à quoi servent vos dons ce soir&nbsp;?</span>
+    <span class="lbl" id="l-fonds">Savez-vous à quoi serviront vos dons&nbsp;?</span>
     <div class="grille g2" role="group" aria-labelledby="l-fonds" data-unique="connaitCauses">
       <button type="button" class="choix" data-v="Oui" aria-pressed="false">Oui</button>
       <button type="button" class="choix" data-v="Pas vraiment" aria-pressed="false">Pas vraiment</button>
     </div>
   </div>
-  <div class="impact" id="impact">
+  <div class="impact" id="impact" hidden>
     <button type="button" class="coeur" id="coeur" aria-label="J'aime cette action" aria-pressed="false"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></button>
     <div>
-      <p><strong>À quoi servent vos dons&nbsp;?</strong></p>
+      <p><strong>Vos dons serviront à&nbsp;:</strong></p>
       <ul class="actions-dons">
-        <li>🏫 Salles de classe et cantine scolaire · Gagnoa, Daloa</li>
-        <li>👶 Couveuses et matériel pédiatrique · hôpitaux de Gagnoa, Assinie, Agboville</li>
-        <li>🩺 2&nbsp;000 dépistages du diabète et de l'hypertension</li>
-        <li>👓 500 consultations et 300 paires de lunettes</li>
-        <li>🍲 1&nbsp;000 repas et des moustiquaires pour les familles vulnérables</li>
+        <li>🏫 Réhabiliter une salle de classe, équiper des salles multimédias et construire une cantine scolaire au profit du lycée professionnel de Gagnoa, du lycée moderne de Yopohué et de l'EPP Tchébloguhé de Daloa.</li>
+        <li>👶 Offrir des couveuses, des coques de maternité, des matelas pédiatriques, des couches, des draps et des produits d'hygiène au CHR de Gagnoa et aux hôpitaux d'Assinie, d'Ouragaho et d'Agboville.</li>
+        <li>🩺 Équiper une clinique de prise en charge du diabète et réaliser 1&nbsp;000 dépistages du diabète et 1&nbsp;000 dépistages de l'hypertension à Gagnoa, Assinie et Ouragaho.</li>
+        <li>👓 Consulter 500 personnes et distribuer 300 paires de lunettes aux populations rurales de Yopohué.</li>
+        <li>🍲 Distribuer 1&nbsp;000 repas et des vivres aux populations de Yopohué et de Gonzagueville.</li>
+        <li>🦟 Distribuer des moustiquaires imprégnées et sensibiliser à la prévention du paludisme à Yopohué, Ouragaho, Daloa, Assinie et Agboville.</li>
       </ul>
     </div>
   </div>
@@ -544,7 +543,8 @@ var CONFIG = {
       $$(".choix", g).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       if (cle === "statut") majStatut();
       if (cle === "connaitCauses") {
-        if (etat.connaitCauses === "Pas vraiment" && e.isTrusted) setTimeout(function () { $("#impact").scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+        $("#impact").hidden = etat.connaitCauses !== "Pas vraiment";
+        if (!$("#impact").hidden && e.isTrusted) setTimeout(function () { $("#impact").scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
       }
       effacerErreur(g.closest(".champ"));
       sauver();
@@ -789,7 +789,7 @@ var CONFIG = {
     $$(".choix").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
     CRITERES.forEach(function (c) { peindreEtoiles(c[0]); });
     ["lion-autre", "invite-autre"].forEach(function (id) { $("#" + id).hidden = true; });
-    $("#coeur").setAttribute("aria-pressed", "false");
+    $("#impact").hidden = true; $("#coeur").setAttribute("aria-pressed", "false");
     $("#lien-don").href = "don.html"; $("#lien-don-txt").textContent = "Faire un don maintenant";
     $$(".ko").forEach(effacerErreur); majStatut(); majContact();
     aller(0);

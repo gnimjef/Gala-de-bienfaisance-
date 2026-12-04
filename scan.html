@@ -21,7 +21,7 @@ button,input{font:inherit;color:inherit}
 .app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 .entete{background:var(--bleu);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
-.entete img{width:38px;height:38px}
+.entete img{width:42px;height:auto}
 .entete .t{flex:1;min-width:0}
 .entete b{display:block;font-size:16px;line-height:1.2}
 .entete small{color:#D6E0F5;font-size:12px}
@@ -41,6 +41,10 @@ p{margin:0;line-height:1.5}
 .btn.blanc{background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
 .btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:.55}
+.saisie{padding:14px 16px;gap:8px}
+.ligne-code{display:flex;gap:8px}
+.ligne-code .txt{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.ligne-code .btn{width:auto;padding:0 18px;flex-shrink:0}
 .rangee{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .msg{font-size:14px;color:var(--rouge);font-weight:600}
 #lecteur{width:100%;border-radius:18px;overflow:hidden;background:#000;min-height:260px}
@@ -70,7 +74,7 @@ p{margin:0;line-height:1.5}
 <body>
 <div class="app">
   <header class="entete">
-    <img src="img/lions.webp" alt="" width="38" height="38">
+    <img src="img/lions.webp" alt="" width="42" height="40">
     <div class="t"><b>Accueil · Gala 2026</b><small id="poste-aff">Scan des billets</small></div>
     <div class="compteur" id="compteur" hidden><strong id="c-pres">0</strong><span id="c-tot">/ 0 présents</span></div>
   </header>
@@ -99,6 +103,14 @@ p{margin:0;line-height:1.5}
         <div class="qui" id="r-qui">Présentez un billet</div>
         <div class="det" id="r-det">Placez le QR code dans le cadre.</div>
       </div>
+    </div>
+    <div class="carte saisie">
+      <label class="lbl" for="code-saisi">Saisir le code du billet</label>
+      <div class="ligne-code">
+        <input class="txt" id="code-saisi" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" maxlength="14" placeholder="G353-AB3KQ9">
+        <button class="btn bleu" type="button" id="btn-code">Vérifier</button>
+      </div>
+      <p class="msg" id="msg-code" hidden>Tapez le code écrit sous le QR code.</p>
     </div>
     <div class="rangee">
       <button class="btn blanc" type="button" id="btn-chercher">🔎 Chercher un nom</button>
@@ -263,6 +275,25 @@ var CONFIG = {
       o.start(); o.stop(audio.currentTime + (bon ? 0.15 : 0.45));
     } catch (e) {}
   }
+
+  /* ---------- Saisie du code ---------- */
+  function codeNormalise(v) {
+    var c = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (/^G353[A-Z0-9]{6}$/.test(c)) return "G353-" + c.slice(4);
+    if (/^[A-Z0-9]{6}$/.test(c)) return "G353-" + c;
+    return "";
+  }
+  function verifierSaisie() {
+    var c = codeNormalise($("code-saisi").value);
+    if (!c) { $("msg-code").hidden = false; return; }
+    $("msg-code").hidden = true; $("code-saisi").value = ""; $("code-saisi").blur();
+    dernier = { code: c, t: Date.now() };
+    pointer(c);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("btn-code").addEventListener("click", verifierSaisie);
+  $("code-saisi").addEventListener("keydown", function (e) { if (e.key === "Enter") verifierSaisie(); });
+  $("code-saisi").addEventListener("input", function () { $("msg-code").hidden = true; });
 
   /* ---------- Recherche manuelle ---------- */
   $("btn-chercher").addEventListener("click", function () {

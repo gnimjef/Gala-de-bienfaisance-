@@ -95,11 +95,11 @@ body:has(#merci:not([hidden])){background:var(--bleu)}
   <header class="tete">
     <div class="rond" style="right:-80px;top:-80px;width:220px;height:220px" aria-hidden="true"></div>
     <div class="tete-l">
-      <img src="img/lions.webp" alt="Lions International" width="48" height="48" style="width:48px">
+      <img src="img/lions.webp" alt="Lions International" width="50" height="48" style="width:50px;height:auto">
       <div><small>Lions Clubs · Zone 353</small><b>Grand Dîner Gala Prestige de bienfaisance</b></div>
     </div>
     <h1>Faire un don</h1>
-    <p>Votre don finance des <strong>actions concrètes</strong> : salles de classe, matériel pédiatrique pour les hôpitaux, dépistages, lunettes, repas et moustiquaires pour les familles vulnérables.</p>
+    <p>Votre don permet de réhabiliter et d'équiper des salles de classe, d'offrir du matériel aux hôpitaux, de réaliser des dépistages et de distribuer repas, lunettes et moustiquaires.</p>
   </header>
 
   <main>
@@ -190,15 +190,15 @@ var CONFIG = {
   montants: [5000, 10000, 25000, 50000, 100000, 250000],
   // Ce que finance le don (plaquette du gala). Le choix est enregistré dans l'onglet Dons.
   causes: [
-    { ic: "🤝", nom: "Là où c'est le plus utile", detail: "La Zone 353 affecte votre don selon les besoins" },
-    { ic: "🏫", nom: "Jeunesse et éducation", detail: "Salles de classe, salles multimédias, cantine · Gagnoa, Daloa" },
-    { ic: "👶", nom: "Cancer infantile", detail: "Couveuses, matelas pédiatriques · hôpitaux de Gagnoa, Assinie, Agboville" },
-    { ic: "👓", nom: "Préservation de la vue", detail: "500 consultations, 300 paires de lunettes · Yopohué" },
-    { ic: "🩺", nom: "Diabète et hypertension", detail: "2 000 dépistages, glucomètres, tensiomètres" },
-    { ic: "🍲", nom: "Lutte contre la faim", detail: "1 000 repas · Yopohué, Gonzagueville" },
-    { ic: "🦟", nom: "Lutte contre le paludisme", detail: "Moustiquaires imprégnées · 5 localités" },
-    { ic: "🌿", nom: "Environnement", detail: "Salubrité, recyclage du plastique, plages · Assinie, Yopohué" },
-    { ic: "🛡️", nom: "Lutte contre la toxicomanie", detail: "Sensibilisation des jeunes · Yopohué" }
+    { ic: "🤝", nom: "Là où c'est le plus utile", detail: "La Zone 353 affecte votre don selon les besoins." },
+    { ic: "🏫", nom: "Jeunesse et éducation", detail: "Réhabiliter une salle de classe, équiper des salles multimédias et construire une cantine scolaire à Gagnoa, Yopohué et Daloa." },
+    { ic: "👶", nom: "Cancer infantile", detail: "Offrir des couveuses et du matériel pédiatrique aux hôpitaux de Gagnoa, Assinie, Ouragaho et Agboville." },
+    { ic: "👓", nom: "Préservation de la vue", detail: "Consulter 500 personnes et distribuer 300 paires de lunettes à Yopohué." },
+    { ic: "🩺", nom: "Diabète et hypertension", detail: "Équiper une clinique de prise en charge du diabète et réaliser 2 000 dépistages." },
+    { ic: "🍲", nom: "Lutte contre la faim", detail: "Distribuer 1 000 repas et des vivres à Yopohué et Gonzagueville." },
+    { ic: "🦟", nom: "Lutte contre le paludisme", detail: "Distribuer des moustiquaires imprégnées et sensibiliser à la prévention." },
+    { ic: "🌿", nom: "Environnement", detail: "Organiser le concours « Quartiers propres », former au recyclage du plastique et nettoyer les plages." },
+    { ic: "🛡️", nom: "Lutte contre la toxicomanie", detail: "Sensibiliser les jeunes par des campagnes, des films et des débats." }
   ],
   // Un moyen sans numéro (numero: "") n'est pas affiché.
   //  - beneficiaire : nom qui s'affiche dans l'appli du donateur pour CE numéro (sinon, celui du haut).
@@ -340,7 +340,7 @@ var CONFIG = {
     var f = store(FILE) || []; f.push(d); store(FILE, f);
     $("page").hidden = true; $("merci").hidden = false; window.scrollTo(0, 0);
     $("merci-titre").textContent = "Merci, " + d.nom.split(" ")[0] + " !";
-    $("merci-txt").textContent = "Votre don de " + fcfa(d.montant) + " (" + d.cause + ") a bien été signalé à la trésorerie.";
+    $("merci-txt").textContent = "Votre don de " + fcfa(d.montant) + " pour « " + d.cause + " » a bien été signalé à la trésorerie.";
     vider();
   });
   $("autre-don").addEventListener("click", function () { location.hash = ""; location.reload(); });
