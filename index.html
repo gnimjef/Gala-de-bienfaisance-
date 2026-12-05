@@ -479,8 +479,11 @@ var CONFIG = {
   // Don à l'étape 4
   don: {
     montants: [5000, 10000, 25000, 50000, 100000, 250000],
-    causes: ["Là où c'est le plus utile", "Jeunesse et éducation", "Cancer infantile", "Préservation de la vue",
-      "Diabète et hypertension", "Lutte contre la faim", "Lutte contre le paludisme", "Environnement", "Lutte contre la toxicomanie"],
+    causes: [
+      { ic: "🤝", nom: "Là où c'est le plus utile" }, { ic: "🏫", nom: "Jeunesse et éducation" }, { ic: "👶", nom: "Cancer infantile" },
+      { ic: "👓", nom: "Préservation de la vue" }, { ic: "🩺", nom: "Diabète et hypertension" }, { ic: "🍲", nom: "Lutte contre la faim" },
+      { ic: "🦟", nom: "Lutte contre le paludisme" }, { ic: "🌿", nom: "Environnement" }, { ic: "🛡️", nom: "Lutte contre la toxicomanie" }
+    ],
     moyens: [
       { nom: "Wave", numero: "07 48 03 71 74", ussd: "", aide: "Ouvrez l'application Wave, touchez « Envoyer » et saisissez ce numéro." },
       { nom: "Orange Money", numero: "07 48 03 71 74", ussd: "#144#", aide: "" },
@@ -647,10 +650,10 @@ var CONFIG = {
   var don = { causes: [], montant: 0, moyen: null, envoye: false };
   function fcfa(n) { return Number(n).toLocaleString("fr-FR").replace(/\s/g, "\u00a0") + "\u00a0FCFA"; }
   CONFIG.don.causes.forEach(function (c) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "don-cause"; b.textContent = c; b.setAttribute("aria-pressed", "false");
+    var b = document.createElement("button"); b.type = "button"; b.className = "don-cause"; b.dataset.nom = c.nom; b.textContent = c.ic + " " + c.nom; b.setAttribute("aria-pressed", "false");
     b.addEventListener("click", function () {
       var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on ? "true" : "false");
-      don.causes = $$(".don-cause").filter(function (x) { return x.getAttribute("aria-pressed") === "true"; }).map(function (x) { return x.textContent; });
+      don.causes = $$(".don-cause").filter(function (x) { return x.getAttribute("aria-pressed") === "true"; }).map(function (x) { return x.dataset.nom; });
     });
     $("#don-causes").appendChild(b);
   });
