@@ -25,9 +25,19 @@ button,input{font:inherit;color:inherit}
 .entete .t{flex:1;min-width:0}
 .entete b{display:block;font-size:16px;line-height:1.2}
 .entete small{color:#D6E0F5;font-size:12px}
-.compteur{background:var(--or);color:var(--bleu);border-radius:12px;padding:6px 10px;text-align:center;line-height:1.1;min-width:76px}
-.compteur strong{display:block;font-size:20px;font-weight:800}
-.compteur span{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.compteurs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px 12px;background:var(--bleu);position:sticky;top:68px;z-index:4}
+.cpt{background:#fff;border-radius:12px;padding:8px 12px;line-height:1.15}
+.cpt.or{background:var(--or)}
+.cpt span{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.cpt.or span{color:var(--bleu)}
+.cpt strong{font-size:24px;font-weight:800;color:var(--bleu)}
+.cpt small{font-size:13px;font-weight:600;color:var(--bleu)}
+.btn.or{background:var(--or);color:var(--bleu)}
+.moyens{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.moyen{height:46px;border-radius:12px;border:2px solid var(--bord);background:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.moyen[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.opt{font-weight:400;color:var(--gris)}
+.req{color:var(--rouge)}
 main{flex:1;padding:16px;display:flex;flex-direction:column;gap:14px}
 .carte{background:#fff;border:1px solid #DCE3F2;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
 h1{margin:0;font-size:22px;color:var(--bleu)}
@@ -53,7 +63,7 @@ p{margin:0;line-height:1.5}
 .resultat .ico{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:30px;font-weight:800}
 .resultat .etat{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .resultat .qui{font-size:22px;font-weight:800;line-height:1.2;word-break:break-word}
-.resultat .det{font-size:13.5px;color:var(--gris)}
+.resultat .det{font-size:13.5px;color:var(--gris);white-space:pre-line}
 .r-attente{background:#fff;border-color:#DCE3F2}
 .r-attente .ico{background:#9AA8C7}
 .r-ok{background:var(--vert-f);border-color:var(--vert)} .r-ok .ico{background:var(--vert)} .r-ok .etat{color:var(--vert)}
@@ -76,8 +86,11 @@ p{margin:0;line-height:1.5}
   <header class="entete">
     <img src="img/lions.webp" alt="" width="42" height="40">
     <div class="t"><b>Accueil · Gala 2026</b><small id="poste-aff">Scan des billets</small></div>
-    <div class="compteur" id="compteur" hidden><strong id="c-pres">0</strong><span id="c-tot">/ 0 présents</span></div>
   </header>
+  <div class="compteurs" id="compteur" hidden>
+    <div class="cpt or"><span>Mon poste</span><strong id="c-poste">0</strong> <small>enregistrée(s)</small></div>
+    <div class="cpt"><span>Total accueil</span><strong id="c-pres">0</strong> <small id="c-tot">/ 0 présents</small></div>
+  </div>
 
   <!-- ===== Connexion ===== -->
   <main id="ecran-connexion">
@@ -111,6 +124,28 @@ p{margin:0;line-height:1.5}
         <button class="btn bleu" type="button" id="btn-code">Vérifier</button>
       </div>
       <p class="msg" id="msg-code" hidden>Tapez le code écrit sous le QR code.</p>
+    </div>
+    <button class="btn or" type="button" id="btn-inscrire">➕ Inscrire sur place</button>
+    <div class="carte" id="bloc-inscrire" hidden>
+      <h1 style="font-size:19px">Inscription sur place</h1>
+      <label class="lbl" for="i-nom">Nom et prénom <span class="req">*</span></label>
+      <input class="txt" id="i-nom" type="text" maxlength="80" autocomplete="off" placeholder="Ex. Kouassi Aya">
+      <label class="lbl" for="i-tel">Téléphone <span class="opt">(facultatif)</span></label>
+      <input class="txt" id="i-tel" type="tel" inputmode="tel" maxlength="25" autocomplete="off" placeholder="07 00 00 00 00">
+      <label class="lbl" for="i-club">Club / invité par <span class="opt">(facultatif)</span></label>
+      <input class="txt" id="i-club" type="text" maxlength="80" autocomplete="off" placeholder="Ex. LCA Pyramide, ou invité de…">
+      <label class="lbl" for="i-montant">Montant encaissé (FCFA) <span class="req">*</span></label>
+      <input class="txt" id="i-montant" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="Ex. 50 000">
+      <span class="lbl">Moyen de paiement <span class="req">*</span></span>
+      <div class="moyens" id="i-moyens">
+        <button class="moyen" type="button" aria-pressed="false">Espèces</button>
+        <button class="moyen" type="button" aria-pressed="false">Wave</button>
+        <button class="moyen" type="button" aria-pressed="false">Orange Money</button>
+        <button class="moyen" type="button" aria-pressed="false">MTN</button>
+      </div>
+      <p class="msg" id="msg-inscrire" hidden></p>
+      <button class="btn bleu" type="button" id="i-enregistrer">Enregistrer</button>
+      <button class="lien" type="button" id="i-annuler" style="align-self:center">Annuler</button>
     </div>
     <div class="rangee">
       <button class="btn blanc" type="button" id="btn-chercher">🔎 Chercher un nom</button>
@@ -260,9 +295,72 @@ var CONFIG = {
 
   function majStats(s) {
     if (!s) return;
+    $("c-poste").textContent = s.monPoste != null ? s.monPoste : 0;
     $("c-pres").textContent = s.presents;
     $("c-tot").textContent = "/ " + s.total + " présents";
   }
+
+  /* ---------- Inscription sur place ---------- */
+  var iMoyen = "", iId = "", iEnCours = false;
+  function nouvelId() { return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9); }
+  function ouvrirInscription() {
+    $("bloc-inscrire").hidden = false; $("btn-inscrire").hidden = true; $("msg-inscrire").hidden = true;
+    if (!iId) iId = nouvelId();
+    setTimeout(function () { $("bloc-inscrire").scrollIntoView({ behavior: "smooth", block: "start" }); $("i-nom").focus(); }, 60);
+  }
+  function fermerInscription(vider) {
+    $("bloc-inscrire").hidden = true; $("btn-inscrire").hidden = false; $("msg-inscrire").hidden = true;
+    if (vider) {
+      ["i-nom", "i-tel", "i-club", "i-montant"].forEach(function (id) { $(id).value = ""; });
+      iMoyen = ""; iId = "";
+      Array.prototype.forEach.call(document.querySelectorAll("#i-moyens .moyen"), function (x) { x.setAttribute("aria-pressed", "false"); });
+    }
+  }
+  $("btn-inscrire").addEventListener("click", ouvrirInscription);
+  $("i-annuler").addEventListener("click", function () { fermerInscription(true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#i-moyens .moyen"), function (b) {
+    b.addEventListener("click", function () {
+      iMoyen = b.textContent;
+      Array.prototype.forEach.call(document.querySelectorAll("#i-moyens .moyen"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      $("msg-inscrire").hidden = true;
+    });
+  });
+  $("i-montant").addEventListener("input", function () {
+    var ch = this.value.replace(/\D/g, "").slice(0, 12);
+    this.value = ch ? Number(ch).toLocaleString("fr-FR").replace(/\s/g, "\u00a0") : "";
+  });
+  $("i-enregistrer").addEventListener("click", function () {
+    if (iEnCours) return;
+    var m = $("msg-inscrire"), nom = $("i-nom").value.trim(), montant = $("i-montant").value.replace(/\D/g, "");
+    var manque = [];
+    if (nom.length < 2) manque.push("le nom");
+    if (!montant) manque.push("le montant encaissé");
+    if (!iMoyen) manque.push("le moyen de paiement");
+    if (manque.length) { m.textContent = "Il manque " + manque.join(", ") + "."; m.hidden = false; return; }
+    if (!CONFIG.scriptUrl) { m.textContent = "Page non configurée : l'adresse du script Google manque."; m.hidden = false; return; }
+    iEnCours = true; var btn = $("i-enregistrer"); btn.disabled = true; btn.textContent = "Enregistrement…"; m.hidden = true;
+    var corps = { type: "inscription", id: iId, pin: session.pin, poste: session.poste || "", nom: nom,
+      telephone: $("i-tel").value.trim(), club: $("i-club").value.trim(), montant: montant, moyen: iMoyen };
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var minuterie = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+    fetch(CONFIG.scriptUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(corps), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r.etat === "pin") { ecrire(null); alert("Le code PIN a changé. Reconnectez-vous."); location.reload(); return; }
+        if (r.etat !== "inscrit") { m.textContent = r.message || "Inscription non enregistrée. Réessayez."; m.hidden = false; return; }
+        majStats(r.stats);
+        afficher("ok", "✓", "Inscrit(e) et entré(e)", r.nom,
+          "Inscription sur place · " + Number(r.montant).toLocaleString("fr-FR") + " FCFA · " + r.moyen + " · " + r.heure.replace(":", "h") +
+          "\nC'est fait : la personne est comptée. Vous pouvez scanner le billet suivant.");
+        signal(true); fermerInscription(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      })
+      .catch(function () {
+        afficher("reseau", "!", "Pas de réseau", "Inscription NON enregistrée", "Réessayez quand le réseau revient : le formulaire est gardé.");
+        m.textContent = "Pas de réseau : inscription NON enregistrée. Réessayez."; m.hidden = false; signal(false);
+      })
+      .finally(function () { clearTimeout(minuterie); iEnCours = false; btn.disabled = false; btn.textContent = "Enregistrer"; });
+  });
 
   var audio = null;
   function signal(bon) {

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tableau de bord – Grand Dîner Gala Prestige 2026</title>
+<meta name="theme-color" content="#00338D">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="img/lions.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#00338D;--bleu2:#0A44A8;--nuit:#071A4A;--or:#EBB700;--fond:#F5F7FC;--texte:#0E1B3D;--gris:#4A5878;--gris2:#7C88A6;--bord:#DCE3F2;--grille:#E8EDF7;--vert:#1E7B34;--rouge:#B3261E;--orange:#9A5B00}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);font-size:14px}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.app{max-width:980px;margin:0 auto;padding:0 16px 40px}
+.entete{background:var(--bleu);color:#fff;margin:0 -16px;padding:18px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.entete img{width:52px;height:auto}
+.entete .t{flex:1;min-width:200px}
+.entete small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.entete h1{margin:2px 0 0;font-size:20px;line-height:1.2}
+.entete .maj{font-size:12px;color:#C9D5F0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:42px;padding:0 16px;border-radius:12px;border:0;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.or{background:var(--or);color:var(--bleu)}
+.btn.blanc{background:#fff;color:var(--bleu)}
+.btn.bleu{background:var(--bleu);color:#fff}
+.btn:active{transform:scale(.98)}
+/* Connexion */
+.connexion{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--bord);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.connexion img{width:84px;margin:0 auto}
+.connexion h2{margin:0;color:var(--bleu)}
+.connexion input{height:50px;border:2px solid var(--bord);border-radius:12px;padding:0 14px;font-size:18px;text-align:center;letter-spacing:.2em;outline:none}
+.connexion input:focus{border-color:var(--bleu)}
+.connexion .btn{height:50px;justify-content:center}
+.msg{color:var(--rouge);font-weight:600;font-size:13px;margin:0}
+/* Sections repliables */
+.section{background:#fff;border:1px solid var(--bord);border-radius:16px;margin-top:14px;overflow:hidden}
+.section>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;color:var(--bleu)}
+.section>summary::-webkit-details-marker{display:none}
+.section>summary .num{width:30px;height:30px;border-radius:50%;background:var(--or);color:var(--bleu);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.section>summary .fl{margin-left:auto;transition:transform .2s;color:var(--gris2)}
+.section[open]>summary .fl{transform:rotate(180deg)}
+.corps{padding:0 18px 18px;display:flex;flex-direction:column;gap:18px}
+h3{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--texte)}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tuile{background:var(--fond);border-radius:12px;padding:12px 14px}
+.tuile span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.tuile strong{display:block;font-size:24px;font-weight:800;color:var(--bleu);margin-top:2px;line-height:1.15}
+.tuile small{font-size:12px;color:var(--gris)}
+/* Barres horizontales (une seule série : une seule teinte) */
+.barres{display:flex;flex-direction:column;gap:6px}
+.barre{display:grid;grid-template-columns:minmax(110px,32%) 1fr auto;align-items:center;gap:10px;font-size:13px}
+.barre .lb{color:var(--texte);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barre .pis{height:16px;background:var(--grille);border-radius:0 4px 4px 0;position:relative}
+.barre .pis i{position:absolute;left:0;top:0;bottom:0;background:var(--bleu2);border-radius:0 4px 4px 0;min-width:2px}
+.barre .val{font-weight:700;color:var(--texte);min-width:40px;text-align:right;white-space:nowrap}
+.barre:hover .pis i{background:var(--bleu)}
+.vide{color:var(--gris2);font-style:italic;font-size:13px}
+/* Tableaux */
+.tab-wrap{overflow-x:auto;border:1px solid var(--bord);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--grille);white-space:nowrap}
+th{background:var(--fond);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--gris)}
+tr:last-child td{border-bottom:0}
+td.wrap{white-space:normal;min-width:220px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.b-ok{background:#E3F4E6;color:var(--vert)}.b-ko{background:#FCE8E6;color:var(--rouge)}.b-or{background:#FFF1D6;color:var(--orange)}
+.citations{display:flex;flex-direction:column;gap:8px}
+.citation{background:var(--fond);border-left:3px solid var(--or);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13.5px;line-height:1.5;white-space:pre-line}
+.citation small{display:block;color:var(--gris);font-size:12px;margin-top:4px}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+/* Fenêtre PDF */
+.voile{position:fixed;inset:0;background:rgba(7,26,74,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.fenetre{background:#fff;border-radius:18px;padding:22px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:12px}
+.fenetre h2{margin:0;color:var(--bleu);font-size:19px}
+.fenetre label{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;padding:6px 0}
+.fenetre input{width:20px;height:20px;accent-color:var(--bleu)}
+.fenetre .ligne{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.tete-impression{display:none}
+.pied{margin-top:22px;text-align:center;font-size:12px;color:var(--gris2)}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11.5px}
+  .entete,.actions,.voile,.connexion,.pied{display:none!important}
+  .tete-impression{display:block;margin-bottom:8px}
+  .tete-impression h1{margin:0;color:var(--bleu);font-size:20px}
+  .tete-impression p{margin:2px 0 0;color:var(--gris);font-size:12px}
+  .section{border:0;border-top:2px solid var(--bleu);border-radius:0;margin-top:12px;break-inside:auto}
+  .section>summary{padding:10px 0;font-size:15px}
+  .section>summary .fl{display:none}
+  .corps{padding:0 0 8px}
+  body.impression .section:not(.choisie){display:none}
+  .tab-wrap{overflow:visible;border:0}
+  th,td{white-space:normal;padding:5px 6px}
+  .barre,.tuile,tr,.citation,.bloc-b,.tuiles{break-inside:avoid}
+  h3{break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="connexion" id="ecran-code">
+    <img src="img/lions.webp" alt="Lions International" width="84" height="80">
+    <h2>Tableau de bord</h2>
+    <p style="margin:0;color:var(--gris)">Grand Dîner Gala Prestige · Zone 353<br>Accès réservé</p>
+    <input id="code" type="password" autocomplete="off" placeholder="Code d'accès" aria-label="Code d'accès">
+    <p class="msg" id="msg-code" hidden></p>
+    <button class="btn bleu" type="button" id="entrer">Ouvrir le tableau de bord</button>
+  </div>
+
+  <div id="ecran-tableau" hidden>
+    <header class="entete">
+      <img src="img/lions.webp" alt="" width="52" height="50">
+      <div class="t">
+        <small>Lions International · Zone 353</small>
+        <h1>Grand Dîner Gala Prestige – Tableau de bord</h1>
+        <span class="maj" id="maj">—</span>
+      </div>
+      <div class="actions">
+        <button class="btn blanc" type="button" id="actualiser">↻ Actualiser</button>
+        <button class="btn or" type="button" id="pdf">⬇ Télécharger le compte rendu (PDF)</button>
+      </div>
+    </header>
+
+    <div class="tete-impression">
+      <h1>Compte rendu – Grand Dîner Gala Prestige de bienfaisance</h1>
+      <p>Lions Clubs de la Zone 353 · Samedi 12 décembre 2026 · Pullman Hôtel, Abidjan Plateau</p>
+      <p id="maj-impression"></p>
+    </div>
+
+    <details class="section" id="s-accueil">
+      <summary><span class="num">1</span>Accueil et présences<span class="fl">▾</span></summary>
+      <div class="corps" id="c-accueil"></div>
+    </details>
+    <details class="section" id="s-dons">
+      <summary><span class="num">2</span>Dons<span class="fl">▾</span></summary>
+      <div class="corps" id="c-dons"></div>
+    </details>
+    <details class="section" id="s-enquete">
+      <summary><span class="num">3</span>Enquête de satisfaction<span class="fl">▾</span></summary>
+      <div class="corps" id="c-enquete"></div>
+    </details>
+    <details class="section" id="s-contacts">
+      <summary><span class="num">4</span>Personnes à recontacter<span class="fl">▾</span></summary>
+      <div class="corps" id="c-contacts"></div>
+    </details>
+
+    <p class="pied">Données lues dans le Google Sheet « Gala 353 » · actualisation automatique toutes les minutes</p>
+  </div>
+
+  <div class="voile" id="fenetre-pdf" hidden>
+    <div class="fenetre" role="dialog" aria-modal="true" aria-labelledby="t-pdf">
+      <h2 id="t-pdf">Télécharger le compte rendu</h2>
+      <label><input type="checkbox" id="p-tout" checked> <b>Tout le compte rendu</b></label>
+      <div style="border-top:1px solid var(--bord);padding-top:6px">
+        <label><input type="checkbox" class="p-sec" value="s-accueil" checked> Accueil et présences</label>
+        <label><input type="checkbox" class="p-sec" value="s-dons" checked> Dons</label>
+        <label><input type="checkbox" class="p-sec" value="s-enquete" checked> Enquête de satisfaction</label>
+        <label><input type="checkbox" class="p-sec" value="s-contacts" checked> Personnes à recontacter</label>
+      </div>
+      <p class="msg" id="msg-pdf" hidden>Cochez au moins une section.</p>
+      <p style="margin:0;font-size:12.5px;color:var(--gris)">La fenêtre d'impression va s'ouvrir : choisissez « Enregistrer au format PDF ».</p>
+      <div class="ligne">
+        <button class="btn blanc" type="button" id="p-annuler" style="border:2px solid var(--bord)">Annuler</button>
+        <button class="btn bleu" type="button" id="p-generer">Générer le PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   RÉGLAGE — la même adresse de script Google que les autres pages
+   ===================================================================== */
+var CONFIG = {
+  scriptUrl: "https://script.google.com/macros/s/AKfycbxBWX1na-UYBt_kZzjRygiYzc635V2t6Ys0R9v-ctKSBE5ui6ObTQNFeg6hhsW8Xc0ItQ/exec"
+};
+
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var CLE = "gala353_tableau", code = "", donnees = null;
+  try { code = sessionStorage.getItem(CLE) || ""; } catch (e) {}
+
+  function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function nb(x) { return Number(x || 0).toLocaleString("fr-FR").replace(/\s/g, " "); }
+  function fcfa(x) { return nb(x) + " FCFA"; }
+  function heure(iso) { if (!iso) return ""; var d = new Date(iso); return isNaN(d) ? "" : String(d.getUTCHours()).padStart(2, "0") + "h" + String(d.getUTCMinutes()).padStart(2, "0"); }
+  function tel(x) { return String(x || "").replace(/^'/, ""); }
+  function vrai(x) { return x === true || x === "TRUE" || x === "true"; }
+  function compter(liste, f) { var m = {}; liste.forEach(function (o) { [].concat(f(o)).forEach(function (k) { if (k === "" || k == null) return; m[k] = (m[k] || 0) + 1; }); }); return m; }
+  function trier(m) { return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
+
+  /* ---------- Briques d'affichage ---------- */
+  function tuiles(t) { return '<div class="tuiles">' + t.map(function (x) { return '<div class="tuile"><span>' + esc(x[0]) + '</span><strong>' + x[1] + '</strong>' + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</div>'; }).join("") + '</div>'; }
+  function barres(titre, paires, fmt) {
+    fmt = fmt || function (v) { return nb(v); };
+    if (!paires.length) return '<div><h3>' + esc(titre) + '</h3><p class="vide">Pas encore de données.</p></div>';
+    var max = Math.max.apply(null, paires.map(function (p) { return p[1]; })) || 1;
+    return '<div class="bloc-b"><h3>' + esc(titre) + '</h3><div class="barres">' + paires.map(function (p) {
+      return '<div class="barre" title="' + esc(p[0]) + ' : ' + esc(fmt(p[1])) + '"><span class="lb">' + esc(p[0]) + '</span><span class="pis"><i style="width:' + (p[1] / max * 100).toFixed(1) + '%"></i></span><span class="val">' + fmt(p[1]) + '</span></div>';
+    }).join("") + '</div></div>';
+  }
+  function tableau(titre, entetes, lignes, vide) {
+    if (!lignes.length) return '<div><h3>' + esc(titre) + '</h3><p class="vide">' + esc(vide || "Aucune ligne.") + '</p></div>';
+    return '<div><h3>' + esc(titre) + ' (' + lignes.length + ')</h3><div class="tab-wrap"><table><thead><tr>' + entetes.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join("") +
+      '</tr></thead><tbody>' + lignes.map(function (l) { return '<tr>' + l.map(function (c) { return typeof c === "object" && c && c.html ? '<td class="' + (c.cls || "") + '">' + c.html + '</td>' : '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div></div>';
+  }
+
+  /* ---------- 1. Accueil et présences ---------- */
+  function accueil(d) {
+    var P = d.participants, pres = P.filter(function (o) { return vrai(o["Présent"]); });
+    var surPlace = P.filter(function (o) { return o["Inscrit sur place"] === "Oui"; });
+    var inscritsAvant = P.length - surPlace.length;
+    var presAvant = pres.filter(function (o) { return o["Inscrit sur place"] !== "Oui"; }).length;
+    var encaisse = surPlace.reduce(function (s, o) { return s + (Number(o["Montant encaissé (FCFA)"]) || 0); }, 0);
+    var h = tuiles([
+      ["Présents", nb(pres.length) + " / " + nb(P.length), P.length ? Math.round(pres.length / P.length * 100) + " % des inscrits" : ""],
+      ["Billets réservés", nb(presAvant) + " / " + nb(inscritsAvant), "entrés avec leur billet"],
+      ["Inscrits sur place", nb(surPlace.length), fcfa(encaisse) + " encaissés"],
+      ["Absents", nb(P.length - pres.length), ""]
+    ]);
+    // Arrivées par tranche de 30 minutes
+    var tr = {};
+    pres.forEach(function (o) { var t = o["Heure d'arrivée"]; if (!t) return; var x = new Date(t); if (isNaN(x)) return; var k = String(x.getUTCHours()).padStart(2, "0") + "h" + (x.getUTCMinutes() < 30 ? "00" : "30"); tr[k] = (tr[k] || 0) + 1; });
+    var tranches = Object.keys(tr).sort().map(function (k) { return [k, tr[k]]; });
+    var postes = trier(compter(pres, function (o) { return String(o["Pointé par"] || "Non renseigné").trim(); }));
+    h += '<div class="deux">' + barres("Arrivées par tranche de 30 minutes", tranches) + barres("Entrées par poste d'accueil", postes) + '</div>';
+    var moyens = {}; surPlace.forEach(function (o) { var m = o["Moyen d'encaissement"] || "Non renseigné"; moyens[m] = (moyens[m] || 0) + (Number(o["Montant encaissé (FCFA)"]) || 0); });
+    h += barres("Inscriptions sur place : montant encaissé par moyen", trier(moyens), fcfa);
+    h += tableau("Inscriptions sur place", ["Nom", "Club / invité par", "Montant", "Moyen", "Poste", "Heure"],
+      surPlace.map(function (o) { return [o["Nom et prénom"], o["Club / invité par"], fcfa(o["Montant encaissé (FCFA)"]), o["Moyen d'encaissement"], o["Pointé par"], heure(o["Heure d'arrivée"])]; }), "Aucune inscription sur place.");
+    var refus = d.pointages.filter(function (o) { return o["Résultat"] === "deja" || o["Résultat"] === "inconnu"; });
+    h += tableau("Billets refusés", ["Heure", "Code lu", "Nom", "Motif", "Poste"],
+      refus.map(function (o) { return [heure(o["Date"]), o["Code lu"], o["Nom"], { html: o["Résultat"] === "deja" ? '<span class="badge b-ko">Déjà utilisé</span>' : '<span class="badge b-or">Code inconnu</span>' }, o["Poste"]]; }), "Aucun billet refusé.");
+    h += tableau("Absents", ["Nom", "Téléphone", "Club / invité par"],
+      P.filter(function (o) { return !vrai(o["Présent"]); }).map(function (o) { return [o["Nom et prénom"], tel(o["Téléphone"]), o["Club / invité par"]]; }), "Aucun absent.");
+    $("c-accueil").innerHTML = h;
+  }
+
+  /* ---------- 2. Dons ---------- */
+  function dons(d) {
+    var D = d.dons, total = 0, verif = 0, anonymes = 0;
+    D.forEach(function (o) { var m = Number(o["Montant (FCFA)"]) || 0; total += m; if (vrai(o["Vérifié par la trésorerie"])) verif += m; if (o["Nom"] === "Anonyme") anonymes++; });
+    var h = tuiles([
+      ["Total déclaré", fcfa(total), nb(D.length) + " don(s)"],
+      ["Donateurs anonymes", nb(anonymes), ""],
+      ["Vérifié par la trésorerie", fcfa(verif), total ? Math.round(verif / total * 100) + " % du total déclaré" : ""]
+    ]);
+    var moyens = {}; D.forEach(function (o) { var m = o["Moyen"] || "Non renseigné"; moyens[m] = (moyens[m] || 0) + (Number(o["Montant (FCFA)"]) || 0); });
+    var causes = trier(compter(D, function (o) { return String(o["Cause soutenue"] || "").split(",").map(function (x) { return x.trim(); }); }));
+    h += barres("Montant par moyen de paiement", trier(moyens), fcfa) + barres("Causes citées (nombre de dons)", causes);
+    h += tableau("Liste des dons", ["Heure", "Nom", "Montant", "Moyen", "Causes", "Numéro", "Vérifié"],
+      D.map(function (o) { return [heure(o["Date"]), o["Nom"], fcfa(o["Montant (FCFA)"]), o["Moyen"], { html: esc(o["Cause soutenue"]), cls: "wrap" }, tel(o["Téléphone"]),
+        { html: vrai(o["Vérifié par la trésorerie"]) ? '<span class="badge b-ok">Oui</span>' : '<span class="badge b-or">À vérifier</span>' }]; }), "Aucun don déclaré.");
+    $("c-dons").innerHTML = h;
+  }
+
+  /* ---------- 3. Enquête ---------- */
+  function enquete(d) {
+    var E = d.enquete;
+    if (!E.length) { $("c-enquete").innerHTML = '<p class="vide">Aucune réponse pour le moment.</p>'; return; }
+    var crit = ["Accueil", "Lieu", "Dîner", "Animations", "Organisation", "Qualité / prix"];
+    var moy = crit.map(function (c) { var v = E.map(function (o) { return Number(o[c]); }).filter(function (x) { return x > 0; }); return [c, v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : 0]; }).filter(function (p) { return p[1] > 0; });
+    var reco = E.map(function (o) { return o["Recommandation /10"]; }).filter(function (x) { return x !== "" && x != null; }).map(Number);
+    var recoMoy = reco.length ? reco.reduce(function (a, b) { return a + b; }, 0) / reco.length : 0;
+    var promo = reco.filter(function (x) { return x >= 9; }).length;
+    var h = tuiles([
+      ["Réponses", nb(E.length), ""],
+      ["Recommandation", reco.length ? recoMoy.toFixed(1).replace(".", ",") + " / 10" : "—", reco.length ? Math.round(promo / reco.length * 100) + " % donnent 9 ou 10" : ""]
+    ]);
+    h += barres("Satisfaction par critère (moyenne sur 5)", moy, function (v) { return v.toFixed(1).replace(".", ",") + " / 5"; });
+    var ordre = function (m, cles) { return cles.filter(function (k) { return m[k]; }).map(function (k) { return [k, m[k]]; }); };
+    h += '<div class="deux">' +
+      barres("Reviendront la prochaine fois ?", ordre(compter(E, function (o) { return o["Reviendra"]; }), ["Oui", "Peut-être", "Non"])) +
+      barres("Savez-vous à quoi serviront vos dons ?", trier(compter(E, function (o) { return o["Connaît les causes"]; }))) + '</div>';
+    h += '<div class="deux">' +
+      barres("Qui a répondu ?", trier(compter(E, function (o) { return o["Statut"]; }))) +
+      barres("Membres par club", trier(compter(E.filter(function (o) { return o["Statut"] === "Lion" || o["Statut"] === "Leo"; }), function (o) { return o["Club (autre)"] || o["Club"]; }))) + '</div>';
+    h += barres("Invités par club hôte", trier(compter(E.filter(function (o) { return o["Statut"] === "Invité(e)"; }), function (o) { return o["Club hôte"] || "Non précisé"; })));
+    var msgs = E.filter(function (o) { return String(o["Message"] || "").trim(); });
+    h += '<div><h3>Ce qu\'ils en disent (' + msgs.length + ')</h3>' + (msgs.length ? '<div class="citations">' + msgs.map(function (o) { return '<div class="citation">' + esc(o["Message"]) + '<small>' + esc(o["Nom"] || "Anonyme") + (o["Statut"] ? " · " + esc(o["Statut"]) : "") + '</small></div>'; }).join("") + '</div>' : '<p class="vide">Aucun message.</p>') + '</div>';
+    $("c-enquete").innerHTML = h;
+  }
+
+  /* ---------- 4. Personnes à recontacter ---------- */
+  function contacts(d) {
+    var groupes = [["Rejoindre le Lions Club", "Rejoindre le Lions Club"], ["Devenir partenaire / sponsor", "Devenir partenaire / sponsor"], ["Être bénévole", "Être bénévole sur nos actions"]];
+    var h = "";
+    groupes.forEach(function (g) {
+      var L = d.enquete.filter(function (o) { return String(o["Intérêts"] || "").indexOf(g[0]) >= 0; });
+      h += tableau(g[1], ["Nom", "Téléphone", "E-mail", "Statut / club", "Société", "Accord pour être recontacté"],
+        L.map(function (o) { return [o["Nom"], tel(o["Téléphone"]), o["Email"], [o["Statut"], o["Club (autre)"] || o["Club"]].filter(function (x) { return x; }).join(" · "), o["Société partenaire"] || o["Entreprise"], o["Accepte d'être recontacté"] || "Non"]; }), "Personne pour le moment.");
+    });
+    $("c-contacts").innerHTML = h;
+  }
+
+  function afficher(d) {
+    donnees = d;
+    var t = new Date(d.maj);
+    var txt = "Mis à jour le " + t.toLocaleDateString("fr-FR") + " à " + t.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    $("maj").textContent = txt; $("maj-impression").textContent = txt;
+    accueil(d); dons(d); enquete(d); contacts(d);
+  }
+
+  /* ---------- Chargement ---------- */
+  function charger(silencieux) {
+    if (!CONFIG.scriptUrl) { erreurCode("Page non configurée : l'adresse du script Google manque."); return Promise.resolve(); }
+    if (!silencieux) $("actualiser").textContent = "Chargement…";
+    return fetch(CONFIG.scriptUrl + "?action=tableau&code=" + encodeURIComponent(code) + "&t=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        $("actualiser").textContent = "↻ Actualiser";
+        if (r.etat === "code") { try { sessionStorage.removeItem(CLE); } catch (e) {} montrerCode(); erreurCode("Code incorrect."); return; }
+        if (r.etat === "non_configure") { montrerCode(); erreurCode("Le code n'est pas encore défini dans l'onglet Réglages (CODE_TABLEAU)."); return; }
+        if (r.etat !== "ok") { erreurCode(r.message || "Erreur de lecture."); return; }
+        try { sessionStorage.setItem(CLE, code); } catch (e) {}
+        $("ecran-code").hidden = true; $("ecran-tableau").hidden = false;
+        afficher(r);
+      })
+      .catch(function () {
+        $("actualiser").textContent = "↻ Actualiser";
+        if ($("ecran-tableau").hidden) erreurCode("Pas de connexion internet. Réessayez.");
+        else $("maj").textContent = "Connexion perdue : les chiffres affichés ne sont peut-être plus à jour.";
+      });
+  }
+  function montrerCode() { $("ecran-code").hidden = false; $("ecran-tableau").hidden = true; }
+  function erreurCode(m) { $("msg-code").textContent = m; $("msg-code").hidden = false; }
+  $("entrer").addEventListener("click", function () { code = $("code").value.trim(); if (!code) return erreurCode("Entrez le code d'accès."); $("msg-code").hidden = true; charger(); });
+  $("code").addEventListener("keydown", function (e) { if (e.key === "Enter") $("entrer").click(); });
+  $("actualiser").addEventListener("click", function () { charger(); });
+  setInterval(function () { if (!$("ecran-tableau").hidden && document.visibilityState === "visible") charger(true); }, 60000);
+  if (code) charger();
+
+  /* ---------- PDF ---------- */
+  var secs = Array.prototype.slice.call(document.querySelectorAll(".p-sec"));
+  $("pdf").addEventListener("click", function () { $("fenetre-pdf").hidden = false; $("msg-pdf").hidden = true; });
+  $("p-annuler").addEventListener("click", function () { $("fenetre-pdf").hidden = true; });
+  $("p-tout").addEventListener("change", function () { var v = this.checked; secs.forEach(function (c) { c.checked = v; }); });
+  secs.forEach(function (c) { c.addEventListener("change", function () { $("p-tout").checked = secs.every(function (x) { return x.checked; }); }); });
+  var ouvertes = [];
+  $("p-generer").addEventListener("click", function () {
+    var choix = secs.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+    if (!choix.length) { $("msg-pdf").hidden = false; return; }
+    $("fenetre-pdf").hidden = true;
+    ouvertes = Array.prototype.slice.call(document.querySelectorAll(".section")).map(function (s) { return [s, s.open]; });
+    document.querySelectorAll(".section").forEach(function (s) { var ok = choix.indexOf(s.id) >= 0; s.classList.toggle("choisie", ok); if (ok) s.open = true; });
+    document.body.classList.add("impression");
+    setTimeout(function () { window.print(); }, 150);
+  });
+  window.addEventListener("afterprint", function () {
+    document.body.classList.remove("impression");
+    ouvertes.forEach(function (x) { x[0].open = x[1]; x[0].classList.remove("choisie"); });
+  });
+})();
+</script>
+</body>
+</html>
