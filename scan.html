@@ -68,6 +68,27 @@ p{margin:0;line-height:1.5}
 .r-deja{background:var(--rouge-f);border-color:var(--rouge)} .r-deja .ico{background:var(--rouge)} .r-deja .etat{color:var(--rouge)}
 .r-inconnu{background:var(--orange-f);border-color:var(--orange)} .r-inconnu .ico{background:var(--orange)} .r-inconnu .etat{color:var(--orange)}
 .r-reseau{background:#EEF1F7;border-color:var(--gris)} .r-reseau .ico{background:var(--gris)} .r-reseau .etat{color:var(--gris)}
+#plein{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 22px calc(28px + env(safe-area-inset-bottom));text-align:center;color:#fff;background:var(--bleu)}
+#plein[hidden]{display:none}
+#plein.p-ok{background:var(--vert)} #plein.p-deja{background:var(--rouge)} #plein.p-inconnu{background:var(--orange)} #plein.p-reseau{background:#4A5878}
+#plein .p-ico{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;color:var(--bleu)}
+#plein.p-ok .p-ico{color:var(--vert)} #plein.p-deja .p-ico{color:var(--rouge)} #plein.p-inconnu .p-ico{color:var(--orange)} #plein.p-reseau .p-ico{color:#4A5878}
+#plein .p-etat{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+#plein .p-nom{font-family:"Gala Serif",Georgia,serif;font-size:32px;font-weight:700;line-height:1.15;word-break:break-word;max-width:520px}
+#plein .p-table{background:#fff;color:var(--bleu);border-radius:16px;padding:12px 26px;font-family:"Gala Serif",Georgia,serif;font-size:30px;font-weight:700;line-height:1.1}
+#plein .p-table small{display:block;font-family:"Gala Texte",Georgia,serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4A5878;margin-bottom:4px}
+#plein .p-table.vide{font-size:20px}
+#plein .p-table .p-places{display:block;font-family:"Gala Texte",Georgia,serif;font-size:14px;font-weight:700;color:#4A5878;margin-top:6px;letter-spacing:0}
+#plein .p-attr{background:none;border:0;color:#fff;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 10px}
+#plein .p-form{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:340px}
+#plein .p-form[hidden]{display:none}
+#plein .p-form .ligne{display:flex;gap:8px;width:100%}
+#plein .p-form input{flex:1;min-width:0;height:54px;border:0;border-radius:14px;padding:0 16px;font-size:22px;font-weight:700;text-align:center;color:var(--bleu)}
+#plein .p-form button{height:54px;padding:0 18px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+#plein .p-form .p-msg{font-size:14px;font-weight:700;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px}
+#plein .p-det{font-size:16px;line-height:1.45;max-width:460px;white-space:pre-line;opacity:.95}
+#plein .p-suivant{margin-top:18px;width:100%;max-width:440px;height:64px;border:0;border-radius:18px;background:#fff;color:var(--bleu);font-family:"Gala Serif",Georgia,serif;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#plein .p-suivant:active{transform:scale(.98)}
 .liste{display:flex;flex-direction:column;gap:8px}
 .item{display:flex;align-items:center;gap:10px;border:1px solid #DCE3F2;border-radius:14px;padding:10px 12px;background:#fff}
 .item div{flex:1;min-width:0}
@@ -137,6 +158,8 @@ p{margin:0;line-height:1.5}
       <input class="txt" id="i-tel" type="tel" inputmode="tel" maxlength="25" autocomplete="off" placeholder="07 00 00 00 00">
       <label class="lbl" for="i-club">Club / invité par <span class="opt">(facultatif)</span></label>
       <input class="txt" id="i-club" type="text" maxlength="80" autocomplete="off" placeholder="Ex. LCA Pyramide, ou invité de…">
+      <label class="lbl" for="i-table">Table <span class="opt">(facultatif)</span></label>
+      <input class="txt" id="i-table" type="text" maxlength="30" autocomplete="off" placeholder="Ex. 12">
       <label class="lbl" for="i-montant">Montant encaissé (FCFA) <span class="req">*</span></label>
       <input class="txt" id="i-montant" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="Ex. 50 000">
       <span class="lbl">Moyen de paiement <span class="req">*</span></span>
@@ -163,6 +186,21 @@ p{margin:0;line-height:1.5}
     <div class="sig-gn sig-scan">Solution digitale réalisée par <img src="img/gnimiaa-clair.svg" alt="GNIMIAA"></div>
   </main>
 
+  <!-- ===== Résultat en plein écran : reste affiché jusqu'à ce que l'hôtesse appuie ===== -->
+  <div id="plein" role="alertdialog" aria-live="assertive" hidden>
+    <div class="p-ico" id="p-ico">…</div>
+    <div class="p-etat" id="p-etat"></div>
+    <div class="p-nom" id="p-nom"></div>
+    <div class="p-table" id="p-table" hidden></div>
+    <button class="p-attr" type="button" id="p-attr" hidden>Attribuer une table</button>
+    <div class="p-form" id="p-form" hidden>
+      <div class="ligne"><input id="p-num" type="text" maxlength="30" autocomplete="off" placeholder="N° de table"><button type="button" id="p-valider">Valider</button></div>
+      <div class="p-msg" id="p-msg" hidden></div>
+    </div>
+    <div class="p-det" id="p-det"></div>
+    <button class="p-suivant" type="button" id="p-suivant" hidden>Scanner le billet suivant</button>
+  </div>
+
   <div class="pied" id="pied" hidden>
     <span id="etat-reseau">● En ligne</span>
     <button class="lien" type="button" id="deconnexion">Se déconnecter</button>
@@ -184,7 +222,7 @@ var CONFIG = {
   var CLE = "gala353_accueil";
   var session = lire() || {};
   var scanner = null, cameras = [], camIdx = 0;
-  var dernier = { code: "", t: 0 }, occupe = false;
+  var dernier = { code: "", t: 0 }, occupe = false, enPause = false;
 
   function lire() { try { return JSON.parse(localStorage.getItem(CLE) || "null"); } catch (e) { return null; } }
   function ecrire(v) { try { v ? localStorage.setItem(CLE, JSON.stringify(v)) : localStorage.removeItem(CLE); } catch (e) {} }
@@ -260,7 +298,7 @@ var CONFIG = {
 
   function surLecture(texte) {
     var now = Date.now();
-    if (occupe) return;
+    if (occupe || enPause) return;
     if (texte === dernier.code && now - dernier.t < 5000) return; // même billet encore devant la caméra
     dernier = { code: texte, t: now };
     pointer(texte);
@@ -268,29 +306,109 @@ var CONFIG = {
 
   function pointer(code) {
     occupe = true;
+    pauseCamera();
     afficher("attente", "…", "Vérification", code, "");
+    plein("attente", "…", "Vérification…", code, null, "", false);
     api({ action: "pointer", code: code }).then(function (r) {
       occupe = false;
       if (r.etat === "pin") { ecrire(null); alert("Le code PIN a changé. Reconnectez-vous."); location.reload(); return; }
       majStats(r.stats);
       if (r.etat === "ok") {
-        afficher("ok", "✓", "Bienvenue", r.nom, (r.club ? r.club + " · " : "") + "Entrée validée à " + r.heure);
+        afficher("ok", "✓", "Bienvenue", r.nom, txtTable(r.table) + " · Entrée validée à " + r.heure);
+        plein("ok", "✓", "Bienvenue · Entrée validée", r.nom, r.table, (r.club ? r.club + "\n" : "") + "Entrée validée à " + r.heure.replace(":", "h"), true, r.places, r.code);
         signal(true);
       } else if (r.etat === "deja") {
         afficher("deja", "✕", "Billet déjà utilisé", r.nom, "Entré(e) à " + r.heure + (r.par ? " (" + r.par + ")" : "") + ". Ne pas laisser entrer : prévenir un responsable.");
+        plein("deja", "✕", "Billet déjà utilisé", r.nom, r.table, "Déjà entré(e) à " + r.heure.replace(":", "h") + (r.par ? " (poste : " + r.par + ")" : "") + ".\nNe pas laisser entrer : prévenir un responsable.", true, r.places, null);
         signal(false);
       } else if (r.etat === "inconnu") {
         afficher("inconnu", "?", "Billet inconnu", r.code || "Code illisible", "Ce code n'est pas dans la liste. Cherchez le nom ou prévenez un responsable.");
+        plein("inconnu", "?", "Billet inconnu", r.code || "Code illisible", null, "Ce code n'est pas dans la liste.\nCherchez le nom ou prévenez un responsable.", true);
         signal(false);
       } else {
         afficher("reseau", "!", "Erreur", "Réessayez", r.message || "");
+        plein("reseau", "!", "Erreur", "Billet NON vérifié", null, (r.message || "") + "\nScannez à nouveau.", true);
       }
     }).catch(function () {
       occupe = false; dernier = { code: "", t: 0 };
       afficher("reseau", "!", "Pas de réseau", "Billet NON vérifié", "Rapprochez-vous du Wi-Fi ou attendez le réseau, puis scannez à nouveau.");
+      plein("reseau", "!", "Pas de réseau", "Billet NON vérifié", null, "Rapprochez-vous du Wi-Fi ou attendez le réseau, puis scannez à nouveau.", true);
       signal(false);
     });
   }
+
+  /* ---------- Résultat en plein écran ---------- */
+  function txtTable(t) {
+    t = String(t == null ? "" : t).trim();
+    if (!t) return "Table non attribuée";
+    return /^table/i.test(t) ? t : "Table " + t;
+  }
+  function txtPlaces(n) {
+    n = Number(n) || 0;
+    return n === 0 ? "Aucune place occupée" : n + (n > 1 ? " places occupées" : " place occupée");
+  }
+  function remplirTable(table, places) {
+    var tb = $("p-table"), t = String(table == null ? "" : table).trim();
+    tb.hidden = false; tb.className = "p-table" + (t ? "" : " vide"); tb.innerHTML = "";
+    var sm = document.createElement("small"); sm.textContent = "Table"; tb.appendChild(sm);
+    tb.appendChild(document.createTextNode(t ? t.replace(/^table\s*/i, "") : "Non attribuée"));
+    if (t) { var pl = document.createElement("span"); pl.className = "p-places"; pl.textContent = txtPlaces(places); tb.appendChild(pl); }
+  }
+  var codeEnCours = null;
+  function plein(type, ico, etat, nom, table, det, bouton, places, code) {
+    var e = $("plein");
+    e.className = "p-" + type;
+    $("p-ico").textContent = ico; $("p-etat").textContent = etat;
+    $("p-nom").textContent = nom || ""; $("p-det").textContent = det || "";
+    if (table === null || table === undefined) $("p-table").hidden = true;
+    else remplirTable(table, places);
+    // « Attribuer une table » : écran vert seulement, et seulement si la table est vide
+    codeEnCours = code || null;
+    var vide = table !== null && table !== undefined && !String(table).trim();
+    $("p-attr").hidden = !(type === "ok" && vide && codeEnCours);
+    $("p-form").hidden = true; $("p-msg").hidden = true; $("p-num").value = "";
+    $("p-suivant").hidden = !bouton;
+    e.hidden = false;
+    if (bouton) setTimeout(function () { $("p-suivant").focus(); }, 50);
+  }
+  $("p-attr").addEventListener("click", function () {
+    $("p-attr").hidden = true; $("p-form").hidden = false; $("p-msg").hidden = true;
+    setTimeout(function () { $("p-num").focus(); }, 50);
+  });
+  var attrEnCours = false;
+  function validerTable() {
+    var num = $("p-num").value.trim(), m = $("p-msg");
+    if (!num) { m.textContent = "Tapez le numéro de la table."; m.hidden = false; return; }
+    if (attrEnCours || !codeEnCours) return;
+    attrEnCours = true; $("p-valider").disabled = true; $("p-valider").textContent = "…"; m.hidden = true;
+    api({ action: "table", code: codeEnCours, table: num }).then(function (r) {
+      if (r.etat === "pin") { ecrire(null); alert("Le code PIN a changé. Reconnectez-vous."); location.reload(); return; }
+      if (r.etat === "ok" || r.etat === "deja_table") {
+        remplirTable(r.table, r.places); $("p-form").hidden = true;
+        if (r.etat === "deja_table") { $("p-det").textContent = "Une table était déjà attribuée à cette personne : elle n'a pas été modifiée."; }
+        $("p-suivant").focus();
+      } else {
+        m.textContent = r.message || "Table NON enregistrée, réessayez."; m.hidden = false;
+      }
+    }).catch(function () {
+      m.textContent = "Table NON enregistrée, réessayez. Veuillez vérifier votre connexion internet."; m.hidden = false;
+    }).then(function () { attrEnCours = false; $("p-valider").disabled = false; $("p-valider").textContent = "Valider"; });
+  }
+  $("p-valider").addEventListener("click", validerTable);
+  $("p-num").addEventListener("keydown", function (e) { if (e.key === "Enter") validerTable(); });
+  function pauseCamera() {
+    enPause = true;
+    try { if (scanner && scanner.getState && scanner.getState() === 2) scanner.pause(true); } catch (e) {}
+  }
+  function suivant() {
+    $("plein").hidden = true;
+    dernier.t = Date.now(); // le même billet encore devant la caméra est ignoré 5 s
+    afficher("attente", "…", "Prêt", "Présentez un billet", "Placez le QR code dans le cadre.");
+    enPause = false;
+    try { if (scanner && scanner.getState && scanner.getState() === 3) scanner.resume(); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("p-suivant").addEventListener("click", suivant);
 
   function afficher(type, ico, etat, qui, det) {
     $("resultat").className = "resultat r-" + type;
@@ -316,7 +434,7 @@ var CONFIG = {
   function fermerInscription(vider) {
     $("bloc-inscrire").hidden = true; $("btn-inscrire").hidden = false; $("msg-inscrire").hidden = true;
     if (vider) {
-      ["i-nom", "i-tel", "i-club", "i-montant"].forEach(function (id) { $(id).value = ""; });
+      ["i-nom", "i-tel", "i-club", "i-table", "i-montant"].forEach(function (id) { $(id).value = ""; });
       iMoyen = ""; iId = "";
       Array.prototype.forEach.call(document.querySelectorAll("#i-moyens .moyen"), function (x) { x.setAttribute("aria-pressed", "false"); });
     }
@@ -345,7 +463,7 @@ var CONFIG = {
     if (!CONFIG.scriptUrl) { m.textContent = "Page non configurée : l'adresse du script Google manque."; m.hidden = false; return; }
     iEnCours = true; var btn = $("i-enregistrer"); btn.disabled = true; btn.textContent = "Enregistrement…"; m.hidden = true;
     var corps = { type: "inscription", id: iId, pin: session.pin, poste: session.poste || "", nom: nom,
-      telephone: $("i-tel").value.trim(), club: $("i-club").value.trim(), montant: montant, moyen: iMoyen };
+      telephone: $("i-tel").value.trim(), club: $("i-club").value.trim(), table: $("i-table").value.trim(), montant: montant, moyen: iMoyen };
     var ctrl = window.AbortController ? new AbortController() : null;
     var minuterie = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
     fetch(CONFIG.scriptUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(corps), signal: ctrl ? ctrl.signal : undefined })
@@ -357,8 +475,10 @@ var CONFIG = {
         afficher("ok", "✓", "Inscrit(e) et entré(e)", r.nom,
           "Inscription sur place · " + Number(r.montant).toLocaleString("fr-FR") + " FCFA · " + r.moyen + " · " + r.heure.replace(":", "h") +
           "\nC'est fait : la personne est comptée. Vous pouvez scanner le billet suivant.");
+        pauseCamera();
+        plein("ok", "✓", "Inscrit(e) et entré(e)", r.nom, r.table || "",
+          "Inscription sur place · " + Number(r.montant).toLocaleString("fr-FR") + " FCFA · " + r.moyen + " · " + r.heure.replace(":", "h"), true, r.places, r.code);
         signal(true); fermerInscription(true);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       })
       .catch(function () {
         afficher("reseau", "!", "Pas de réseau", "Inscription NON enregistrée", "Réessayez quand le réseau revient : le formulaire est gardé.");
@@ -417,7 +537,7 @@ var CONFIG = {
           var d = document.createElement("div"); d.className = "item";
           var t = document.createElement("div");
           var b = document.createElement("b"); b.textContent = p.nom;
-          var s = document.createElement("small"); s.textContent = p.code + (p.club ? " · " + p.club : "");
+          var s = document.createElement("small"); s.textContent = p.code + (p.club ? " · " + p.club : "") + (p.table ? " · " + txtTable(p.table) : "");
           t.appendChild(b); t.appendChild(s); d.appendChild(t);
           if (p.present) { var x = document.createElement("span"); x.className = "deja"; x.textContent = "Déjà entré(e)"; d.appendChild(x); }
           else {

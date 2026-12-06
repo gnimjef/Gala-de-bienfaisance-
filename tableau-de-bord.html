@@ -242,9 +242,17 @@ var CONFIG = {
     h += barres("Inscriptions sur place : montant encaissé par moyen", trier(moyens), fcfa);
     h += tableau("Inscriptions sur place", ["Nom", "Club / invité par", "Montant", "Moyen", "Poste", "Heure"],
       surPlace.map(function (o) { return [o["Nom et prénom"], o["Club / invité par"], fcfa(o["Montant encaissé (FCFA)"]), o["Moyen d'encaissement"], o["Pointé par"], heure(o["Heure d'arrivée"])]; }), "Aucune inscription sur place.");
+    var entrees = pres.slice().sort(function (x, y) { return String(y["Heure d'arrivée"] || "").localeCompare(String(x["Heure d'arrivée"] || "")); });
+    h += tableau("Entrées validées", ["Heure", "Nom", "Code", "Table", "Poste", "Entrée"],
+      entrees.map(function (o) { return [heure(o["Heure d'arrivée"]), o["Nom et prénom"], o["Code"], String(o["Table"] == null ? "" : o["Table"]).replace(/^table\s*/i, "").trim() || "–", o["Pointé par"], o["Inscrit sur place"] === "Oui" ? "Inscrit sur place" : "Billet"]; }), "Aucune entrée pour le moment.");
+    var parCode = {}; P.forEach(function (o) { parCode[o["Code"]] = o; });
     var refus = d.pointages.filter(function (o) { return o["Résultat"] === "deja" || o["Résultat"] === "inconnu"; });
-    h += tableau("Billets refusés", ["Heure", "Code lu", "Nom", "Motif", "Poste"],
-      refus.map(function (o) { return [heure(o["Date"]), o["Code lu"], o["Nom"], { html: o["Résultat"] === "deja" ? '<span class="badge b-ko">Déjà utilisé</span>' : '<span class="badge b-or">Code inconnu</span>' }, o["Poste"]]; }), "Aucun billet refusé.");
+    h += tableau("Billets refusés", ["Heure", "Code lu", "Nom", "Motif", "Poste", "Première entrée"],
+      refus.map(function (o) {
+        var pr = o["Résultat"] === "deja" ? parCode[o["Code lu"]] : null;
+        var premiere = pr && pr["Heure d'arrivée"] ? heure(pr["Heure d'arrivée"]) + (pr["Pointé par"] ? " (" + pr["Pointé par"] + ")" : "") : "–";
+        return [heure(o["Date"]), o["Code lu"], o["Nom"], { html: o["Résultat"] === "deja" ? '<span class="badge b-ko">Déjà utilisé</span>' : '<span class="badge b-or">Code inconnu</span>' }, o["Poste"], premiere];
+      }), "Aucun billet refusé.");
     h += tableau("Absents", ["Nom", "Téléphone", "Club / invité par"],
       P.filter(function (o) { return !vrai(o["Présent"]); }).map(function (o) { return [o["Nom et prénom"], tel(o["Téléphone"]), o["Club / invité par"]]; }), "Aucun absent.");
     $("c-accueil").innerHTML = h;
