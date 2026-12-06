@@ -22,8 +22,8 @@ h1,.ecran h1{font-weight:700;letter-spacing:.01em}
 
 /* Écrans bleus (accueil, merci) : bleu nuit avec un halo doré et un double filet or */
 .bleu{background:radial-gradient(120% 70% at 50% 0%,#1A3A8C 0%,#0B1F5C 45%,#06123A 100%)}
-.bleu:before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(212,175,55,.75);border-radius:14px;pointer-events:none}
-.bleu:after{content:"";position:absolute;inset:15px;border:1px solid rgba(212,175,55,.35);border-radius:10px;pointer-events:none}
+.bleu:not(.btn):before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(212,175,55,.75);border-radius:14px;pointer-events:none}
+.bleu:not(.btn):after{content:"";position:absolute;inset:15px;border:1px solid rgba(212,175,55,.35);border-radius:10px;pointer-events:none}
 .rond{display:none}
 
 .or-txt{background:var(--or-degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
