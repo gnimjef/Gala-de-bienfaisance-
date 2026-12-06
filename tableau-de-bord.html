@@ -81,10 +81,16 @@ td.wrap{white-space:normal;min-width:220px}
 .fenetre .ligne{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .tete-impression{display:none}
 .pied{margin-top:22px;text-align:center;font-size:12px;color:var(--gris2)}
+.sig-gn{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 22px;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#B9C8EA}
+.sig-gn img{height:22px;width:auto;display:block}
+.sig-gn .imp{display:none}
 @media print{
   @page{size:A4;margin:14mm}
-  body{background:#fff;font-size:11.5px}
+  body{background:#fff!important;font-size:11.5px}
   .entete,.actions,.voile,.connexion,.pied{display:none!important}
+  .sig-gn{color:#6B7590;padding:14px 0 0;margin-top:14px;border-top:1px solid #D8DDE8;break-inside:avoid}
+  .sig-gn .ecr{display:none}
+  .sig-gn .imp{display:block}
   .tete-impression{display:block;margin-bottom:8px}
   .tete-impression h1{margin:0;color:var(--bleu);font-size:20px}
   .tete-impression p{margin:2px 0 0;color:var(--gris);font-size:12px}
@@ -151,7 +157,7 @@ td.wrap{white-space:normal;min-width:220px}
       <div class="corps" id="c-contacts"></div>
     </details>
 
-    <p class="pied">Données lues dans le Google Sheet « Gala 353 » · actualisation automatique toutes les minutes</p>
+    <div class="sig-gn">Solution digitale réalisée par <img class="ecr" src="img/gnimiaa-metal.svg" alt="GNIMIAA"><img class="imp" src="img/gnimiaa-clair.svg" alt="GNIMIAA"></div>
   </div>
 
   <div class="voile" id="fenetre-pdf" hidden>
