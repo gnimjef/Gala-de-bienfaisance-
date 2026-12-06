@@ -176,9 +176,12 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
 .gnimiaa{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 12px 2px;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);text-align:center;position:relative}
 .gnimiaa .g-real{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#B9C8EA}
 .gnimiaa img{width:110px;height:auto;display:block}
-.gnimiaa .g-sig{font-size:11px;font-style:italic;color:#fff;line-height:1.4}
-.gnimiaa .g-wa{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:#25D366;color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;margin-top:4px}
+.gnimiaa .g-sig{font-size:11px;font-style:italic;color:#fff;line-height:1.4;white-space:nowrap}
+.gnimiaa .g-wa{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:999px;background:transparent;border:1px solid rgba(37,211,102,.7);color:#fff;font-size:10px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gnimiaa .g-wa svg{width:11px;height:11px;color:#25D366}
 .gnimiaa .g-wa:active{transform:scale(.97)}
+.gnimiaa .g-ligne{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.gnimiaa .g-mail{font-size:10.5px;color:#B9C8EA;text-decoration:underline;text-underline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="theme-gala.css">
@@ -203,7 +206,7 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
       <div class="filet-or"></div>
       <h1>Votre avis compte&nbsp;!</h1>
       <p class="intro">Merci d'être avec nous ce soir. En 2 minutes, aidez-nous à faire encore mieux la prochaine fois… et découvrez comment soutenir nos œuvres.</p>
-      <div class="fanions-accueil" id="fanions-accueil" aria-label="Le Gouverneur et les clubs de la Zone 353"></div>
+      <div class="fanions-accueil" id="fanions-accueil" aria-label="Les clubs de la Zone 353"></div>
     </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:14px;position:relative">
@@ -449,7 +452,7 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     <p>Grâce à vous, des <strong>écoliers</strong>, des <strong>enfants hospitalisés</strong> et des <strong>familles vulnérables</strong> à Agboville, Assinie, Daloa, Gagnoa et Port-Bouët bénéficieront d'actions concrètes.</p>
   </div>
   <div class="logos">
-    <span class="logos-titre">Le Gouverneur et les clubs de la Zone 353</span>
+    <span class="logos-titre">Les clubs de la Zone 353</span>
     <div class="logos-grille" id="logos-clubs"></div>
   </div>
   <div class="logos sponsors" id="bloc-sponsors" hidden>
@@ -461,12 +464,9 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     <p class="signature"><b>Lions Club International</b><span>« <em>L'amitié, la vraie</em> au cœur du service Lions »</span></p>
     <div class="gnimiaa">
       <span class="g-real">Solution digitale réalisée par</span>
-      <img src="img/gnimiaa-blanc.svg" alt="GNIMIAA" width="150" height="47">
+      <img src="img/gnimiaa-metal.svg" alt="GNIMIAA" width="150" height="47">
       <span class="g-sig">Automatisez le reste. Concentrez-vous sur l'essentiel.</span>
-      <a class="g-wa" href="https://wa.me/2250778409839?text=Bonjour%20GNIMIAA%2C%20j%27ai%20d%C3%A9couvert%20votre%20solution%20au%20Gala%20Prestige%20des%20Lions%20Clubs%20%28Zone%20353%29.%20J%27aimerais%20en%20savoir%20plus." target="_blank" rel="noopener">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>
-        Discuter sur WhatsApp
-      </a>
+      <div class="g-ligne"><a class="g-wa" href="https://wa.me/2250778409839?text=Bonjour%20GNIMIAA%2C%20j%27ai%20d%C3%A9couvert%20votre%20solution%20au%20Gala%20Prestige%20des%20Lions%20Clubs%20%28Zone%20353%29.%20J%27aimerais%20en%20savoir%20plus." target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg> Échanger avec GnimIAA</a><a class="g-mail" href="mailto:gnimiaainter@gmail.com">gnimiaainter@gmail.com</a></div>
     </div>
   </div>
 </section>
@@ -495,7 +495,7 @@ var CONFIG = {
   // Adresse de l'application Web Google Apps Script (voir GUIDE.md). Laisser vide = mode test.
   scriptUrl: "https://script.google.com/macros/s/AKfycbxBWX1na-UYBt_kZzjRygiYzc635V2t6Ys0R9v-ctKSBE5ui6ObTQNFeg6hhsW8Xc0ItQ/exec",
   // Fanion du Gouverneur du District 403 A2.
-  gouverneurLogo: "img/gouverneur.webp",
+  gouverneurLogo: "",
   // Clubs de la Zone 353, dans l'ordre d'affichage (après le Gouverneur).
   clubs: [
     { nom: "Artistes",      logo: "img/artistes.webp" },
@@ -509,8 +509,7 @@ var CONFIG = {
   sponsors: [
     { nom: "NCI – Nouvelle Chaîne Ivoirienne", logo: "img/partenaires/nci.webp" },
     { nom: "Nostalgie", logo: "img/partenaires/nostalgie.webp" },
-    { nom: "Label Ave Optic", logo: "img/partenaires/labelave.webp" },
-    { nom: "GNIMIAA – partenaire technique", logo: "img/gnimiaa-clair.svg" }
+    { nom: "Label Ave Optic", logo: "img/partenaires/labelave.webp" }
   ],
   // Tant qu'il n'y a pas de logo : true = emplacements réservés visibles, false = bloc masqué.
   reserverSponsors: false
@@ -932,7 +931,7 @@ var CONFIG = {
     return d;
   }
   var lc = $("#logos-clubs");
-  var lg = logo("Gouverneur", CONFIG.gouverneurLogo, "Fanion du Gouverneur"); lg.classList.add("gouv"); lc.appendChild(lg);
+  if (CONFIG.gouverneurLogo) { var lg = logo("Gouverneur", CONFIG.gouverneurLogo, "Fanion du Gouverneur"); lg.classList.add("gouv"); lc.appendChild(lg); }
   var fa = $("#fanions-accueil");
   [{ nom: "Gouverneur", logo: CONFIG.gouverneurLogo, gouv: true }].concat(CONFIG.clubs).forEach(function (c) {
     if (!c.logo) return;
