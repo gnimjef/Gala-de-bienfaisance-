@@ -1,0 +1,120 @@
+/* =====================================================================
+   Identité visuelle de l'affiche officielle du Grand Dîner Gala Prestige
+   Bleu nuit profond, or métallique, serif élégante et calligraphie.
+   ===================================================================== */
+@font-face{font-family:"Gala Script";src:url("fonts/texgyrechorus-mediumitalic.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Gala Serif";font-weight:400;src:url("fonts/texgyrepagella-regular.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Gala Serif";font-weight:700;src:url("fonts/texgyrepagella-bold.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Gala Serif";font-style:italic;src:url("fonts/texgyrepagella-italic.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Gala Texte";font-weight:400 700;src:url("fonts/Lora-Variable.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Gala Texte";font-style:italic;font-weight:400 700;src:url("fonts/Lora-Italic-Variable.ttf") format("truetype");font-display:swap}
+
+:root{
+  --bleu:#0B1F5C; --bleu2:#16337F; --nuit:#06123A;
+  --or:#D4AF37; --or-clair:#FBF4DF; --or-fonce:#A97E22;
+  --or-degrade:linear-gradient(180deg,#F6DE8D 0%,#E2BA4E 38%,#A97E22 62%,#EBCB6C 100%);
+  --fond:#F7F5EF; --texte:#0B1F5C; --gris:#4F5A78; --bord:#D9D2BC; --bord2:#E6E0CD; --clair:#D2DAF0;
+}
+body{font-family:"Gala Texte",Georgia,serif}
+@media (min-width:520px){body{background:radial-gradient(120% 90% at 50% 0%,#16337F 0%,#0B1F5C 45%,#06123A 100%) fixed}}
+h1,h2,.ecran h1,.lbl,.ligne-note strong{font-family:"Gala Serif",Georgia,serif}
+h1,.ecran h1{font-weight:700;letter-spacing:.01em}
+
+/* Écrans bleus (accueil, merci) : bleu nuit avec un halo doré et un double filet or */
+.bleu{background:radial-gradient(120% 70% at 50% 0%,#1A3A8C 0%,#0B1F5C 45%,#06123A 100%)}
+.bleu:before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(212,175,55,.75);border-radius:14px;pointer-events:none}
+.bleu:after{content:"";position:absolute;inset:15px;border:1px solid rgba(212,175,55,.35);border-radius:10px;pointer-events:none}
+.rond{display:none}
+
+.or-txt{background:var(--or-degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
+.titre-gala{text-align:center;line-height:1;margin:0}
+.titre-gala .s1{display:block;font-family:"Gala Script";font-size:34px;margin-bottom:2px}
+.titre-gala .g{display:block;font-family:"Gala Serif";font-weight:700;font-size:44px;letter-spacing:.01em}
+.titre-gala .s2{display:block;font-family:"Gala Script";font-size:30px;margin-top:-4px}
+.ruban{display:inline-block;margin:10px auto 0;background:var(--or-degrade);color:var(--bleu);font-family:"Gala Serif";font-weight:700;
+  font-size:13px;letter-spacing:.24em;padding:6px 22px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.accroche{margin:8px 0 0;font-family:"Gala Serif";font-style:italic;font-size:15px;color:var(--clair)}
+.filet-or{width:70%;height:12px;margin:14px auto 0;position:relative}
+.filet-or:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--or)}
+.filet-or:after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--or);transform:translate(-50%,-50%) rotate(45deg)}
+.lions-tete{font-family:"Gala Serif";text-align:center;line-height:1.3}
+.lions-tete b{display:block;font-weight:700;font-size:15px;letter-spacing:.14em;color:#fff}
+.lions-tete small{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--clair)}
+
+/* Boutons */
+.btn{font-family:"Gala Serif";letter-spacing:.03em}
+.btn-or{background:var(--or-degrade);color:var(--bleu);box-shadow:0 2px 0 rgba(0,0,0,.15) inset,0 6px 16px rgba(0,0,0,.25)}
+.btn-bleu{background:var(--bleu);color:#fff;border:1.5px solid var(--or)}
+.btn-passer{border-color:var(--bleu);color:var(--bleu)}
+
+/* En-tête des questions */
+.entete{background:linear-gradient(180deg,#0B1F5C,#06123A);border-bottom:2px solid var(--or)}
+.retour{background:#16337F;border:1px solid rgba(212,175,55,.5)}
+.marque b{font-family:"Gala Script";font-weight:400;font-size:26px;background:var(--or-degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
+.entete .barre{background:#16337F}
+.entete .barre i{background:var(--or-degrade)}
+
+/* Choix, cases, notes */
+.choix[aria-pressed="true"],.don-cause[aria-pressed="true"]{background:var(--bleu);border-color:var(--or);color:#fff}
+.case:has(input:checked),.radio:has(input:checked){background:var(--or-clair);border-color:var(--or)}
+.case input,.radio input{accent-color:var(--bleu)}
+.etoile.on svg{fill:#E2BA4E;stroke:#A97E22}
+.ligne-note,.bloc{border-color:var(--bord2)}
+.impact{background:var(--or-clair);border-color:var(--or)}
+.txt:focus,textarea:focus{border-color:var(--or)}
+
+/* ===================== Éléments communs à toutes les pages ===================== */
+.ico-gala{display:inline-block;vertical-align:-.15em;color:var(--or-fonce)}
+.bleu .ico-gala,.face-bleue .ico-gala{color:var(--or)}
+
+/* ===================== Billet ===================== */
+body.page-billet{background:radial-gradient(120% 80% at 50% 0%,#1A3A8C 0%,#0B1F5C 42%,#06123A 100%)}
+.page-billet .app{position:relative}
+.page-billet .tete{gap:2px}
+.page-billet .titre-gala .s1{font-size:26px}
+.page-billet .titre-gala .g{font-size:36px}
+.page-billet .titre-gala .s2{font-size:24px}
+.page-billet .ruban{font-size:11px;padding:5px 18px;margin-top:8px}
+.page-billet .accroche{font-size:13.5px}
+.page-billet .carte{border:2px solid var(--or)}
+.page-billet .nom,.page-billet .code{font-family:"Gala Serif",Georgia,serif}
+.page-billet .btn{background:var(--or-degrade);color:var(--bleu);font-family:"Gala Serif"}
+.page-billet .avis{border-color:rgba(212,175,55,.55)}
+.page-billet .avis strong{color:#F1D57E}
+
+/* ===================== Page de don ===================== */
+.page-don .tete{background:radial-gradient(120% 90% at 50% 0%,#1A3A8C 0%,#0B1F5C 55%,#06123A 100%);border-bottom:2px solid var(--or)}
+.page-don .tete h1{font-family:"Gala Serif";font-weight:700}
+.page-don .rond{display:none}
+.page-don h2{font-family:"Gala Serif"}
+.page-don h2 .num{background:var(--or-degrade)}
+.page-don .btn{background:var(--or-degrade);color:var(--bleu);font-family:"Gala Serif"}
+.page-don .btn.bleu{background:var(--bleu);color:#fff;border:1.5px solid var(--or)}
+.page-don .btn.blanc{background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.page-don #merci{background:radial-gradient(120% 70% at 50% 0%,#1A3A8C 0%,#0B1F5C 45%,#06123A 100%)}
+.page-don #merci h1{font-family:"Gala Serif"}
+.page-don .choix[aria-pressed="true"],.page-don .cause[aria-pressed="true"]{border-color:var(--or)}
+
+/* ===================== Accueil des hôtesses ===================== */
+.page-scan .entete,.page-scan .compteurs{background:linear-gradient(180deg,#0B1F5C,#0B1F5C)}
+.page-scan .entete{border-bottom:0}
+.page-scan .compteurs{border-bottom:2px solid var(--or)}
+.page-scan .entete b{font-family:"Gala Serif";font-size:17px;letter-spacing:.02em}
+.page-scan .cpt.or{background:var(--or-degrade)}
+.page-scan .cpt strong{font-family:"Gala Serif"}
+.page-scan h1{font-family:"Gala Serif"}
+.page-scan .btn.or{background:var(--or-degrade);color:var(--bleu);font-family:"Gala Serif"}
+.page-scan .btn.bleu{background:var(--bleu);border:1.5px solid var(--or)}
+.page-scan .btn.blanc{border-color:var(--bleu);color:var(--bleu);font-family:"Gala Serif"}
+.page-scan .moyen[aria-pressed="true"]{border-color:var(--or)}
+.page-scan .resultat .qui{font-family:"Gala Serif"}
+
+/* ===================== Tableau de bord ===================== */
+.page-tableau .entete{background:radial-gradient(120% 120% at 50% 0%,#1A3A8C 0%,#0B1F5C 55%,#06123A 100%);border-bottom:2px solid var(--or)}
+.page-tableau .entete h1,.page-tableau .section>summary,.page-tableau h2,.page-tableau h3,.page-tableau .tuile strong{font-family:"Gala Serif"}
+.page-tableau .section>summary .num{background:var(--or-degrade)}
+.page-tableau .btn.or{background:var(--or-degrade);color:var(--bleu)}
+.page-tableau .section{border-color:var(--bord2)}
+.page-tableau .barre .pis i{background:#16337F}
+.page-tableau .barre:hover .pis i{background:#0B1F5C}
+.page-tableau .tete-impression h1{font-family:"Gala Serif"}

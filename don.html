@@ -5,19 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Faire un don – Lions Clubs Zone 353</title>
 <meta name="description" content="Soutenez les œuvres des Lions Clubs de la Zone 353 par Wave, Orange Money ou MTN MoMo.">
-<meta name="theme-color" content="#00338D">
+<meta name="theme-color" content="#0B1F5C">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/lions.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bleu:#00338D;--bleu2:#0A44A8;--or:#EBB700;--or-clair:#FFF6D6;--fond:#F5F7FC;--texte:#0E1B3D;--gris:#4A5878;--bord:#CBD5EA;--bord2:#DCE3F2;--rouge:#B3261E;--clair:#D6E0F5;--vert:#1E7B34}
+:root{--bleu:#0B1F5C;--bleu2:#16337F;--or:#D4AF37;--or-clair:#FFF6D6;--fond:#F7F5EF;--texte:#0B1F5C;--gris:#4A5878;--bord:#CBD5EA;--bord2:#DCE3F2;--rouge:#B3261E;--clair:#D6E0F5;--vert:#1E7B34}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);-webkit-tap-highlight-color:transparent}
+body{font-family:"Gala Texte",Georgia,serif;background:var(--fond);color:var(--texte);-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit;color:inherit}
-@media (min-width:520px){body{background:radial-gradient(120% 90% at 50% 0%,#0A44A8 0%,#00338D 45%,#071A4A 100%) fixed}}
+@media (min-width:520px){body{background:radial-gradient(120% 90% at 50% 0%,#16337F 0%,#0B1F5C 45%,#06123A 100%) fixed}}
 .app{background:var(--fond);max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 .tete{background:var(--bleu);color:#fff;padding:22px 22px 26px;position:relative;overflow:hidden}
@@ -60,7 +58,7 @@ textarea{min-height:90px;border:2px solid var(--bord);border-radius:14px;padding
 .alerte{background:var(--or-clair);border:1px solid var(--or);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.5}
 .causes{display:flex;flex-direction:column;gap:8px}
 .cause{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid var(--bord);background:#fff;cursor:pointer;text-align:left}
-.cause .ic{font-size:22px;width:30px;text-align:center;flex-shrink:0}
+.cause .ic{font-size:24px;width:30px;text-align:center;flex-shrink:0;color:#A97E22}
 .cause b{display:block;font-size:14.5px;line-height:1.25}
 .cause small{display:block;font-size:12px;color:var(--gris);line-height:1.3}
 .cause[aria-pressed="true"]{border-color:var(--bleu);background:#F2F6FE;box-shadow:0 0 0 3px #C5D3F0}
@@ -87,8 +85,9 @@ body:has(#merci:not([hidden])){background:var(--bleu)}
 .gnimiaa .g-wa{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:#25D366;color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;margin-top:4px}
 .gnimiaa .g-wa:active{transform:scale(.97)}
 </style>
+<link rel="stylesheet" href="theme-gala.css">
 </head>
-<body>
+<body class="page-don">
 <div class="app">
 
 <div id="page">
@@ -159,7 +158,7 @@ body:has(#merci:not([hidden])){background:var(--bleu)}
 
 <section id="merci" hidden>
   <div class="rond" style="left:-90px;top:140px;width:200px;height:200px" aria-hidden="true"></div>
-  <div class="ok"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00338D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+  <div class="ok"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B1F5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
   <h1 id="merci-titre">Merci&nbsp;!</h1>
   <p id="merci-txt">Votre don a bien été signalé à la trésorerie.</p>
   <p>Grâce à vous, des <strong>écoliers</strong>, des <strong>enfants hospitalisés</strong> et des <strong>familles vulnérables</strong> à Agboville, Assinie, Daloa, Gagnoa et Port-Bouët bénéficieront d'actions concrètes.</p>
@@ -190,15 +189,15 @@ var CONFIG = {
   montants: [5000, 10000, 25000, 50000, 100000, 250000],
   // Ce que finance le don (plaquette du gala). Le choix est enregistré dans l'onglet Dons.
   causes: [
-    { ic: "🤝", nom: "Là où c'est le plus utile", detail: "La Zone 353 affecte votre don selon les besoins." },
-    { ic: "🏫", nom: "Jeunesse et éducation", detail: "Réhabiliter une salle de classe, équiper des salles multimédias et construire une cantine scolaire à Gagnoa, Yopohué et Daloa." },
-    { ic: "👶", nom: "Cancer infantile", detail: "Offrir des couveuses et du matériel pédiatrique aux hôpitaux de Gagnoa, Assinie, Ouragaho et Agboville." },
-    { ic: "👓", nom: "Préservation de la vue", detail: "Consulter 500 personnes et distribuer 300 paires de lunettes à Yopohué." },
-    { ic: "🩺", nom: "Diabète et hypertension", detail: "Équiper une clinique de prise en charge du diabète et réaliser 2 000 dépistages." },
-    { ic: "🍲", nom: "Lutte contre la faim", detail: "Distribuer 1 000 repas et des vivres à Yopohué et Gonzagueville." },
-    { ic: "🦟", nom: "Lutte contre le paludisme", detail: "Distribuer des moustiquaires imprégnées et sensibiliser à la prévention." },
-    { ic: "🌿", nom: "Environnement", detail: "Organiser le concours « Quartiers propres », former au recyclage du plastique et nettoyer les plages." },
-    { ic: "🛡️", nom: "Lutte contre la toxicomanie", detail: "Sensibiliser les jeunes par des campagnes, des films et des débats." }
+    { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20s-8.5-5.2-8.5-11A4.5 4.5 0 0 1 12 6.3 4.5 4.5 0 0 1 20.5 9c0 5.8-8.5 11-8.5 11z'/></svg>", nom: "Là où c'est le plus utile", detail: "La Zone 353 affecte votre don selon les besoins." },
+    { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 9.5 12 4.5l10 5-10 5z'/><path d='M6 11.5v4.8c3.2 2.4 8.8 2.4 12 0v-4.8'/><path d='M22 9.5v5'/></svg>", nom: "Jeunesse et éducation", detail: "Réhabiliter une salle de classe, équiper des salles multimédias et construire une cantine scolaire à Gagnoa, Yopohué et Daloa." },
+    { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='4' width='16' height='16' rx='3'/><path d='M12 8v8M8 12h8'/></svg>", nom: "Cancer infantile", detail: "Offrir des couveuses et du matériel pédiatrique aux hôpitaux de Gagnoa, Assinie, Ouragaho et Agboville." },
+    { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='6.5' cy='14' r='3.5'/><circle cx='17.5' cy='14' r='3.5'/><path d='M10 13.4c1.3-1 2.7-1 4 0M3 14 4.5 8M21 14l-1.5-6'/></svg>", nom: "Préservation de la vue", detail: "Consulter 500 personnes et distribuer 300 paires de lunettes à Yopohué." },
+    { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20s-8.5-5.2-8.5-11A4.5 4.5 0 0 1 12 6.3 4.5 4.5 0 0 1 20.5 9c0 5.8-8.5 11-8.5 11z'/><path d='M6.5 12h3l1.4-2.6 2.2 5 1.4-2.4h3'/></svg>", nom: "Diabète et hypertension", detail: "Équiper une clinique de prise en charge du diabète et réaliser 2 000 dépistages." },
+    { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 12.5h18a9 7 0 0 1-18 0z'/><path d='M8 9c0-1.4 1.2-1.4 1.2-2.8M12 9c0-1.4 1.2-1.4 1.2-2.8M16 9c0-1.4 1.2-1.4 1.2-2.8'/></svg>", nom: "Lutte contre la faim", detail: "Distribuer 1 000 repas et des vivres à Yopohué et Gonzagueville." },
+    { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3 20 6v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z'/><path d='M8.6 12.2l2.4 2.4 4.4-4.6'/></svg>", nom: "Lutte contre le paludisme", detail: "Distribuer des moustiquaires imprégnées et sensibiliser à la prévention." },
+    { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 19C5 11 11 5 20 5c-.6 8.8-6.8 14-15 14z'/><path d='M5 19l8-8'/></svg>", nom: "Environnement", detail: "Organiser le concours « Quartiers propres », former au recyclage du plastique et nettoyer les plages." },
+    { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 10.5v3h3.5l7 4.5V6l-7 4.5z'/><path d='M17 9.5a3.5 3.5 0 0 1 0 5M19.5 7a7 7 0 0 1 0 10'/></svg>", nom: "Lutte contre la toxicomanie", detail: "Sensibiliser les jeunes par des campagnes, des films et des débats." }
   ],
   // Un moyen sans numéro (numero: "") n'est pas affiché.
   //  - beneficiaire : nom qui s'affiche dans l'appli du donateur pour CE numéro (sinon, celui du haut).
@@ -223,7 +222,7 @@ var CONFIG = {
   CONFIG.causes.forEach(function (c, i) {
     var b = document.createElement("button"); b.type = "button"; b.className = "cause";
     b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-    var ic = document.createElement("span"); ic.className = "ic"; ic.textContent = c.ic;
+    var ic = document.createElement("span"); ic.className = "ic"; ic.innerHTML = c.ic;
     var t = document.createElement("span"); var n = document.createElement("b"); n.textContent = c.nom;
     var d = document.createElement("small"); d.textContent = c.detail; t.appendChild(n); t.appendChild(d);
     b.appendChild(ic); b.appendChild(t);
@@ -262,7 +261,7 @@ var CONFIG = {
   moyens.forEach(function (m) {
     var b = document.createElement("button"); b.type = "button"; b.className = "moyen"; b.setAttribute("aria-pressed", "false");
     var p = document.createElement("span"); p.className = "pastille"; p.style.background = m.couleur; p.textContent = m.court;
-    if (m.id === "mtn") p.style.color = "#0E1B3D";
+    if (m.id === "mtn") p.style.color = "#0B1F5C";
     b.appendChild(p); b.appendChild(document.createTextNode(m.nom));
     b.addEventListener("click", function () {
       etat.moyen = m;

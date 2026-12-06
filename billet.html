@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon billet – Grand Dîner Gala Prestige 2026</title>
-<meta name="theme-color" content="#00338D">
+<meta name="theme-color" content="#0B1F5C">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/lions.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
-:root{--bleu:#00338D;--bleu2:#0A44A8;--nuit:#071A4A;--or:#EBB700;--or2:#F7D774;--texte:#0E1B3D;--gris:#4A5878;--clair:#D6E0F5}
+:root{--bleu:#0B1F5C;--bleu2:#16337F;--nuit:#06123A;--or:#D4AF37;--or2:#F1D57E;--texte:#0B1F5C;--gris:#4A5878;--clair:#D6E0F5}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(120% 80% at 50% 0%,var(--bleu2) 0%,var(--bleu) 40%,var(--nuit) 100%);color:#fff;min-height:100dvh;display:flex;justify-content:center;padding:22px 16px calc(24px + env(safe-area-inset-bottom))}
+body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% at 50% 0%,var(--bleu2) 0%,var(--bleu) 40%,var(--nuit) 100%);color:#fff;min-height:100dvh;display:flex;justify-content:center;padding:22px 16px calc(24px + env(safe-area-inset-bottom))}
 .app{width:100%;max-width:420px;display:flex;flex-direction:column;gap:16px}
 .tete{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .tete img{width:84px;height:auto}
@@ -47,13 +45,16 @@ body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;ba
 .erreur h2{margin:0 0 6px;color:var(--bleu)}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="theme-gala.css">
 </head>
-<body>
+<body class="page-billet">
 <div class="app">
   <div class="tete">
     <img src="img/lions.webp" alt="Lions International" width="84" height="80">
-    <div class="org">Lions International · Zone 353</div>
-    <h1 class="titre">Grand Dîner Gala Prestige<span>de bienfaisance</span></h1>
+    <div class="lions-tete"><b>LIONS INTERNATIONAL</b><small>DISTRICT 403 A2 – RÉGION 35 – ZONE 353</small></div>
+    <h1 class="titre-gala" style="margin:6px 0 0"><span class="s1 or-txt">Grand</span><span class="g or-txt">Dîner Gala</span><span class="s2 or-txt">Prestige</span></h1>
+    <span class="ruban">DE BIENFAISANCE</span>
+    <p class="accroche">Une soirée d'exception au service des plus vulnérables</p>
   </div>
 
   <div class="carte" id="carte" hidden>
@@ -125,36 +126,36 @@ body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;ba
     cv.width = W; cv.height = H;
     var x = cv.getContext("2d");
     var g = x.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#0A44A8"); g.addColorStop(.45, "#00338D"); g.addColorStop(1, "#071A4A");
+    g.addColorStop(0, "#16337F"); g.addColorStop(.45, "#0B1F5C"); g.addColorStop(1, "#06123A");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.textAlign = "center";
-    x.fillStyle = "#EBB700"; x.font = "700 30px Poppins, Arial";
+    x.fillStyle = "#D4AF37"; x.font = "700 30px 'Gala Serif', Georgia";
     x.fillText("LIONS INTERNATIONAL · ZONE 353", W / 2, 110);
-    x.fillStyle = "#FFFFFF"; x.font = "800 62px Poppins, Arial";
+    x.fillStyle = "#FFFFFF"; x.font = "800 62px 'Gala Serif', Georgia";
     x.fillText("Grand Dîner Gala Prestige", W / 2, 195);
-    x.fillStyle = "#F7D774"; x.font = "600 34px Poppins, Arial";
+    x.fillStyle = "#F1D57E"; x.font = "600 34px 'Gala Serif', Georgia";
     x.fillText("DE BIENFAISANCE", W / 2, 250);
     // carte blanche
     var cx = 90, cy = 310, cw = W - 180, ch = 1000;
     x.fillStyle = "#FFFFFF"; arrondi(x, cx, cy, cw, ch, 44); x.fill();
-    x.fillStyle = "#4A5878"; x.font = "700 26px Poppins, Arial";
+    x.fillStyle = "#4A5878"; x.font = "700 26px 'Gala Serif', Georgia";
     x.fillText("BILLET NOMINATIF", W / 2, cy + 70);
-    x.fillStyle = "#00338D"; x.font = "800 50px Poppins, Arial";
+    x.fillStyle = "#0B1F5C"; x.font = "800 50px 'Gala Serif', Georgia";
     ligneAjustee(x, nom || "Invité(e)", W / 2, cy + 135, cw - 80);
-    x.fillStyle = "#4A5878"; x.font = "500 26px Poppins, Arial";
+    x.fillStyle = "#4A5878"; x.font = "500 26px 'Gala Serif', Georgia";
     x.fillText("Nous sommes heureux de vous compter parmi nous.", W / 2, cy + 190);
     x.fillText("Ce QR code est votre ticket d'entrée : présentez-le à l'accueil.", W / 2, cy + 228);
     // QR
     var n = qr.getModuleCount(), taille = 520, cell = Math.floor(taille / (n + 4)), q0 = (W - cell * n) / 2, qy = cy + 262;
-    x.fillStyle = "#0E1B3D";
+    x.fillStyle = "#0B1F5C";
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) x.fillRect(q0 + c * cell, qy + r * cell, cell, cell);
-    x.fillStyle = "#0E1B3D"; x.font = "800 48px Poppins, Arial";
+    x.fillStyle = "#0B1F5C"; x.font = "800 48px 'Gala Serif', Georgia";
     x.fillText(code, W / 2, qy + n * cell + 80);
-    x.fillStyle = "#0E1B3D"; x.font = "700 32px Poppins, Arial";
+    x.fillStyle = "#0B1F5C"; x.font = "700 32px 'Gala Serif', Georgia";
     x.fillText("Samedi 12 décembre 2026 · 19h00", W / 2, cy + ch - 95);
-    x.fillStyle = "#4A5878"; x.font = "500 30px Poppins, Arial";
+    x.fillStyle = "#4A5878"; x.font = "500 30px 'Gala Serif', Georgia";
     x.fillText("Pullman Hôtel, Abidjan Plateau", W / 2, cy + ch - 50);
-    x.fillStyle = "#D6E0F5"; x.font = "italic 500 28px Poppins, Arial";
+    x.fillStyle = "#D6E0F5"; x.font = "italic 500 28px 'Gala Serif', Georgia";
     x.fillText("Valable pour une seule entrée · ne pas partager", W / 2, H - 120);
     x.fillText("« L'Amitié, la vraie au cœur du service Lions »", W / 2, H - 70);
 
@@ -176,7 +177,7 @@ body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;ba
   }
   function ligneAjustee(x, t, px, py, max) {
     var s = 50;
-    while (s > 28 && x.measureText(t).width > max) { s -= 2; x.font = "800 " + s + "px Poppins, Arial"; }
+    while (s > 28 && x.measureText(t).width > max) { s -= 2; x.font = "800 " + s + "px 'Gala Serif', Georgia"; }
     x.fillText(t, px, py);
   }
 })();

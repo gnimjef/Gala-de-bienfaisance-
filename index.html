@@ -5,23 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grand Dîner Gala Prestige 2026 – Votre avis compte</title>
 <meta name="description" content="Questionnaire du Grand Dîner Gala Prestige de bienfaisance – Lions Clubs de la Zone 353.">
-<meta name="theme-color" content="#00338D">
+<meta name="theme-color" content="#0B1F5C">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/lions.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --bleu:#00338D; --bleu2:#0A44A8; --or:#EBB700; --or-clair:#FFF6D6;
-  --fond:#F5F7FC; --texte:#0E1B3D; --gris:#4A5878; --bord:#CBD5EA; --bord2:#DCE3F2;
+  --bleu:#0B1F5C; --bleu2:#16337F; --or:#D4AF37; --or-clair:#FFF6D6;
+  --fond:#F7F5EF; --texte:#0B1F5C; --gris:#4A5878; --bord:#CBD5EA; --bord2:#DCE3F2;
   --rouge:#B3261E; --clair:#D6E0F5;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);-webkit-tap-highlight-color:transparent}
+body{font-family:"Gala Texte",Georgia,serif;background:var(--fond);color:var(--texte);-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit;color:inherit}
-@media (min-width:520px){body{background:radial-gradient(120% 90% at 50% 0%,#0A44A8 0%,#00338D 45%,#071A4A 100%) fixed}}
+@media (min-width:520px){body{background:radial-gradient(120% 90% at 50% 0%,#16337F 0%,#0B1F5C 45%,#06123A 100%) fixed}}
 .app{max-width:480px;margin:0 auto;min-height:100%;min-height:100dvh;display:flex;flex-direction:column;background:var(--fond);position:relative}
 [hidden]{display:none!important}
 
@@ -113,7 +111,7 @@ h1{margin:0;font-weight:800}
 .etoiles{display:flex;flex-shrink:0}
 .etoile{width:36px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .etoile svg{width:28px;height:28px;fill:none;stroke:#9AA8C7;stroke-width:1.6;stroke-linejoin:round;transition:transform .1s}
-.etoile.on svg{fill:var(--or);stroke:#C99A00}
+.etoile.on svg{fill:var(--or);stroke:#A97E22}
 .etoile:active svg{transform:scale(1.2)}
 .legende{display:flex;justify-content:space-between;font-size:12px;color:var(--gris)}
 
@@ -122,7 +120,7 @@ h1{margin:0;font-weight:800}
 .impact strong{color:var(--bleu)}
 .actions-dons{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.4}
 .coeur{flex-shrink:0;width:46px;height:46px;margin:-8px -6px -8px -8px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.coeur svg{fill:none;stroke:#00338D;transition:fill .2s,stroke .2s}
+.coeur svg{fill:none;stroke:#0B1F5C;transition:fill .2s,stroke .2s}
 .coeur[aria-pressed="true"] svg{fill:#E0245E;stroke:#E0245E;animation:bat .45s ease}
 @keyframes bat{0%{transform:scale(1)}30%{transform:scale(1.35)}60%{transform:scale(.9)}100%{transform:scale(1)}}
 
@@ -183,8 +181,9 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
 .gnimiaa .g-wa:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="theme-gala.css">
 </head>
-<body>
+<body class="page-enquete">
 <div class="app">
 
 <!-- ========== ACCUEIL ========== -->
@@ -195,10 +194,13 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     <span class="date">Samedi 12 déc. 2026 · Pullman Hôtel, Plateau</span>
   </div>
   <div class="accueil-centre">
-    <img src="img/lions.webp" alt="Lions International" width="130" height="124" style="width:130px;height:auto">
+    <img src="img/lions.webp" alt="Lions International" width="96" height="92" style="width:96px;height:auto">
+    <div class="lions-tete"><b>LIONS INTERNATIONAL</b><small>DISTRICT 403 A2 – RÉGION 35 – ZONE 353</small></div>
     <div>
-      <p class="edition">Grand Dîner Gala Prestige</p>
-      <p class="theme-sous">de bienfaisance · au service des plus vulnérables</p>
+      <p class="titre-gala"><span class="s1 or-txt">Grand</span><span class="g or-txt">Dîner Gala</span><span class="s2 or-txt">Prestige</span></p>
+      <span class="ruban">DE BIENFAISANCE</span>
+      <p class="accroche">Une soirée d'exception au service des plus vulnérables</p>
+      <div class="filet-or"></div>
       <h1>Votre avis compte&nbsp;!</h1>
       <p class="intro">Merci d'être avec nous ce soir. En 2 minutes, aidez-nous à faire encore mieux la prochaine fois… et découvrez comment soutenir nos œuvres.</p>
       <div class="fanions-accueil" id="fanions-accueil" aria-label="Le Gouverneur et les clubs de la Zone 353"></div>
@@ -247,10 +249,10 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
   <div class="champ" id="c-statut">
     <span class="lbl" id="l-statut">Vous êtes… <span class="req">*</span></span>
     <div class="grille g2" role="group" aria-labelledby="l-statut" data-unique="statut">
-      <button type="button" class="choix" data-v="Lion" aria-pressed="false"><svg class="coche" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EBB700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Lion</button>
-      <button type="button" class="choix" data-v="Leo" aria-pressed="false"><svg class="coche" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EBB700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Leo</button>
-      <button type="button" class="choix" data-v="Invité(e)" aria-pressed="false"><svg class="coche" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EBB700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Invité(e)</button>
-      <button type="button" class="choix" data-v="Partenaire / Sponsor" aria-pressed="false" style="font-size:14px"><svg class="coche" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EBB700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Partenaire / Sponsor</button>
+      <button type="button" class="choix" data-v="Lion" aria-pressed="false"><svg class="coche" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Lion</button>
+      <button type="button" class="choix" data-v="Leo" aria-pressed="false"><svg class="coche" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Leo</button>
+      <button type="button" class="choix" data-v="Invité(e)" aria-pressed="false"><svg class="coche" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Invité(e)</button>
+      <button type="button" class="choix" data-v="Partenaire / Sponsor" aria-pressed="false" style="font-size:14px"><svg class="coche" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Partenaire / Sponsor</button>
     </div>
     <p class="erreur" hidden>Choisissez une réponse.</p>
   </div>
@@ -329,12 +331,12 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     <div>
       <p><strong>Vos dons serviront à&nbsp;:</strong></p>
       <ul class="actions-dons">
-        <li>🏫 Réhabiliter une salle de classe, équiper des salles multimédias et construire une cantine scolaire au profit du lycée professionnel de Gagnoa, du lycée moderne de Yopohué et de l'EPP Tchébloguhé de Daloa.</li>
-        <li>👶 Offrir des couveuses, des coques de maternité, des matelas pédiatriques, des couches, des draps et des produits d'hygiène au CHR de Gagnoa et aux hôpitaux d'Assinie, d'Ouragaho et d'Agboville.</li>
-        <li>🩺 Équiper une clinique de prise en charge du diabète et réaliser 1&nbsp;000 dépistages du diabète et 1&nbsp;000 dépistages de l'hypertension à Gagnoa, Assinie et Ouragaho.</li>
-        <li>👓 Consulter 500 personnes et distribuer 300 paires de lunettes aux populations rurales de Yopohué.</li>
-        <li>🍲 Distribuer 1&nbsp;000 repas et des vivres aux populations de Yopohué et de Gonzagueville.</li>
-        <li>🦟 Distribuer des moustiquaires imprégnées et sensibiliser à la prévention du paludisme à Yopohué, Ouragaho, Daloa, Assinie et Agboville.</li>
+        <li><svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 9.5 12 4.5l10 5-10 5z'/><path d='M6 11.5v4.8c3.2 2.4 8.8 2.4 12 0v-4.8'/><path d='M22 9.5v5'/></svg> Réhabiliter une salle de classe, équiper des salles multimédias et construire une cantine scolaire au profit du lycée professionnel de Gagnoa, du lycée moderne de Yopohué et de l'EPP Tchébloguhé de Daloa.</li>
+        <li><svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='4' width='16' height='16' rx='3'/><path d='M12 8v8M8 12h8'/></svg> Offrir des couveuses, des coques de maternité, des matelas pédiatriques, des couches, des draps et des produits d'hygiène au CHR de Gagnoa et aux hôpitaux d'Assinie, d'Ouragaho et d'Agboville.</li>
+        <li><svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20s-8.5-5.2-8.5-11A4.5 4.5 0 0 1 12 6.3 4.5 4.5 0 0 1 20.5 9c0 5.8-8.5 11-8.5 11z'/><path d='M6.5 12h3l1.4-2.6 2.2 5 1.4-2.4h3'/></svg> Équiper une clinique de prise en charge du diabète et réaliser 1&nbsp;000 dépistages du diabète et 1&nbsp;000 dépistages de l'hypertension à Gagnoa, Assinie et Ouragaho.</li>
+        <li><svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='6.5' cy='14' r='3.5'/><circle cx='17.5' cy='14' r='3.5'/><path d='M10 13.4c1.3-1 2.7-1 4 0M3 14 4.5 8M21 14l-1.5-6'/></svg> Consulter 500 personnes et distribuer 300 paires de lunettes aux populations rurales de Yopohué.</li>
+        <li><svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 12.5h18a9 7 0 0 1-18 0z'/><path d='M8 9c0-1.4 1.2-1.4 1.2-2.8M12 9c0-1.4 1.2-1.4 1.2-2.8M16 9c0-1.4 1.2-1.4 1.2-2.8'/></svg> Distribuer 1&nbsp;000 repas et des vivres aux populations de Yopohué et de Gonzagueville.</li>
+        <li><svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3 20 6v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z'/><path d='M8.6 12.2l2.4 2.4 4.4-4.6'/></svg> Distribuer des moustiquaires imprégnées et sensibiliser à la prévention du paludisme à Yopohué, Ouragaho, Daloa, Assinie et Agboville.</li>
       </ul>
     </div>
   </div>
@@ -441,7 +443,7 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     <small>Zone 353 · Dîner de bienfaisance</small>
   </div>
   <div class="merci-tete">
-    <div class="ok"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00338D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <div class="ok"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0B1F5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
     <h1 id="merci-titre">Merci&nbsp;!</h1>
     <p class="petit" id="merci-etat">Vos réponses ont bien été envoyées.</p>
     <p>Grâce à vous, des <strong>écoliers</strong>, des <strong>enfants hospitalisés</strong> et des <strong>familles vulnérables</strong> à Agboville, Assinie, Daloa, Gagnoa et Port-Bouët bénéficieront d'actions concrètes.</p>
@@ -480,9 +482,9 @@ var CONFIG = {
   don: {
     montants: [5000, 10000, 25000, 50000, 100000, 250000],
     causes: [
-      { ic: "🤝", nom: "Là où c'est le plus utile" }, { ic: "🏫", nom: "Jeunesse et éducation" }, { ic: "👶", nom: "Cancer infantile" },
-      { ic: "👓", nom: "Préservation de la vue" }, { ic: "🩺", nom: "Diabète et hypertension" }, { ic: "🍲", nom: "Lutte contre la faim" },
-      { ic: "🦟", nom: "Lutte contre le paludisme" }, { ic: "🌿", nom: "Environnement" }, { ic: "🛡️", nom: "Lutte contre la toxicomanie" }
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20s-8.5-5.2-8.5-11A4.5 4.5 0 0 1 12 6.3 4.5 4.5 0 0 1 20.5 9c0 5.8-8.5 11-8.5 11z'/></svg>", nom: "Là où c'est le plus utile" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 9.5 12 4.5l10 5-10 5z'/><path d='M6 11.5v4.8c3.2 2.4 8.8 2.4 12 0v-4.8'/><path d='M22 9.5v5'/></svg>", nom: "Jeunesse et éducation" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='4' width='16' height='16' rx='3'/><path d='M12 8v8M8 12h8'/></svg>", nom: "Cancer infantile" },
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='6.5' cy='14' r='3.5'/><circle cx='17.5' cy='14' r='3.5'/><path d='M10 13.4c1.3-1 2.7-1 4 0M3 14 4.5 8M21 14l-1.5-6'/></svg>", nom: "Préservation de la vue" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20s-8.5-5.2-8.5-11A4.5 4.5 0 0 1 12 6.3 4.5 4.5 0 0 1 20.5 9c0 5.8-8.5 11-8.5 11z'/><path d='M6.5 12h3l1.4-2.6 2.2 5 1.4-2.4h3'/></svg>", nom: "Diabète et hypertension" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 12.5h18a9 7 0 0 1-18 0z'/><path d='M8 9c0-1.4 1.2-1.4 1.2-2.8M12 9c0-1.4 1.2-1.4 1.2-2.8M16 9c0-1.4 1.2-1.4 1.2-2.8'/></svg>", nom: "Lutte contre la faim" },
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3 20 6v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z'/><path d='M8.6 12.2l2.4 2.4 4.4-4.6'/></svg>", nom: "Lutte contre le paludisme" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 19C5 11 11 5 20 5c-.6 8.8-6.8 14-15 14z'/><path d='M5 19l8-8'/></svg>", nom: "Environnement" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 10.5v3h3.5l7 4.5V6l-7 4.5z'/><path d='M17 9.5a3.5 3.5 0 0 1 0 5M19.5 7a7 7 0 0 1 0 10'/></svg>", nom: "Lutte contre la toxicomanie" }
     ],
     moyens: [
       { nom: "Wave", numero: "07 48 03 71 74", ussd: "", aide: "Ouvrez l'application Wave, touchez « Envoyer » et saisissez ce numéro." },
@@ -507,7 +509,8 @@ var CONFIG = {
   sponsors: [
     { nom: "NCI – Nouvelle Chaîne Ivoirienne", logo: "img/partenaires/nci.webp" },
     { nom: "Nostalgie", logo: "img/partenaires/nostalgie.webp" },
-    { nom: "Label Ave Optic", logo: "img/partenaires/labelave.webp" }
+    { nom: "Label Ave Optic", logo: "img/partenaires/labelave.webp" },
+    { nom: "GNIMIAA – partenaire technique", logo: "img/gnimiaa-clair.svg" }
   ],
   // Tant qu'il n'y a pas de logo : true = emplacements réservés visibles, false = bloc masqué.
   reserverSponsors: false
@@ -650,7 +653,7 @@ var CONFIG = {
   var don = { causes: [], montant: 0, moyen: null, envoye: false };
   function fcfa(n) { return Number(n).toLocaleString("fr-FR").replace(/\s/g, "\u00a0") + "\u00a0FCFA"; }
   CONFIG.don.causes.forEach(function (c) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "don-cause"; b.dataset.nom = c.nom; b.textContent = c.ic + " " + c.nom; b.setAttribute("aria-pressed", "false");
+    var b = document.createElement("button"); b.type = "button"; b.className = "don-cause"; b.dataset.nom = c.nom; b.innerHTML = c.ic + " "; b.appendChild(document.createTextNode(c.nom)); b.setAttribute("aria-pressed", "false");
     b.addEventListener("click", function () {
       var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on ? "true" : "false");
       don.causes = $$(".don-cause").filter(function (x) { return x.getAttribute("aria-pressed") === "true"; }).map(function (x) { return x.dataset.nom; });
