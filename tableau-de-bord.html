@@ -71,6 +71,22 @@ td.wrap{white-space:normal;min-width:220px}
 .citations{display:flex;flex-direction:column;gap:8px}
 .citation{background:var(--fond);border-left:3px solid var(--or);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13.5px;line-height:1.5;white-space:pre-line}
 .citation small{display:block;color:var(--gris);font-size:12px;margin-top:4px}
+/* Sous-sections repliables */
+.sous{border:1px solid var(--bord);border-radius:12px;background:#fff}
+.sous>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--texte)}
+.sous>summary::-webkit-details-marker{display:none}
+.sous>summary .cpt{font-weight:700;color:var(--gris2)}
+.sous>summary .fl{margin-left:auto;transition:transform .2s;color:var(--gris2);font-size:12px}
+.sous[open]>summary .fl{transform:rotate(180deg)}
+.sous-corps{padding:0 14px 14px;display:flex;flex-direction:column;gap:16px}
+.sous-titre{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin:6px 0 2px}
+.role{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.14);color:#fff;vertical-align:middle}
+.role.tres{background:var(--or);color:var(--bleu)}
+.mini{height:32px;padding:0 12px;border-radius:9px;border:0;font-weight:700;font-size:12.5px;cursor:pointer;background:var(--vert);color:#fff;white-space:nowrap}
+.mini.annuler{background:transparent;color:var(--gris);text-decoration:underline;padding:0 4px}
+.mini:disabled{background:#E4E7EE;color:#98A1B3;cursor:not-allowed;text-decoration:none}
+.mini.annuler:disabled{background:transparent}
+.note-acces{font-size:12.5px;color:var(--gris);background:var(--fond);border-radius:10px;padding:8px 12px;margin:0}
 .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 /* Fenêtre PDF */
 .voile{position:fixed;inset:0;background:rgba(7,26,74,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
@@ -92,6 +108,10 @@ td.wrap{white-space:normal;min-width:220px}
   .sig-gn .ecr{display:none}
   .sig-gn .imp{display:block}
   .tete-impression{display:block;margin-bottom:8px}
+  .sous{border:0;border-radius:0}
+  .sous>summary{padding:8px 0 4px;font-size:13px}
+  .sous>summary .fl,.mini,.note-acces,.col-action{display:none!important}
+  .sous-corps{padding:0 0 6px}
   .tete-impression h1{margin:0;color:var(--bleu);font-size:20px}
   .tete-impression p{margin:2px 0 0;color:var(--gris);font-size:12px}
   .section{border:0;border-top:2px solid var(--bleu);border-radius:0;margin-top:12px;break-inside:auto}
@@ -126,7 +146,7 @@ td.wrap{white-space:normal;min-width:220px}
       <div class="t">
         <small>Lions International · Zone 353</small>
         <h1>Grand Dîner Gala Prestige – Tableau de bord</h1>
-        <span class="maj" id="maj">—</span>
+        <span class="maj" id="maj">—</span><span class="role" id="role" hidden></span>
       </div>
       <div class="actions">
         <button class="btn blanc" type="button" id="actualiser">↻ Actualiser</button>
@@ -191,7 +211,7 @@ var CONFIG = {
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var CLE = "gala353_tableau", code = "", donnees = null;
+  var CLE = "gala353_tableau", code = "", donnees = null, role = "lecture";
   try { code = sessionStorage.getItem(CLE) || ""; } catch (e) {}
 
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -219,6 +239,22 @@ var CONFIG = {
       '</tr></thead><tbody>' + lignes.map(function (l) { return '<tr>' + l.map(function (c) { return typeof c === "object" && c && c.html ? '<td class="' + (c.cls || "") + '">' + c.html + '</td>' : '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div></div>';
   }
 
+  function tab(entetes, lignes) {
+    return '<div class="tab-wrap"><table><thead><tr>' + entetes.map(function (h) { return '<th' + (h === "" ? ' class="col-action"' : '') + '>' + esc(h) + '</th>'; }).join("") +
+      '</tr></thead><tbody>' + lignes.map(function (l) { return '<tr>' + l.map(function (c) { return typeof c === "object" && c && c.html !== undefined ? '<td class="' + (c.cls || "") + '">' + c.html + '</td>' : '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+  }
+  /* Sous-section repliable : toujours visible, « Rien pour le moment. » tant qu'elle est vide */
+  function sous(cle, titre, nombre, contenu) {
+    var ouverte = ouvertesSous[cle] ? " open" : "";
+    return '<details class="sous" data-cle="' + cle + '"' + ouverte + '><summary>' + esc(titre) +
+      (nombre !== null && nombre !== undefined ? ' <span class="cpt">(' + nb(nombre) + ')</span>' : '') + '<span class="fl">▾</span></summary>' +
+      '<div class="sous-corps">' + (contenu || '<p class="vide">Rien pour le moment.</p>') + '</div></details>';
+  }
+  var ouvertesSous = {};
+  function memoriserSous() {
+    document.querySelectorAll(".sous").forEach(function (x) { ouvertesSous[x.getAttribute("data-cle")] = x.open; });
+  }
+
   /* ---------- 1. Accueil et présences ---------- */
   function accueil(d) {
     var P = d.participants, pres = P.filter(function (o) { return vrai(o["Présent"]); });
@@ -237,49 +273,86 @@ var CONFIG = {
     pres.forEach(function (o) { var t = o["Heure d'arrivée"]; if (!t) return; var x = new Date(t); if (isNaN(x)) return; var k = String(x.getUTCHours()).padStart(2, "0") + "h" + (x.getUTCMinutes() < 30 ? "00" : "30"); tr[k] = (tr[k] || 0) + 1; });
     var tranches = Object.keys(tr).sort().map(function (k) { return [k, tr[k]]; });
     var postes = trier(compter(pres, function (o) { return String(o["Pointé par"] || "Non renseigné").trim(); }));
-    h += '<div class="deux">' + barres("Arrivées par tranche de 30 minutes", tranches) + barres("Entrées par poste d'accueil", postes) + '</div>';
+    h += sous("acc-arrivees", "Arrivées", null, pres.length ? '<div class="deux">' + barres("Par tranche de 30 minutes", tranches) + barres("Par poste d'accueil", postes) + '</div>' : "");
     var moyens = {}; surPlace.forEach(function (o) { var m = o["Moyen d'encaissement"] || "Non renseigné"; moyens[m] = (moyens[m] || 0) + (Number(o["Montant encaissé (FCFA)"]) || 0); });
-    h += barres("Inscriptions sur place : montant encaissé par moyen", trier(moyens), fcfa);
-    h += tableau("Inscriptions sur place", ["Nom", "Club / invité par", "Montant", "Moyen", "Poste", "Heure"],
-      surPlace.map(function (o) { return [o["Nom et prénom"], o["Club / invité par"], fcfa(o["Montant encaissé (FCFA)"]), o["Moyen d'encaissement"], o["Pointé par"], heure(o["Heure d'arrivée"])]; }), "Aucune inscription sur place.");
+    h += sous("acc-surplace", "Inscriptions sur place", surPlace.length, surPlace.length ?
+      barres("Montant encaissé par moyen", trier(moyens), fcfa) +
+      tab(["Nom", "Club / invité par", "Montant", "Moyen", "Poste", "Heure"],
+        surPlace.map(function (o) { return [o["Nom et prénom"], o["Club / invité par"], fcfa(o["Montant encaissé (FCFA)"]), o["Moyen d'encaissement"], o["Pointé par"], heure(o["Heure d'arrivée"])]; })) : "");
     var entrees = pres.slice().sort(function (x, y) { return String(y["Heure d'arrivée"] || "").localeCompare(String(x["Heure d'arrivée"] || "")); });
-    h += tableau("Entrées validées", ["Heure", "Nom", "Code", "Table", "Poste", "Entrée"],
-      entrees.map(function (o) { return [heure(o["Heure d'arrivée"]), o["Nom et prénom"], o["Code"], String(o["Table"] == null ? "" : o["Table"]).replace(/^table\s*/i, "").trim() || "–", o["Pointé par"], o["Inscrit sur place"] === "Oui" ? "Inscrit sur place" : "Billet"]; }), "Aucune entrée pour le moment.");
+    h += sous("acc-entrees", "Entrées validées", entrees.length, entrees.length ?
+      tab(["Heure", "Nom", "Code", "Table", "Poste", "Entrée"],
+        entrees.map(function (o) { return [heure(o["Heure d'arrivée"]), o["Nom et prénom"], o["Code"], String(o["Table"] == null ? "" : o["Table"]).replace(/^table\s*/i, "").trim() || "–", o["Pointé par"], o["Inscrit sur place"] === "Oui" ? "Inscrit sur place" : "Billet"]; })) : "");
     var parCode = {}; P.forEach(function (o) { parCode[o["Code"]] = o; });
     var refus = d.pointages.filter(function (o) { return o["Résultat"] === "deja" || o["Résultat"] === "inconnu"; });
-    h += tableau("Billets refusés", ["Heure", "Code lu", "Nom", "Motif", "Poste", "Première entrée"],
-      refus.map(function (o) {
-        var pr = o["Résultat"] === "deja" ? parCode[o["Code lu"]] : null;
-        var premiere = pr && pr["Heure d'arrivée"] ? heure(pr["Heure d'arrivée"]) + (pr["Pointé par"] ? " (" + pr["Pointé par"] + ")" : "") : "–";
-        return [heure(o["Date"]), o["Code lu"], o["Nom"], { html: o["Résultat"] === "deja" ? '<span class="badge b-ko">Déjà utilisé</span>' : '<span class="badge b-or">Code inconnu</span>' }, o["Poste"], premiere];
-      }), "Aucun billet refusé.");
-    h += tableau("Absents", ["Nom", "Téléphone", "Club / invité par"],
-      P.filter(function (o) { return !vrai(o["Présent"]); }).map(function (o) { return [o["Nom et prénom"], tel(o["Téléphone"]), o["Club / invité par"]]; }), "Aucun absent.");
+    h += sous("acc-refus", "Billets refusés", refus.length, refus.length ?
+      tab(["Heure", "Code lu", "Nom", "Motif", "Poste", "Première entrée"],
+        refus.map(function (o) {
+          var pr = o["Résultat"] === "deja" ? parCode[o["Code lu"]] : null;
+          var premiere = pr && pr["Heure d'arrivée"] ? heure(pr["Heure d'arrivée"]) + (pr["Pointé par"] ? " (" + pr["Pointé par"] + ")" : "") : "–";
+          return [heure(o["Date"]), o["Code lu"], o["Nom"], { html: o["Résultat"] === "deja" ? '<span class="badge b-ko">Déjà utilisé</span>' : '<span class="badge b-or">Code inconnu</span>' }, o["Poste"], premiere];
+        })) : "");
+    var absents = P.filter(function (o) { return !vrai(o["Présent"]); });
+    h += sous("acc-absents", "Absents", absents.length, absents.length ?
+      tab(["Nom", "Téléphone", "Club / invité par"], absents.map(function (o) { return [o["Nom et prénom"], tel(o["Téléphone"]), o["Club / invité par"]]; })) : "");
     $("c-accueil").innerHTML = h;
   }
 
   /* ---------- 2. Dons ---------- */
   function dons(d) {
-    var D = d.dons, total = 0, verif = 0, anonymes = 0;
+    var D = d.dons.filter(function (o) { return o["Date"]; }), total = 0, verif = 0, anonymes = 0;
     D.forEach(function (o) { var m = Number(o["Montant (FCFA)"]) || 0; total += m; if (vrai(o["Vérifié par la trésorerie"])) verif += m; if (o["Nom"] === "Anonyme") anonymes++; });
     var h = tuiles([
       ["Total déclaré", fcfa(total), nb(D.length) + " don(s)"],
-      ["Donateurs anonymes", nb(anonymes), ""],
-      ["Vérifié par la trésorerie", fcfa(verif), total ? Math.round(verif / total * 100) + " % du total déclaré" : ""]
+      ["Vérifié par la trésorerie", fcfa(verif), total ? Math.round(verif / total * 100) + " % du total déclaré" : ""],
+      ["Donateurs anonymes", nb(anonymes), ""]
     ]);
     var moyens = {}; D.forEach(function (o) { var m = o["Moyen"] || "Non renseigné"; moyens[m] = (moyens[m] || 0) + (Number(o["Montant (FCFA)"]) || 0); });
     var causes = trier(compter(D, function (o) { return String(o["Cause soutenue"] || "").split(",").map(function (x) { return x.trim(); }); }));
-    h += barres("Montant par moyen de paiement", trier(moyens), fcfa) + barres("Causes citées (nombre de dons)", causes);
-    h += tableau("Liste des dons", ["Heure", "Nom", "Montant", "Moyen", "Causes", "Numéro", "Vérifié"],
-      D.map(function (o) { return [heure(o["Date"]), o["Nom"], fcfa(o["Montant (FCFA)"]), o["Moyen"], { html: esc(o["Cause soutenue"]), cls: "wrap" }, tel(o["Téléphone"]),
-        { html: vrai(o["Vérifié par la trésorerie"]) ? '<span class="badge b-ok">Oui</span>' : '<span class="badge b-or">À vérifier</span>' }]; }), "Aucun don déclaré.");
+    h += sous("don-repartition", "Répartition", null, D.length ? barres("Montant par moyen de paiement", trier(moyens), fcfa) + barres("Causes citées (nombre de dons)", causes) : "");
+    var tres = role === "tresorerie";
+    var note = tres ? "" : '<p class="note-acces">La confirmation des dons est réservée à la trésorerie. Connectez-vous avec le code trésorerie pour confirmer.</p>';
+    var aVerif = D.filter(function (o) { return !vrai(o["Vérifié par la trésorerie"]); }).sort(function (x, y) { return String(x["Date"]).localeCompare(String(y["Date"])); });
+    var verifies = D.filter(function (o) { return vrai(o["Vérifié par la trésorerie"]); }).sort(function (x, y) { return String(y["Date de vérification"] || "").localeCompare(String(x["Date de vérification"] || "")); });
+    h += sous("don-averifier", "Dons à vérifier", aVerif.length, aVerif.length ? note +
+      tab(["Heure", "Nom", "Montant", "Moyen", "Numéro qui a payé", "Causes", ""],
+        aVerif.map(function (o) { return [heure(o["Date"]), o["Nom"], fcfa(o["Montant (FCFA)"]), o["Moyen"], tel(o["Téléphone"]) || "–", { html: esc(o["Cause soutenue"]), cls: "wrap" },
+          { html: '<button class="mini" type="button" data-id="' + esc(o["Id"]) + '" data-val="1"' + (tres && o["Id"] ? '' : ' disabled title="Réservé à la trésorerie"') + '>Confirmer la réception</button>', cls: "col-action" }]; })) : "");
+    h += sous("don-verifies", "Dons vérifiés", verifies.length, verifies.length ?
+      tab(["Heure", "Nom", "Montant", "Moyen", "Vérifié le", ""],
+        verifies.map(function (o) { var v = o["Date de vérification"]; var dv = v ? new Date(v) : null;
+          return [heure(o["Date"]), o["Nom"], fcfa(o["Montant (FCFA)"]), o["Moyen"], dv && !isNaN(dv) ? dv.toLocaleDateString("fr-FR") + " " + heure(v) : "✓",
+          { html: '<button class="mini annuler" type="button" data-id="' + esc(o["Id"]) + '" data-val="0"' + (tres && o["Id"] ? '' : ' disabled title="Réservé à la trésorerie"') + '>Annuler</button>', cls: "col-action" }]; })) : "");
     $("c-dons").innerHTML = h;
   }
+
+  /* Confirmation d'un don (trésorerie seulement ; le serveur vérifie aussi le code) */
+  $("c-dons").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button.mini") : null;
+    if (!b || b.disabled) return;
+    var id = b.getAttribute("data-id"), val = b.getAttribute("data-val");
+    var don = (donnees && donnees.dons || []).filter(function (o) { return String(o["Id"]) === id; })[0];
+    if (!don) return;
+    var txt = fcfa(don["Montant (FCFA)"]) + " · " + (don["Moyen"] || "") + " · " + (don["Nom"] || "");
+    if (!confirm(val === "1" ? "Confirmer la réception de ce don ?\n" + txt : "Remettre ce don en « À vérifier » ?\n" + txt)) return;
+    b.disabled = true; b.textContent = "…";
+    fetch(CONFIG.scriptUrl + "?action=don_verifie&code=" + encodeURIComponent(code) + "&id=" + encodeURIComponent(id) + "&valeur=" + val + "&t=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r.etat === "ok") {
+          don["Vérifié par la trésorerie"] = r.verifie; don["Date de vérification"] = r.date || "";
+          memoriserSous(); dons(donnees);
+        } else {
+          alert(r.etat === "interdit" ? "Action réservée à la trésorerie." : (r.message || "Erreur : le don n'a pas été modifié."));
+          memoriserSous(); dons(donnees);
+        }
+      })
+      .catch(function () { alert("Pas de connexion internet : le don n'a pas été modifié. Réessayez."); memoriserSous(); dons(donnees); });
+  });
 
   /* ---------- 3. Enquête ---------- */
   function enquete(d) {
     var E = d.enquete;
-    if (!E.length) { $("c-enquete").innerHTML = '<p class="vide">Aucune réponse pour le moment.</p>'; return; }
     var crit = ["Accueil", "Lieu", "Dîner", "Animations", "Organisation", "Qualité / prix"];
     var moy = crit.map(function (c) { var v = E.map(function (o) { return Number(o[c]); }).filter(function (x) { return x > 0; }); return [c, v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : 0]; }).filter(function (p) { return p[1] > 0; });
     var reco = E.map(function (o) { return o["Recommandation /10"]; }).filter(function (x) { return x !== "" && x != null; }).map(Number);
@@ -289,28 +362,30 @@ var CONFIG = {
       ["Réponses", nb(E.length), ""],
       ["Recommandation", reco.length ? recoMoy.toFixed(1).replace(".", ",") + " / 10" : "—", reco.length ? Math.round(promo / reco.length * 100) + " % donnent 9 ou 10" : ""]
     ]);
-    h += barres("Satisfaction par critère (moyenne sur 5)", moy, function (v) { return v.toFixed(1).replace(".", ",") + " / 5"; });
     var ordre = function (m, cles) { return cles.filter(function (k) { return m[k]; }).map(function (k) { return [k, m[k]]; }); };
-    h += '<div class="deux">' +
-      barres("Reviendront la prochaine fois ?", ordre(compter(E, function (o) { return o["Reviendra"]; }), ["Oui", "Peut-être", "Non"])) +
-      barres("Savez-vous à quoi serviront vos dons ?", trier(compter(E, function (o) { return o["Connaît les causes"]; }))) + '</div>';
-    h += '<div class="deux">' +
-      barres("Qui a répondu ?", trier(compter(E, function (o) { return o["Statut"]; }))) +
-      barres("Membres par club", trier(compter(E.filter(function (o) { return o["Statut"] === "Lion" || o["Statut"] === "Leo"; }), function (o) { return o["Club (autre)"] || o["Club"]; }))) + '</div>';
-    h += barres("Invités par club hôte", trier(compter(E.filter(function (o) { return o["Statut"] === "Invité(e)"; }), function (o) { return o["Club hôte"] || "Non précisé"; })));
+    h += sous("enq-satisfaction", "Satisfaction", null, E.length ?
+      barres("Satisfaction par critère (moyenne sur 5)", moy, function (v) { return v.toFixed(1).replace(".", ",") + " / 5"; }) +
+      '<div class="deux">' + barres("Reviendront la prochaine fois ?", ordre(compter(E, function (o) { return o["Reviendra"]; }), ["Oui", "Peut-être", "Non"])) +
+      barres("Savez-vous à quoi serviront vos dons ?", trier(compter(E, function (o) { return o["Connaît les causes"]; }))) + '</div>' : "");
+    h += sous("enq-profil", "Qui a répondu", null, E.length ?
+      '<div class="deux">' + barres("Statut", trier(compter(E, function (o) { return o["Statut"]; }))) +
+      barres("Membres par club", trier(compter(E.filter(function (o) { return o["Statut"] === "Lion" || o["Statut"] === "Leo"; }), function (o) { return o["Club (autre)"] || o["Club"]; }))) + '</div>' +
+      barres("Invités par club hôte", trier(compter(E.filter(function (o) { return o["Statut"] === "Invité(e)"; }), function (o) { return o["Club hôte"] || "Non précisé"; }))) : "");
     var msgs = E.filter(function (o) { return String(o["Message"] || "").trim(); });
-    h += '<div><h3>Ce qu\'ils en disent (' + msgs.length + ')</h3>' + (msgs.length ? '<div class="citations">' + msgs.map(function (o) { return '<div class="citation">' + esc(o["Message"]) + '<small>' + esc(o["Nom"] || "Anonyme") + (o["Statut"] ? " · " + esc(o["Statut"]) : "") + '</small></div>'; }).join("") + '</div>' : '<p class="vide">Aucun message.</p>') + '</div>';
+    h += sous("enq-messages", "Commentaires", msgs.length, msgs.length ? '<div class="citations">' + msgs.map(function (o) { return '<div class="citation">' + esc(o["Message"]) + '<small>' + esc(o["Nom"] || "Anonyme") + (o["Statut"] ? " · " + esc(o["Statut"]) : "") + '</small></div>'; }).join("") + '</div>' : "");
     $("c-enquete").innerHTML = h;
   }
 
   /* ---------- 4. Personnes à recontacter ---------- */
   function contacts(d) {
-    var groupes = [["Rejoindre le Lions Club", "Rejoindre le Lions Club"], ["Devenir partenaire / sponsor", "Devenir partenaire / sponsor"], ["Être bénévole", "Être bénévole sur nos actions"]];
-    var h = "";
-    groupes.forEach(function (g) {
-      var L = d.enquete.filter(function (o) { return String(o["Intérêts"] || "").indexOf(g[0]) >= 0; });
-      h += tableau(g[1], ["Nom", "Téléphone", "E-mail", "Statut / club", "Société", "Accord pour être recontacté"],
-        L.map(function (o) { return [o["Nom"], tel(o["Téléphone"]), o["Email"], [o["Statut"], o["Club (autre)"] || o["Club"]].filter(function (x) { return x; }).join(" · "), o["Société partenaire"] || o["Entreprise"], o["Accepte d'être recontacté"] || "Non"]; }), "Personne pour le moment.");
+    var groupes = [["rejoindre", "Rejoindre le Lions Club", "Rejoindre le Lions Club"], ["partenaire", "Devenir partenaire / sponsor", "Devenir partenaire / sponsor"], ["benevole", "Être bénévole", "Être bénévole sur nos actions"]];
+    var listes = groupes.map(function (g) { return d.enquete.filter(function (o) { return String(o["Intérêts"] || "").indexOf(g[1]) >= 0; }); });
+    var h = tuiles(groupes.map(function (g, i) { return [g[2], nb(listes[i].length), ""]; }));
+    groupes.forEach(function (g, i) {
+      var L = listes[i];
+      h += sous("ct-" + g[0], g[2], L.length, L.length ?
+        tab(["Nom", "Téléphone", "E-mail", "Statut / club", "Société", "Accord pour être recontacté"],
+          L.map(function (o) { return [o["Nom"], tel(o["Téléphone"]), o["Email"], [o["Statut"], o["Club (autre)"] || o["Club"]].filter(function (x) { return x; }).join(" · "), o["Société partenaire"] || o["Entreprise"], o["Accepte d'être recontacté"]]; })) : "");
     });
     $("c-contacts").innerHTML = h;
   }
@@ -320,6 +395,7 @@ var CONFIG = {
     var t = new Date(d.maj);
     var txt = "Mis à jour le " + t.toLocaleDateString("fr-FR") + " à " + t.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
     $("maj").textContent = txt; $("maj-impression").textContent = txt;
+    memoriserSous();
     accueil(d); dons(d); enquete(d); contacts(d);
   }
 
@@ -336,6 +412,9 @@ var CONFIG = {
         if (r.etat !== "ok") { erreurCode(r.message || "Erreur de lecture."); return; }
         try { sessionStorage.setItem(CLE, code); } catch (e) {}
         $("ecran-code").hidden = true; $("ecran-tableau").hidden = false;
+        role = r.role || "lecture";
+        $("role").hidden = false; $("role").className = "role" + (role === "tresorerie" ? " tres" : "");
+        $("role").textContent = role === "tresorerie" ? "Accès trésorerie" : "Accès lecture";
         afficher(r);
       })
       .catch(function () {
@@ -358,19 +437,22 @@ var CONFIG = {
   $("p-annuler").addEventListener("click", function () { $("fenetre-pdf").hidden = true; });
   $("p-tout").addEventListener("change", function () { var v = this.checked; secs.forEach(function (c) { c.checked = v; }); });
   secs.forEach(function (c) { c.addEventListener("change", function () { $("p-tout").checked = secs.every(function (x) { return x.checked; }); }); });
-  var ouvertes = [];
+  var ouvertes = [], sousAvant = [];
   $("p-generer").addEventListener("click", function () {
     var choix = secs.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
     if (!choix.length) { $("msg-pdf").hidden = false; return; }
     $("fenetre-pdf").hidden = true;
     ouvertes = Array.prototype.slice.call(document.querySelectorAll(".section")).map(function (s) { return [s, s.open]; });
     document.querySelectorAll(".section").forEach(function (s) { var ok = choix.indexOf(s.id) >= 0; s.classList.toggle("choisie", ok); if (ok) s.open = true; });
+    sousAvant = Array.prototype.slice.call(document.querySelectorAll(".sous")).map(function (s) { return [s, s.open]; });
+    document.querySelectorAll(".sous").forEach(function (s) { s.open = true; });
     document.body.classList.add("impression");
     setTimeout(function () { window.print(); }, 150);
   });
   window.addEventListener("afterprint", function () {
     document.body.classList.remove("impression");
     ouvertes.forEach(function (x) { x[0].open = x[1]; x[0].classList.remove("choisie"); });
+    sousAvant.forEach(function (x) { x[0].open = x[1]; });
   });
 })();
 </script>
