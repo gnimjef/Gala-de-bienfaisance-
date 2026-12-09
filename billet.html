@@ -24,6 +24,8 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
 .carte-haut{padding:18px 20px 10px;text-align:center}
 .lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
 .nom{margin:2px 0 0;font-size:22px;font-weight:800;color:var(--bleu);line-height:1.2;word-break:break-word}
+.table-billet{display:inline-flex;align-items:baseline;gap:8px;margin:10px auto 0;padding:6px 16px;border-radius:999px;background:var(--bleu);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.table-billet b{font-size:22px;letter-spacing:.02em;color:var(--or2)}
 .accueil-txt{margin:2px 22px 6px;text-align:center;font-size:14px;line-height:1.5;color:var(--gris)}
 .qr{display:flex;justify-content:center;padding:6px 0 4px}
 .qr svg{width:min(250px,70vw);height:auto;display:block}
@@ -61,6 +63,7 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
     <div class="carte-haut">
       <div class="lbl">Billet nominatif</div>
       <p class="nom" id="nom">—</p>
+      <div class="table-billet" id="table" hidden>Table <b id="table-num"></b></div>
     </div>
     <p class="accueil-txt">Nous sommes heureux de vous compter parmi nous. Ce QR code est votre ticket d'entrée&nbsp;: présentez-le à l'accueil.</p>
     <div class="qr" id="qr" role="img" aria-label="QR code du billet"></div>
@@ -100,6 +103,8 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
   var code = (h.get("c") || "").trim().toUpperCase();
   var nom = (h.get("n") || "").trim();
   var $ = function (id) { return document.getElementById(id); };
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxBWX1na-UYBt_kZzjRygiYzc635V2t6Ys0R9v-ctKSBE5ui6ObTQNFeg6hhsW8Xc0ItQ/exec";
+  var table = "";
 
   if (!/^[A-Z0-9]{2,8}-[A-Z0-9]{4,10}$/.test(code)) { $("erreur").hidden = false; return; }
 
@@ -107,6 +112,13 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
   $("code").textContent = code;
   ["carte", "avis", "enregistrer"].forEach(function (id) { $(id).hidden = false; });
   document.title = "Billet " + (nom || code) + " – Gala 2026";
+  // Table de l'invité, lue dans le Google Sheet (à jour même pour un billet déjà envoyé)
+  fetch(SCRIPT_URL + "?action=billet&code=" + encodeURIComponent(code))
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      table = String((r && r.table) || "").trim().replace(/^table\s*/i, "");
+      if (table) { $("table-num").textContent = table; $("table").hidden = false; }
+    }).catch(function () {});
 
   // Le QR contient seulement le code : scanné avec un appareil photo ordinaire, il n'ouvre rien.
   var qr = null;
@@ -142,11 +154,19 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
     x.fillText("BILLET NOMINATIF", W / 2, cy + 70);
     x.fillStyle = "#0B1F5C"; x.font = "800 50px 'Gala Serif', Georgia";
     ligneAjustee(x, nom || "Invité(e)", W / 2, cy + 135, cw - 80);
+    var decal = 0;
+    if (table) {
+      var txtT = "TABLE " + table; x.font = "800 34px 'Gala Serif', Georgia";
+      var lt = x.measureText(txtT).width + 64, tx = (W - lt) / 2, ty = cy + 160;
+      x.fillStyle = "#0B1F5C"; arrondi(x, tx, ty, lt, 58, 29); x.fill();
+      x.fillStyle = "#F1D57E"; x.fillText(txtT, W / 2, ty + 41);
+      decal = 62;
+    }
     x.fillStyle = "#4A5878"; x.font = "500 26px 'Gala Serif', Georgia";
-    x.fillText("Nous sommes heureux de vous compter parmi nous.", W / 2, cy + 190);
-    x.fillText("Ce QR code est votre ticket d'entrée : présentez-le à l'accueil.", W / 2, cy + 228);
+    x.fillText("Nous sommes heureux de vous compter parmi nous.", W / 2, cy + 190 + decal);
+    x.fillText("Ce QR code est votre ticket d'entrée : présentez-le à l'accueil.", W / 2, cy + 228 + decal);
     // QR
-    var n = qr.getModuleCount(), taille = 520, cell = Math.floor(taille / (n + 4)), q0 = (W - cell * n) / 2, qy = cy + 262;
+    var n = qr.getModuleCount(), taille = table ? 460 : 520, cell = Math.floor(taille / (n + 4)), q0 = (W - cell * n) / 2, qy = cy + 262 + decal;
     x.fillStyle = "#0B1F5C";
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) x.fillRect(q0 + c * cell, qy + r * cell, cell, cell);
     x.fillStyle = "#0B1F5C"; x.font = "800 48px 'Gala Serif', Georgia";

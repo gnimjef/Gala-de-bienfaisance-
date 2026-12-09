@@ -299,12 +299,18 @@ var CONFIG = {
   }
 
   /* ---------- 2. Dons ---------- */
+  function qui(o) { var e = String(o["Au nom de l'entreprise"] || "").trim(); return e ? e + (o["Nom"] && o["Nom"] !== "Anonyme" ? " (" + o["Nom"] + ")" : "") : o["Nom"]; }
   function dons(d) {
-    var D = d.dons.filter(function (o) { return o["Date"]; }), total = 0, verif = 0, anonymes = 0;
+    var tous = d.dons.filter(function (o) { return o["Date"]; });
+    var promesses = tous.filter(function (o) { return o["Moyen"] === "Promesse de don"; });
+    var D = tous.filter(function (o) { return o["Moyen"] !== "Promesse de don"; });
+    var total = 0, verif = 0, anonymes = 0, totProm = 0;
     D.forEach(function (o) { var m = Number(o["Montant (FCFA)"]) || 0; total += m; if (vrai(o["Vérifié par la trésorerie"])) verif += m; if (o["Nom"] === "Anonyme") anonymes++; });
+    promesses.forEach(function (o) { totProm += Number(o["Montant (FCFA)"]) || 0; });
     var h = tuiles([
       ["Total déclaré", fcfa(total), nb(D.length) + " don(s)"],
       ["Vérifié par la trésorerie", fcfa(verif), total ? Math.round(verif / total * 100) + " % du total déclaré" : ""],
+      ["Promesses de don", fcfa(totProm), nb(promesses.length) + " personne(s) à recontacter"],
       ["Donateurs anonymes", nb(anonymes), ""]
     ]);
     var moyens = {}; D.forEach(function (o) { var m = o["Moyen"] || "Non renseigné"; moyens[m] = (moyens[m] || 0) + (Number(o["Montant (FCFA)"]) || 0); });
@@ -312,17 +318,26 @@ var CONFIG = {
     h += sous("don-repartition", "Répartition", null, D.length ? barres("Montant par moyen de paiement", trier(moyens), fcfa) + barres("Causes citées (nombre de dons)", causes) : "");
     var tres = role === "tresorerie";
     var note = tres ? "" : '<p class="note-acces">La confirmation des dons est réservée à la trésorerie. Connectez-vous avec le code trésorerie pour confirmer.</p>';
-    var aVerif = D.filter(function (o) { return !vrai(o["Vérifié par la trésorerie"]); }).sort(function (x, y) { return String(x["Date"]).localeCompare(String(y["Date"])); });
+    function bouton(o, val, libelle) {
+      return { html: '<button class="mini' + (val === "0" ? " annuler" : "") + '" type="button" data-id="' + esc(o["Id"]) + '" data-val="' + val + '"' + (tres && o["Id"] ? '' : ' disabled title="Réservé à la trésorerie"') + '>' + libelle + '</button>', cls: "col-action" };
+    }
+    var nonVerif = D.filter(function (o) { return !vrai(o["Vérifié par la trésorerie"]); }).sort(function (x, y) { return String(x["Date"]).localeCompare(String(y["Date"])); });
+    var cheques = nonVerif.filter(function (o) { return o["Moyen"] === "Chèque"; });
+    var aVerif = nonVerif.filter(function (o) { return o["Moyen"] !== "Chèque"; });
     var verifies = D.filter(function (o) { return vrai(o["Vérifié par la trésorerie"]); }).sort(function (x, y) { return String(y["Date de vérification"] || "").localeCompare(String(x["Date de vérification"] || "")); });
-    h += sous("don-averifier", "Dons à vérifier", aVerif.length, aVerif.length ? note +
-      tab(["Heure", "Nom", "Montant", "Moyen", "Numéro qui a payé", "Causes", ""],
-        aVerif.map(function (o) { return [heure(o["Date"]), o["Nom"], fcfa(o["Montant (FCFA)"]), o["Moyen"], tel(o["Téléphone"]) || "–", { html: esc(o["Cause soutenue"]), cls: "wrap" },
-          { html: '<button class="mini" type="button" data-id="' + esc(o["Id"]) + '" data-val="1"' + (tres && o["Id"] ? '' : ' disabled title="Réservé à la trésorerie"') + '>Confirmer la réception</button>', cls: "col-action" }]; })) : "");
+    h += sous("don-cheques", "Chèques à récupérer", cheques.length, cheques.length ? note +
+      tab(["Heure", "Table", "Donateur", "Montant", "N° de chèque", "Banque", ""],
+        cheques.map(function (o) { return [heure(o["Date"]), o["Table"] || "–", qui(o), fcfa(o["Montant (FCFA)"]), o["N° de chèque"], o["Banque"] || "–", bouton(o, "1", "Chèque reçu")]; })) : "");
+    h += sous("don-averifier", "Dons à vérifier (Mobile Money)", aVerif.length, aVerif.length ? note +
+      tab(["Heure", "Donateur", "Montant", "Moyen", "Numéro qui a payé", "Causes", ""],
+        aVerif.map(function (o) { return [heure(o["Date"]), qui(o), fcfa(o["Montant (FCFA)"]), o["Moyen"], tel(o["Téléphone"]) || "–", { html: esc(o["Cause soutenue"]), cls: "wrap" }, bouton(o, "1", "Confirmer la réception")]; })) : "");
     h += sous("don-verifies", "Dons vérifiés", verifies.length, verifies.length ?
-      tab(["Heure", "Nom", "Montant", "Moyen", "Vérifié le", ""],
+      tab(["Heure", "Donateur", "Montant", "Moyen", "Vérifié le", ""],
         verifies.map(function (o) { var v = o["Date de vérification"]; var dv = v ? new Date(v) : null;
-          return [heure(o["Date"]), o["Nom"], fcfa(o["Montant (FCFA)"]), o["Moyen"], dv && !isNaN(dv) ? dv.toLocaleDateString("fr-FR") + " " + heure(v) : "✓",
-          { html: '<button class="mini annuler" type="button" data-id="' + esc(o["Id"]) + '" data-val="0"' + (tres && o["Id"] ? '' : ' disabled title="Réservé à la trésorerie"') + '>Annuler</button>', cls: "col-action" }]; })) : "");
+          return [heure(o["Date"]), qui(o), fcfa(o["Montant (FCFA)"]), o["Moyen"], dv && !isNaN(dv) ? dv.toLocaleDateString("fr-FR") + " " + heure(v) : "✓", bouton(o, "0", "Annuler")]; })) : "");
+    h += sous("don-promesses", "Promesses de don", promesses.length, promesses.length ?
+      tab(["Date", "Nom", "Entreprise", "Montant envisagé", "Téléphone", "E-mail", "Accord pour être recontacté"],
+        promesses.map(function (o) { return [heure(o["Date"]), o["Nom"], o["Au nom de l'entreprise"] || "–", fcfa(o["Montant (FCFA)"]), tel(o["Téléphone"]), o["E-mail"] || "–", o["Accepte d'être recontacté"] || "–"]; })) : "");
     $("c-dons").innerHTML = h;
   }
 

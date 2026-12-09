@@ -160,12 +160,14 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
 .logos{background:#fff;border-radius:18px;padding:14px 12px 16px;display:flex;flex-direction:column;gap:10px;position:relative}
 .logos-titre{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bleu);text-align:center}
 .logos-grille{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px}
+#logos-clubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;gap:12px 8px}
 .logo{width:72px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .logo img{height:70px;width:auto;max-width:100%;object-fit:contain}
 .logo span{font-size:11px;font-weight:600;color:var(--texte);text-align:center;line-height:1.2}
 .logo-vide{height:66px;width:100%;border:1.5px dashed var(--bleu);border-radius:12px;background:#E8EEFB;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;font-weight:600;line-height:1.3;color:var(--bleu);padding:4px}
 .sponsor-vide{width:64px;height:48px}
 .sponsors .logos-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sponsors .partenaire:last-child:nth-child(3n+1){grid-column:2}
 .partenaire{height:58px;border:1px solid var(--bord2);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden;min-width:0}
 .partenaire img{display:block;max-height:44px;max-width:100%;width:auto;height:auto;object-fit:contain;flex-shrink:1;min-width:0}
 .merci-bas{margin-top:auto;display:flex;flex-direction:column;gap:10px;position:relative}
@@ -375,7 +377,50 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
         <p class="erreur" hidden>Choisissez un moyen de paiement.</p>
         <div class="don-canal" id="don-canal" hidden></div>
       </div>
-      <label class="consent"><input type="checkbox" id="don-anonyme">Je préfère rester anonyme</label>
+      <div id="bloc-cheque" style="display:flex;flex-direction:column;gap:10px" hidden>
+        <div class="champ" id="c-cheque-num" style="gap:4px">
+          <label class="lbl" for="cheque-num" style="font-size:13px">N° du chèque <span class="req">*</span></label>
+          <input class="txt petit" id="cheque-num" type="text" inputmode="numeric" maxlength="30" autocomplete="off" placeholder="Ex. 0012345">
+          <p class="erreur" hidden>Indiquez le numéro du chèque.</p>
+        </div>
+        <div class="champ" style="gap:4px">
+          <label class="lbl" for="cheque-banque" style="font-size:13px">Banque <span class="opt">(facultatif)</span></label>
+          <input class="txt petit" id="cheque-banque" type="text" maxlength="60" autocomplete="off" placeholder="Nom de la banque">
+        </div>
+        <div class="champ" id="c-cheque-table" style="gap:4px">
+          <label class="lbl" for="cheque-table" style="font-size:13px">N° de votre table <span class="req">*</span></label>
+          <input class="txt petit" id="cheque-table" type="text" maxlength="20" autocomplete="off" placeholder="Ex. 12">
+          <p class="erreur" hidden>Indiquez votre table : une hôtesse viendra récupérer le chèque.</p>
+        </div>
+      </div>
+      <div id="bloc-promesse" style="display:flex;flex-direction:column;gap:10px" hidden>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:var(--gris)">Indiquez le montant que vous souhaitez donner et vos coordonnées : un membre de la Zone 353 vous contactera pour finaliser votre don.</p>
+        <div class="champ" id="c-prom-nom" style="gap:4px">
+          <label class="lbl" for="prom-nom" style="font-size:13px">Nom et prénom <span class="req">*</span></label>
+          <input class="txt petit" id="prom-nom" type="text" autocomplete="name" maxlength="80" placeholder="Votre nom">
+          <p class="erreur" hidden>Indiquez votre nom.</p>
+        </div>
+        <div class="champ" id="c-prom-tel" style="gap:4px">
+          <label class="lbl" for="prom-tel" style="font-size:13px">Téléphone <span class="req">*</span></label>
+          <input class="txt petit" id="prom-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="07 00 00 00 00">
+          <p class="erreur" hidden>Indiquez un numéro de téléphone valide.</p>
+        </div>
+        <div class="champ" style="gap:4px">
+          <label class="lbl" for="prom-email" style="font-size:13px">E-mail <span class="opt">(facultatif)</span></label>
+          <input class="txt petit" id="prom-email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="vous@exemple.com">
+        </div>
+        <div class="champ" id="c-prom-ok" style="gap:4px">
+          <label class="consent"><input type="checkbox" id="prom-ok">J'accepte d'être recontacté(e) par un membre de la Zone 353 pour finaliser mon don</label>
+          <p class="erreur" hidden>Cochez cette case pour qu'un membre puisse vous recontacter.</p>
+        </div>
+      </div>
+      <label class="consent"><input type="checkbox" id="don-entreprise">Je donne au nom d'une entreprise</label>
+      <div class="champ" id="c-don-entreprise" style="gap:4px" hidden>
+        <label class="lbl" for="don-entreprise-nom" style="font-size:13px">Nom de l'entreprise <span class="req">*</span></label>
+        <input class="txt petit" id="don-entreprise-nom" type="text" autocomplete="organization" maxlength="100" placeholder="Nom de l'entreprise">
+        <p class="erreur" hidden>Indiquez le nom de l'entreprise.</p>
+      </div>
+      <label class="consent" id="l-don-anonyme"><input type="checkbox" id="don-anonyme">Je préfère rester anonyme</label>
       <div class="champ" id="c-don-tel" style="gap:4px">
         <label class="lbl" for="don-tel" style="font-size:13px">Numéro utilisé pour payer <span class="req" id="don-tel-req">*</span><span class="opt" id="don-tel-opt" hidden>(facultatif)</span></label>
         <input class="txt petit" id="don-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="07 00 00 00 00">
@@ -452,7 +497,7 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
     <p>Grâce à vous, des <strong>écoliers</strong>, des <strong>enfants hospitalisés</strong> et des <strong>familles vulnérables</strong> à Agboville, Assinie, Daloa, Gagnoa et Port-Bouët bénéficieront d'actions concrètes.</p>
   </div>
   <div class="logos">
-    <span class="logos-titre">Les clubs de la Zone 353</span>
+    <span class="logos-titre">Les clubs organisateurs</span>
     <div class="logos-grille" id="logos-clubs"></div>
   </div>
   <div class="logos sponsors" id="bloc-sponsors" hidden>
@@ -480,16 +525,24 @@ textarea{min-height:200px;border:2px solid var(--bord);border-radius:16px;paddin
 var CONFIG = {
   // Don à l'étape 4
   don: {
-    montants: [5000, 10000, 25000, 50000, 100000, 250000],
+    montants: [50000, 150000, 250000, 500000, 750000, 1000000],
     causes: [
-      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20s-8.5-5.2-8.5-11A4.5 4.5 0 0 1 12 6.3 4.5 4.5 0 0 1 20.5 9c0 5.8-8.5 11-8.5 11z'/></svg>", nom: "Là où c'est le plus utile" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 9.5 12 4.5l10 5-10 5z'/><path d='M6 11.5v4.8c3.2 2.4 8.8 2.4 12 0v-4.8'/><path d='M22 9.5v5'/></svg>", nom: "Jeunesse et éducation" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='4' width='16' height='16' rx='3'/><path d='M12 8v8M8 12h8'/></svg>", nom: "Cancer infantile" },
-      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='6.5' cy='14' r='3.5'/><circle cx='17.5' cy='14' r='3.5'/><path d='M10 13.4c1.3-1 2.7-1 4 0M3 14 4.5 8M21 14l-1.5-6'/></svg>", nom: "Préservation de la vue" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20s-8.5-5.2-8.5-11A4.5 4.5 0 0 1 12 6.3 4.5 4.5 0 0 1 20.5 9c0 5.8-8.5 11-8.5 11z'/><path d='M6.5 12h3l1.4-2.6 2.2 5 1.4-2.4h3'/></svg>", nom: "Diabète et hypertension" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 12.5h18a9 7 0 0 1-18 0z'/><path d='M8 9c0-1.4 1.2-1.4 1.2-2.8M12 9c0-1.4 1.2-1.4 1.2-2.8M16 9c0-1.4 1.2-1.4 1.2-2.8'/></svg>", nom: "Lutte contre la faim" },
-      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3 20 6v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z'/><path d='M8.6 12.2l2.4 2.4 4.4-4.6'/></svg>", nom: "Lutte contre le paludisme" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 19C5 11 11 5 20 5c-.6 8.8-6.8 14-15 14z'/><path d='M5 19l8-8'/></svg>", nom: "Environnement" }, { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 10.5v3h3.5l7 4.5V6l-7 4.5z'/><path d='M17 9.5a3.5 3.5 0 0 1 0 5M19.5 7a7 7 0 0 1 0 10'/></svg>", nom: "Lutte contre la toxicomanie" }
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20s-8.5-5.2-8.5-11A4.5 4.5 0 0 1 12 6.3 4.5 4.5 0 0 1 20.5 9c0 5.8-8.5 11-8.5 11z'/></svg>", nom: "Là où c'est le plus utile" },
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 9.5 12 4.5l10 5-10 5z'/><path d='M6 11.5v4.8c3.2 2.4 8.8 2.4 12 0v-4.8'/><path d='M22 9.5v5'/></svg>", nom: "Jeunesse et éducation" },
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='4' width='16' height='16' rx='3'/><path d='M12 8v8M8 12h8'/></svg>", nom: "Lutte contre le cancer infantile" },
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='6.5' cy='14' r='3.5'/><circle cx='17.5' cy='14' r='3.5'/><path d='M10 13.4c1.3-1 2.7-1 4 0M3 14 4.5 8M21 14l-1.5-6'/></svg>", nom: "Préservation de la vue" },
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20s-8.5-5.2-8.5-11A4.5 4.5 0 0 1 12 6.3 4.5 4.5 0 0 1 20.5 9c0 5.8-8.5 11-8.5 11z'/><path d='M6.5 12h3l1.4-2.6 2.2 5 1.4-2.4h3'/></svg>", nom: "Diabète et hypertension artérielle" },
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 19C5 11 11 5 20 5c-.6 8.8-6.8 14-15 14z'/><path d='M5 19l8-8'/></svg>", nom: "Préservation de l'environnement" },
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 12.5h18a9 7 0 0 1-18 0z'/><path d='M8 9c0-1.4 1.2-1.4 1.2-2.8M12 9c0-1.4 1.2-1.4 1.2-2.8M16 9c0-1.4 1.2-1.4 1.2-2.8'/></svg>", nom: "Lutte contre la faim" },
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 10.5v3h3.5l7 4.5V6l-7 4.5z'/><path d='M17 9.5a3.5 3.5 0 0 1 0 5M19.5 7a7 7 0 0 1 0 10'/></svg>", nom: "Lutte contre la toxicomanie" },
+      { ic: "<svg class='ico-gala' viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3 20 6v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z'/><path d='M8.6 12.2l2.4 2.4 4.4-4.6'/></svg>", nom: "Lutte contre le paludisme" }
     ],
     moyens: [
       { nom: "Wave", numero: "07 48 03 71 74", ussd: "", aide: "Ouvrez l'application Wave, touchez « Envoyer » et saisissez ce numéro." },
       { nom: "Orange Money", numero: "07 48 03 71 74", ussd: "#144#", aide: "" },
-      { nom: "MTN", numero: "05 05 30 67 71", ussd: "*133#", aide: "" }
+      { nom: "MTN", numero: "05 05 30 67 71", ussd: "*133#", aide: "" },
+      { nom: "Chèque", type: "cheque" },
+      { nom: "Don plus tard", type: "promesse" }
     ]
   },
   // Adresse de l'application Web Google Apps Script (voir GUIDE.md). Laisser vide = mode test.
@@ -509,7 +562,14 @@ var CONFIG = {
   sponsors: [
     { nom: "NCI – Nouvelle Chaîne Ivoirienne", logo: "img/partenaires/nci.webp" },
     { nom: "Nostalgie", logo: "img/partenaires/nostalgie.webp" },
-    { nom: "Label Ave Optic", logo: "img/partenaires/labelave.webp" }
+    { nom: "Label Ave Optic", logo: "img/partenaires/labelave.webp" },
+    { nom: "ESP – Elite Services Plus", logo: "img/partenaires/esp-elite.webp" },
+    { nom: "GNIMIAA – partenaire technique", logo: "img/gnimiaa-clair.svg" },
+    { nom: "JD Éditions", logo: "img/partenaires/jd-edition.webp" },
+    { nom: "JD Imprim", logo: "img/partenaires/jd-imprim.webp" },
+    { nom: "CCTHA Afrique Évasion", logo: "img/partenaires/ccth.webp" },
+    { nom: "Plaisirs Bacchus", logo: "img/partenaires/plaisir-bacchus.webp" },
+    { nom: "SIPRES SARL", logo: "img/partenaires/sipres.webp" }
   ],
   // Tant qu'il n'y a pas de logo : true = emplacements réservés visibles, false = bloc masqué.
   reserverSponsors: false
@@ -680,12 +740,33 @@ var CONFIG = {
     b.addEventListener("click", function () {
       don.moyen = m;
       $$("#don-moyens .choix").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      effacerErreur($("#c-don-moyen")); afficherCanal(m);
+      effacerErreur($("#c-don-moyen")); afficherCanal(m); modeDon();
     });
     $("#don-moyens").appendChild(b);
   });
+  function typeMoyen() { return don.moyen ? (don.moyen.type || "mobile") : ""; }
+  // Affiche les champs propres au moyen choisi
+  function modeDon() {
+    var t = typeMoyen();
+    $("#bloc-cheque").hidden = t !== "cheque";
+    $("#bloc-promesse").hidden = t !== "promesse";
+    $("#c-don-tel").hidden = t !== "mobile" && t !== "";
+    $("#l-don-anonyme").hidden = t === "promesse";
+    if (t === "promesse") { $("#don-anonyme").checked = false; if (!$("#prom-nom").value) $("#prom-nom").value = $("#nom").value.trim(); if (!$("#prom-tel").value) $("#prom-tel").value = ($("#tel") && $("#tel").value) || ""; }
+    $("#don-envoye").textContent = t === "cheque" ? "J'enregistre mon chèque" : t === "promesse" ? "Je m'engage à donner" : "J'ai envoyé mon don";
+  }
+  var chequeOrdre = "";
+  if (CONFIG.scriptUrl) {
+    fetch(CONFIG.scriptUrl + "?action=infos").then(function (r) { return r.json(); }).then(function (r) { chequeOrdre = (r && r.chequeOrdre) || ""; if (typeMoyen() === "cheque") afficherCanal(don.moyen); }).catch(function () {});
+  }
   function afficherCanal(m) {
     var c = $("#don-canal"); c.innerHTML = ""; c.hidden = false;
+    if (m.type === "promesse") { c.hidden = true; return; }
+    if (m.type === "cheque") {
+      var pc = document.createElement("p");
+      pc.textContent = chequeOrdre ? "Libellez votre chèque à l'ordre de : " + chequeOrdre + ". Une hôtesse viendra le récupérer à votre table." : "Indiquez le numéro de votre chèque et votre table : une hôtesse viendra le récupérer.";
+      c.appendChild(pc); return;
+    }
     var p = document.createElement("p"); p.textContent = "Envoyez votre don par " + m.nom + " au numéro :"; c.appendChild(p);
     var n = document.createElement("div"); n.className = "don-num";
     var st = document.createElement("strong"); st.textContent = m.numero; n.appendChild(st);
@@ -699,7 +780,10 @@ var CONFIG = {
     if (m.ussd) { var a = document.createElement("a"); a.className = "don-ussd"; a.href = "tel:" + encodeURIComponent(m.ussd); a.textContent = "Ouvrir le menu " + m.ussd; c.appendChild(a); }
     if (m.aide) { var h = document.createElement("p"); h.textContent = m.aide; h.style.fontSize = "13px"; h.style.color = "var(--gris)"; c.appendChild(h); }
   }
-  function donTelValide() { return $("#don-anonyme").checked || $("#don-tel").value.replace(/\D/g, "").length >= 8; }
+  function donTelValide() { return typeMoyen() !== "mobile" || $("#don-anonyme").checked || $("#don-tel").value.replace(/\D/g, "").length >= 8; }
+  $("#don-entreprise").addEventListener("change", function () { $("#c-don-entreprise").hidden = !this.checked; if (!this.checked) effacerErreur($("#c-don-entreprise")); });
+  ["cheque-num", "cheque-table", "prom-nom", "prom-tel", "don-entreprise-nom"].forEach(function (id) { $("#" + id).addEventListener("input", function () { effacerErreur(this.closest(".champ")); }); });
+  $("#prom-ok").addEventListener("change", function () { effacerErreur($("#c-prom-ok")); });
   $("#don-anonyme").addEventListener("change", function () {
     var a = this.checked; $("#don-tel-req").hidden = a; $("#don-tel-opt").hidden = !a;
     if (a) effacerErreur($("#c-don-tel"));
@@ -710,19 +794,47 @@ var CONFIG = {
     if (!don.montant) { erreur($("#c-don-montant")); ok = false; premier = premier || $("#c-don-montant"); }
     if (!don.moyen) { erreur($("#c-don-moyen")); ok = false; premier = premier || $("#c-don-moyen"); }
     if (!donTelValide()) { erreur($("#c-don-tel")); ok = false; premier = premier || $("#c-don-tel"); }
+    var t = typeMoyen();
+    function exiger(cond, champ) { if (!cond) { erreur(champ); ok = false; premier = premier || champ; } }
+    if (t === "cheque") {
+      exiger($("#cheque-num").value.trim(), $("#c-cheque-num"));
+      exiger($("#cheque-table").value.trim(), $("#c-cheque-table"));
+    }
+    if (t === "promesse") {
+      exiger($("#prom-nom").value.trim(), $("#c-prom-nom"));
+      exiger($("#prom-tel").value.replace(/\D/g, "").length >= 8, $("#c-prom-tel"));
+      exiger($("#prom-ok").checked, $("#c-prom-ok"));
+    }
+    if ($("#don-entreprise").checked) exiger($("#don-entreprise-nom").value.trim(), $("#c-don-entreprise"));
     if (!ok) { premier.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-    var anonyme = $("#don-anonyme").checked;
+    var anonyme = t !== "promesse" && $("#don-anonyme").checked;
     var d = {
       type: "don", id: uid(),
-      nom: anonyme ? "Anonyme" : $("#nom").value.trim(),
-      telephone: $("#don-tel").value.trim(), montant: don.montant, moyen: don.moyen.nom,
+      nom: t === "promesse" ? $("#prom-nom").value.trim() : (anonyme ? "Anonyme" : $("#nom").value.trim()),
+      telephone: t === "promesse" ? $("#prom-tel").value.trim() : (t === "mobile" ? $("#don-tel").value.trim() : ""),
+      montant: don.montant, moyen: don.moyen.nom === "Don plus tard" ? "Promesse de don" : don.moyen.nom,
       cause: (don.causes.length ? don.causes : ["Là où c'est le plus utile"]).join(", "),
-      reference: "", message: ""
+      reference: "", message: "",
+      entreprise: $("#don-entreprise").checked ? $("#don-entreprise-nom").value.trim() : "",
+      numeroCheque: t === "cheque" ? $("#cheque-num").value.trim() : "",
+      banque: t === "cheque" ? $("#cheque-banque").value.trim() : "",
+      table: t === "cheque" ? $("#cheque-table").value.trim() : "",
+      email: t === "promesse" ? $("#prom-email").value.trim() : "",
+      rappel: t === "promesse" && $("#prom-ok").checked
     };
     var f = file(); f.push(d); store(FILE, f); vider();
     don.envoye = true;
     $("#don-form").hidden = true; $("#don-merci").hidden = false;
-    $("#don-merci-txt").textContent = "Votre don de " + fcfa(don.montant) + " par " + don.moyen.nom + " a bien été signalé à la trésorerie.";
+    if (t === "cheque") {
+      $("#don-merci b").textContent = "Merci pour votre générosité !";
+      $("#don-merci-txt").textContent = "Votre chèque de " + fcfa(don.montant) + " est bien enregistré. Une hôtesse va passer à votre table (" + d.table + ") pour le récupérer.";
+    } else if (t === "promesse") {
+      $("#don-merci b").textContent = "Merci pour votre engagement !";
+      $("#don-merci-txt").textContent = "Un membre de la Zone 353 vous contactera prochainement pour finaliser votre don de " + fcfa(don.montant) + ".";
+    } else {
+      $("#don-merci b").textContent = "Merci pour votre don !";
+      $("#don-merci-txt").textContent = "Votre don de " + fcfa(don.montant) + " par " + don.moyen.nom + " a bien été signalé à la trésorerie.";
+    }
     sauver();
   });
   function donReset() {
@@ -731,6 +843,9 @@ var CONFIG = {
     $("#don-montant").value = ""; $("#don-tel").value = ""; $("#don-anonyme").checked = false;
     $("#don-tel-req").hidden = false; $("#don-tel-opt").hidden = true;
     $("#don-canal").hidden = true; $("#don-canal").innerHTML = "";
+    ["cheque-num", "cheque-banque", "cheque-table", "prom-nom", "prom-tel", "prom-email", "don-entreprise-nom"].forEach(function (id) { $("#" + id).value = ""; });
+    $("#prom-ok").checked = false; $("#don-entreprise").checked = false; $("#c-don-entreprise").hidden = true;
+    modeDon();
     $("#don-form").hidden = false; $("#don-merci").hidden = true;
   }
 
