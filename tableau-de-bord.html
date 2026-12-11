@@ -294,7 +294,7 @@ var CONFIG = {
         })) : "");
     var absents = P.filter(function (o) { return !vrai(o["Présent"]); });
     h += sous("acc-absents", "Absents", absents.length, absents.length ?
-      tab(["Nom", "Téléphone", "Club / invité par"], absents.map(function (o) { return [o["Nom et prénom"], tel(o["Téléphone"]), o["Club / invité par"]]; })) : "");
+      tab(["Nom", "Table", "Club / invité par"], absents.map(function (o) { return [o["Nom et prénom"], String(o["Table"] == null ? "" : o["Table"]).replace(/^table\s*/i, "").trim() || "–", o["Club / invité par"]]; })) : "");
     $("c-accueil").innerHTML = h;
   }
 
