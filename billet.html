@@ -105,6 +105,12 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
   var $ = function (id) { return document.getElementById(id); };
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxBWX1na-UYBt_kZzjRygiYzc635V2t6Ys0R9v-ctKSBE5ui6ObTQNFeg6hhsW8Xc0ItQ/exec";
   var table = "";
+  // Affiche (ou masque) la table sur le billet
+  function montrerTable(t) {
+    table = String(t == null ? "" : t).trim().replace(/^table\s*/i, "");
+    if (table) { $("table-num").textContent = table; $("table-lbl").hidden = estRole(table); $("table").hidden = false; }
+    else $("table").hidden = true;
+  }
   // Prestations (pas des tables) : affichées sans le mot « Table »
   var estRole = function (t) { return ["artistes & mc", "artistes", "journalistes", "journaliste", "exposition vente"].indexOf(String(t || "").trim().toLowerCase()) >= 0; };
 
@@ -114,13 +120,13 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
   $("code").textContent = code;
   ["carte", "avis", "enregistrer"].forEach(function (id) { $(id).hidden = false; });
   document.title = "Billet " + (nom || code) + " – Gala 2026";
-  // Table de l'invité, lue dans le Google Sheet (à jour même pour un billet déjà envoyé)
+  // Table : affichée tout de suite depuis le lien, puis revérifiée dans le Google Sheet
+  // (si elle a changé depuis l'envoi du billet, la nouvelle table remplace l'ancienne).
+  montrerTable(h.get("t"));
   fetch(SCRIPT_URL + "?action=billet&code=" + encodeURIComponent(code))
     .then(function (r) { return r.json(); })
-    .then(function (r) {
-      table = String((r && r.table) || "").trim().replace(/^table\s*/i, "");
-      if (table) { $("table-num").textContent = table; $("table-lbl").hidden = estRole(table); $("table").hidden = false; }
-    }).catch(function () {});
+    .then(function (r) { if (r && r.ok !== false && "table" in r) montrerTable(r.table); })
+    .catch(function () {});
 
   // Le QR contient seulement le code : scanné avec un appareil photo ordinaire, il n'ouvre rien.
   var qr = null;
