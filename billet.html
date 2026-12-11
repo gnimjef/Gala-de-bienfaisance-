@@ -24,7 +24,7 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
 .carte-haut{padding:18px 20px 10px;text-align:center}
 .lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
 .nom{margin:2px 0 0;font-size:22px;font-weight:800;color:var(--bleu);line-height:1.2;word-break:break-word}
-.table-billet{display:inline-flex;align-items:baseline;gap:8px;margin:10px auto 0;padding:6px 16px;border-radius:999px;background:var(--bleu);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.table-billet{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;align-items:baseline;gap:8px;margin:10px auto 0;padding:6px 16px;border-radius:999px;background:var(--bleu);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .table-billet b{font-size:22px;letter-spacing:.02em;color:var(--or2)}
 .accueil-txt{margin:2px 22px 6px;text-align:center;font-size:14px;line-height:1.5;color:var(--gris)}
 .qr{display:flex;justify-content:center;padding:6px 0 4px}
@@ -63,7 +63,7 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
     <div class="carte-haut">
       <div class="lbl">Billet nominatif</div>
       <p class="nom" id="nom">—</p>
-      <div class="table-billet" id="table" hidden>Table <b id="table-num"></b></div>
+      <div class="table-billet" id="table" hidden><span id="table-lbl">Table</span> <b id="table-num"></b></div>
     </div>
     <p class="accueil-txt">Nous sommes heureux de vous compter parmi nous. Ce QR code est votre ticket d'entrée&nbsp;: présentez-le à l'accueil.</p>
     <div class="qr" id="qr" role="img" aria-label="QR code du billet"></div>
@@ -105,6 +105,8 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
   var $ = function (id) { return document.getElementById(id); };
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxBWX1na-UYBt_kZzjRygiYzc635V2t6Ys0R9v-ctKSBE5ui6ObTQNFeg6hhsW8Xc0ItQ/exec";
   var table = "";
+  // Prestations (pas des tables) : affichées sans le mot « Table »
+  var estRole = function (t) { return ["artistes & mc", "artistes", "journalistes", "journaliste", "exposition vente"].indexOf(String(t || "").trim().toLowerCase()) >= 0; };
 
   if (!/^[A-Z0-9]{2,8}-[A-Z0-9]{4,10}$/.test(code)) { $("erreur").hidden = false; return; }
 
@@ -117,7 +119,7 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
     .then(function (r) { return r.json(); })
     .then(function (r) {
       table = String((r && r.table) || "").trim().replace(/^table\s*/i, "");
-      if (table) { $("table-num").textContent = table; $("table").hidden = false; }
+      if (table) { $("table-num").textContent = table; $("table-lbl").hidden = estRole(table); $("table").hidden = false; }
     }).catch(function () {});
 
   // Le QR contient seulement le code : scanné avec un appareil photo ordinaire, il n'ouvre rien.
@@ -156,7 +158,9 @@ body{font-family:"Gala Texte",Georgia,serif;background:radial-gradient(120% 80% 
     ligneAjustee(x, nom || "Invité(e)", W / 2, cy + 135, cw - 80);
     var decal = 0;
     if (table) {
-      var txtT = "TABLE " + table; x.font = "800 34px 'Gala Serif', Georgia";
+      var txtT = (estRole(table) ? "" : "TABLE ") + table.toUpperCase(), fz = 34;
+      x.font = "800 " + fz + "px 'Gala Serif', Georgia";
+      while (x.measureText(txtT).width > cw - 140 && fz > 20) { fz -= 2; x.font = "800 " + fz + "px 'Gala Serif', Georgia"; }
       var lt = x.measureText(txtT).width + 64, tx = (W - lt) / 2, ty = cy + 160;
       x.fillStyle = "#0B1F5C"; arrondi(x, tx, ty, lt, 58, 29); x.fill();
       x.fillStyle = "#F1D57E"; x.fillText(txtT, W / 2, ty + 41);

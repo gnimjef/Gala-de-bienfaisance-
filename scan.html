@@ -83,7 +83,7 @@ p{margin:0;line-height:1.5}
 #plein .p-form{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:340px}
 #plein .p-form[hidden]{display:none}
 #plein .p-form .ligne{display:flex;gap:8px;width:100%}
-#plein .p-form input{flex:1;min-width:0;height:54px;border:0;border-radius:14px;padding:0 16px;font-size:22px;font-weight:700;text-align:center;color:var(--bleu)}
+#plein .p-form select{flex:1;min-width:0;height:54px;border:0;border-radius:14px;padding:0 16px;font-size:22px;font-weight:700;text-align:center;color:var(--bleu)}
 #plein .p-form button{height:54px;padding:0 18px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
 #plein .p-form .p-msg{font-size:14px;font-weight:700;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px}
 #plein .p-det{font-size:16px;line-height:1.45;max-width:460px;white-space:pre-line;opacity:.95}
@@ -159,7 +159,7 @@ p{margin:0;line-height:1.5}
       <label class="lbl" for="i-club">Club / invité par <span class="opt">(facultatif)</span></label>
       <input class="txt" id="i-club" type="text" maxlength="80" autocomplete="off" placeholder="Ex. LCA Pyramide, ou invité de…">
       <label class="lbl" for="i-table">Table <span class="opt">(facultatif)</span></label>
-      <input class="txt" id="i-table" type="text" maxlength="30" autocomplete="off" placeholder="Ex. 12">
+      <select class="txt" id="i-table"><option value="">— Aucune pour l'instant —</option><option value="FRATERNITÉ">FRATERNITÉ</option><option value="AMITIÉ">AMITIÉ</option><option value="LIBERTÉ">LIBERTÉ</option><option value="HUMANITÉ">HUMANITÉ</option><option value="LOYAUTÉ">LOYAUTÉ</option><option value="VÉRITÉ">VÉRITÉ</option><option value="UNITÉ">UNITÉ</option><option value="ÉQUITÉ">ÉQUITÉ</option><option value="SOLIDARITÉ">SOLIDARITÉ</option><option value="FIDÉLITÉ">FIDÉLITÉ</option></select>
       <label class="lbl" for="i-montant">Montant encaissé (FCFA) <span class="req">*</span></label>
       <input class="txt" id="i-montant" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="Ex. 50 000">
       <span class="lbl">Moyen de paiement <span class="req">*</span></span>
@@ -194,7 +194,7 @@ p{margin:0;line-height:1.5}
     <div class="p-table" id="p-table" hidden></div>
     <button class="p-attr" type="button" id="p-attr" hidden>Attribuer une table</button>
     <div class="p-form" id="p-form" hidden>
-      <div class="ligne"><input id="p-num" type="text" maxlength="30" autocomplete="off" placeholder="N° de table"><button type="button" id="p-valider">Valider</button></div>
+      <div class="ligne"><select id="p-num"><option value="">Choisir une table</option><option value="FRATERNITÉ">FRATERNITÉ</option><option value="AMITIÉ">AMITIÉ</option><option value="LIBERTÉ">LIBERTÉ</option><option value="HUMANITÉ">HUMANITÉ</option><option value="LOYAUTÉ">LOYAUTÉ</option><option value="VÉRITÉ">VÉRITÉ</option><option value="UNITÉ">UNITÉ</option><option value="ÉQUITÉ">ÉQUITÉ</option><option value="SOLIDARITÉ">SOLIDARITÉ</option><option value="FIDÉLITÉ">FIDÉLITÉ</option></select><button type="button" id="p-valider">Valider</button></div>
       <div class="p-msg" id="p-msg" hidden></div>
     </div>
     <div class="p-det" id="p-det"></div>
@@ -338,9 +338,13 @@ var CONFIG = {
   }
 
   /* ---------- Résultat en plein écran ---------- */
+  // Prestations (pas des tables) : affichées sans le mot « Table »
+  var ROLES = ["artistes & mc", "artistes", "journalistes", "journaliste", "exposition vente"];
+  function estRole(t) { return ROLES.indexOf(String(t || "").trim().toLowerCase()) >= 0; }
   function txtTable(t) {
     t = String(t == null ? "" : t).trim();
     if (!t) return "Table non attribuée";
+    if (estRole(t)) return t;
     return /^table/i.test(t) ? t : "Table " + t;
   }
   function txtPlaces(n) {
@@ -350,9 +354,10 @@ var CONFIG = {
   function remplirTable(table, places) {
     var tb = $("p-table"), t = String(table == null ? "" : table).trim();
     tb.hidden = false; tb.className = "p-table" + (t ? "" : " vide"); tb.innerHTML = "";
-    var sm = document.createElement("small"); sm.textContent = "Table"; tb.appendChild(sm);
+    var role = estRole(t);
+    var sm = document.createElement("small"); sm.textContent = role ? "Prestation" : "Table"; tb.appendChild(sm);
     tb.appendChild(document.createTextNode(t ? t.replace(/^table\s*/i, "") : "Non attribuée"));
-    if (t) { var pl = document.createElement("span"); pl.className = "p-places"; pl.textContent = txtPlaces(places); tb.appendChild(pl); }
+    if (t && !role) { var pl = document.createElement("span"); pl.className = "p-places"; pl.textContent = txtPlaces(places); tb.appendChild(pl); }
   }
   var codeEnCours = null;
   function plein(type, ico, etat, nom, table, det, bouton, places, code) {
@@ -378,7 +383,7 @@ var CONFIG = {
   var attrEnCours = false;
   function validerTable() {
     var num = $("p-num").value.trim(), m = $("p-msg");
-    if (!num) { m.textContent = "Tapez le numéro de la table."; m.hidden = false; return; }
+    if (!num) { m.textContent = "Choisissez une table dans la liste."; m.hidden = false; return; }
     if (attrEnCours || !codeEnCours) return;
     attrEnCours = true; $("p-valider").disabled = true; $("p-valider").textContent = "…"; m.hidden = true;
     api({ action: "table", code: codeEnCours, table: num }).then(function (r) {
@@ -395,7 +400,6 @@ var CONFIG = {
     }).then(function () { attrEnCours = false; $("p-valider").disabled = false; $("p-valider").textContent = "Valider"; });
   }
   $("p-valider").addEventListener("click", validerTable);
-  $("p-num").addEventListener("keydown", function (e) { if (e.key === "Enter") validerTable(); });
   function pauseCamera() {
     enPause = true;
     try { if (scanner && scanner.getState && scanner.getState() === 2) scanner.pause(true); } catch (e) {}
